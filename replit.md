@@ -39,6 +39,10 @@ pnpm workspace monorepo using TypeScript, React + Vite frontend, Express API bac
 
 ## Key commands
 
+- Install the workspace dependencies: `pnpm install --frozen-lockfile`
+- In Replit, run both managed workflows: `artifacts/walkthrough-app: web` and `artifacts/api-server: API Server`. They supply the frontend port and base path automatically.
+- Startup checks: the frontend shows the access-code screen, and `/api/healthz` returns `{"status":"ok"}`. These do not verify database access or AI features.
+
 - `pnpm run typecheck`: full typecheck across all packages
 - `pnpm --filter @workspace/api-server test`: API and helper tests
 - `pnpm --filter @workspace/db run push`: create or update database tables

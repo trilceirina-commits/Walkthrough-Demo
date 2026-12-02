@@ -1,0 +1,1 @@
+- [Dependency installation constraints](dependency-installation.md) — resolve firewall-blocked transitive packages through their parent, not registry bypasses.
