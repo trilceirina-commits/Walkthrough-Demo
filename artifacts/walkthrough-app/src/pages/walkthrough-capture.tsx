@@ -1615,7 +1615,7 @@ export default function WalkthroughCapture() {
             {frameworkMode
               ? organizeBy === "category_and_areas"
                 ? `${selectedFrameworkAreaEarly?.label} · Focus Area${multiArea ? "s" : ""} ${domains.map((d) => d.number).join(", ")}`
-                : `${selectedFrameworkAreaEarly?.label} · All focus areas`
+                : `${selectedFrameworkAreaEarly?.label} · ${isFullObs ? "Full observation" : "Quick walk"}`
               : multiArea ? `Focus Areas ${domains.map((d) => d.number).join(", ")}` : `Focus Area ${domain.number}: ${domain.title}`}
           </div>
           <div style={{ fontSize: "0.68rem", color: TEXT_MID, marginTop: "2px" }}>
@@ -1769,7 +1769,11 @@ export default function WalkthroughCapture() {
               title={frameworkMode ? `${selectedFrameworkAreaEarly?.label} Look-Fors` : "Quick Walk Indicators"}
               sub={
                 frameworkMode
-                  ? `The ${selectedFrameworkAreaEarly?.label} look-fors ${organizeBy === "category_and_areas" ? "in the focus areas you picked" : "across all six focus areas"}, grouped by area. Mark what you actually see.`
+                  ? organizeBy === "category_and_areas"
+                    ? `The ${selectedFrameworkAreaEarly?.label} look-fors in the focus areas you picked, grouped by area. Mark what you actually see.`
+                    : isFullObs
+                      ? `Every ${selectedFrameworkAreaEarly?.label} look-for, grouped by focus area. Mark what you actually see.`
+                      : `One ${selectedFrameworkAreaEarly?.label} look-for from each focus area. Mark what you actually see.`
                   : isFullObs
                   ? "These indicators anchor both visit lengths."
                   : "Select 2–3 high-leverage indicators for your visit."

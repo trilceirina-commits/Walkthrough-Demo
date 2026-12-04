@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { focusAreaOrDefault } from "../data/walkthrough-focus";
-import { getFocusDomains } from "../data/walkthrough-content";
+import { getFocusDomains, getFrameworkIndicators, frameworkAreaKeys, itemsForArea } from "../data/walkthrough-content";
 import { ArrowLeft, Printer } from "lucide-react";
 import {
   BIG_ROCK_LENS_OPTIONS,
@@ -92,7 +92,10 @@ export default function WalkthroughBlankPacketPrint() {
   const bigRockLens = getParam("bigRockLens", "none");
   const pairedWithDomain5 = getBoolParam("pairedWithDomain5");
 
+  const byCategory = getParam("organizeBy", "") === "framework";
+  const categoryItems = byCategory ? getFrameworkIndicators(frameworkDomain, length) : [];
   const domains = (() => {
+    if (byCategory) return getFocusDomains(frameworkAreaKeys(frameworkDomain).join(","));
     const picked = getFocusDomains(getParam("focusDomain", ""));
     return picked.length ? picked : [WALKTHROUGH_DOMAINS[focusDomain]];
   })();
@@ -108,7 +111,12 @@ export default function WalkthroughBlankPacketPrint() {
 
   const areaSections = domains.map((area) => ({
     area,
-    lookFors: [
+    lookFors: byCategory
+      ? itemsForArea(categoryItems, area.key).map((ind) => ({
+          label: ind.label,
+          microExample: (ind.id.includes("_qw_") ? INDICATOR_EXAMPLES : FULL_OBS_EXAMPLES)[area.key]?.[Number(ind.id.split("_").pop())]?.examples?.[0],
+        }))
+      : [
       ...area.quickWalkIndicators.map((label, index) => ({
         label,
         microExample: INDICATOR_EXAMPLES[area.key]?.[index]?.examples?.[0],
@@ -479,8 +487,7 @@ export default function WalkthroughBlankPacketPrint() {
               <Field label="Visit Length" value={LENGTH_LABEL[length] ?? length} />
               <Field label="School Level" value={schoolLevel || "Write in"} />
               <Field label={multiArea ? "Focus Areas" : "Focus Area"} value={domains.map((d) => `${d.number}. ${d.title}`).join("; ")} />
-              <Field label="Framework Area" value={framework?.label ?? frameworkDomain} />
-              <Field label="District Priority Lens" value={lensLabel} />
+              <Field label="Framework Category" value={framework?.label ?? frameworkDomain} />
               <Field label="Grade / Subject / Course" blank />
             </div>
           </section>

@@ -8,6 +8,11 @@ import {
   type BigRockLensOption,
 } from "../data/walkthrough-content";
 import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
+import { frameworkAreaKeys } from "../data/walkthrough-content";
+
+// Classroom observations only for now: no observation type, focus area picker,
+// or PLC/MTSS lens. Set to true to bring them back.
+const SHOW_ADVANCED_SETUP = false as boolean;
 import { SCHOOLS } from "../lib/schools";
 
 const BLUE_NAV    = "#2f4f2f";
@@ -97,7 +102,7 @@ export default function WalkthroughSessionNew() {
     setError(null);
   }
 
-  const requiredMissing = !form.title.trim() || form.focusAreas.length === 0 || !form.frameworkDomain;
+  const requiredMissing = !form.title.trim() || !form.frameworkDomain;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -110,7 +115,7 @@ export default function WalkthroughSessionNew() {
         school: form.school || null,
         observationType: form.observationType || null,
         frameworkDomain: form.frameworkDomain,
-        equityFocusDomain: form.focusAreas.join(","),
+        equityFocusDomain: frameworkAreaKeys(form.frameworkDomain).join(","),
         pairedWithDomain5: false,
         bigRockLens: form.bigRockLens,
         purposeNotes: form.purposeNotes.trim() || null,
@@ -183,35 +188,36 @@ export default function WalkthroughSessionNew() {
               </select>
             </div>
 
-            <div>
+            {SHOW_ADVANCED_SETUP && <div>
               <FieldLabel>Observation Type</FieldLabel>
               <select value={form.observationType} onChange={(e) => setField("observationType", e.target.value)} style={selectStyle()}>
                 <option value="">Select a type…</option>
                 {OBSERVATION_TYPE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
-            </div>
+            </div>}
           </SectionCard>
 
           {/* ── Section 2: Instructional Focus ── */}
           <SectionCard label="Instructional Framework Focus">
             <div className="wt-span-all">
-              <FieldLabel required>Framework Area</FieldLabel>
+              <FieldLabel required>Framework Category</FieldLabel>
 <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
-                The Instructional Framework area that anchors this session.
+                Every observer in this session looks at this category.
               </p>
               <select value={form.frameworkDomain} onChange={(e) => setField("frameworkDomain", e.target.value)} style={selectStyle(!form.frameworkDomain && !!error)}>
-                <option value="">Select a framework area…</option>
+                <option value="">Select a category…</option>
                 {FRAMEWORK_AREAS.map((d) => <option key={d.key} value={d.key}>{d.label}</option>)}
               </select>
             </div>
 
-            <div className="wt-span-all">
+            {/* Focus areas and the priority lens are hidden for now (see SHOW_ADVANCED_SETUP). */}
+            {SHOW_ADVANCED_SETUP && <div className="wt-span-all">
               <FieldLabel required>Focus Areas</FieldLabel>
               <FocusAreaPicker value={form.focusAreas} onChange={(v) => setField("focusAreas", v)} showError={!!error} />
-            </div>
+            </div>}
 
             {/* District Priority Lens */}
-            <div>
+            {SHOW_ADVANCED_SETUP && <div>
               <FieldLabel>Optional District Priority Lens</FieldLabel>
               <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 10px", lineHeight: 1.5 }}>
                 Select one optional lens to add focused prompts to each observer's capture screen.
@@ -244,7 +250,7 @@ export default function WalkthroughSessionNew() {
                   </label>
                 ))}
               </div>
-            </div>
+            </div>}
           </SectionCard>
 
           {/* ── Section 3: Purpose Notes ── */}

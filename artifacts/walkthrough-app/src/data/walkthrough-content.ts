@@ -277,12 +277,30 @@ function asCategory(value: string): FrameworkCategory | null {
   return (FRAMEWORK_CATEGORIES as readonly string[]).includes(value) ? (value as FrameworkCategory) : null;
 }
 
-/** Every six-area look-for tagged to the category, with focus-area ids. */
-export function getFrameworkIndicators(category: string): IndicatorItem[] {
+// A quick walk shows six look-fors for the category, one from each focus area.
+// A full observation shows every look-for tagged to the category.
+export const QUICK_WALK_CORE: Record<FrameworkCategory, string[]> = {
+  planning:    ["1.2", "2.1", "3.3", "4.1", "5.5", "6.5"],
+  instruction: ["1.1", "2.3", "3.1", "4.2", "5.3", "6.2"],
+  assessment:  ["1.1", "2.5", "3.3", "4.2", "5.3", "6.5"],
+  environment: ["1.3", "2.4", "3.5", "4.2", "5.2", "6.3"],
+};
+
+/** Six-area look-fors tagged to the category, with focus-area ids. Quick walks get the core six. */
+export function getFrameworkIndicators(category: string, length = "full_observation"): IndicatorItem[] {
   const cat = asCategory(category);
   if (!cat) return [];
-  const tagged = new Set(lookForsForCategory(cat).map((lf) => lf.text));
-  return SIX_AREA_DOMAINS.flatMap((d) => getIndicatorsForLength(d, "full_observation")).filter((ind) => tagged.has(ind.label));
+  const core = new Set(QUICK_WALK_CORE[cat]);
+  const tagged = new Map(lookForsForCategory(cat).map((lf) => [lf.text, lf.code]));
+  return SIX_AREA_DOMAINS.flatMap((d) => getIndicatorsForLength(d, "full_observation")).filter((ind) => {
+    const code = tagged.get(ind.label);
+    if (!code) return false;
+    return length === "quick_walk" ? core.has(code) : true;
+  });
+}
+
+export function frameworkLookForCount(category: string, length: string): number {
+  return getFrameworkIndicators(category, length).length;
 }
 
 /** The focus areas that have at least one look-for tagged to the category. */
@@ -301,7 +319,7 @@ export function getCaptureIndicators(
   const frameworkDomain = typeof payload?.frameworkDomain === "string" ? payload.frameworkDomain : "";
   const organizeBy = getOrganizeBy(payload);
   if (organizeBy === "framework" && asCategory(frameworkDomain)) {
-    return getFrameworkIndicators(frameworkDomain);
+    return getFrameworkIndicators(frameworkDomain, length);
   }
   if (organizeBy === "category_and_areas" && asCategory(frameworkDomain)) {
     const areas = new Set(parseFocusAreas(focusDomain));

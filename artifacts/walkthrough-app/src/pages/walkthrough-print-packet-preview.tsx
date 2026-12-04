@@ -10,6 +10,10 @@ import {
 import { DEFAULT_FOCUS_AREA } from "../data/walkthrough-focus";
 import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
 
+// Classroom observations only for now. Set to true to bring back observation
+// type, focus areas, and the PLC/MTSS lens.
+const SHOW_ADVANCED_SETUP = false as boolean;
+
 const BLUE_NAV = "#2f4f2f";
 const BLUE_HERO = "#3a6e3a";
 const BORDER = "#c8bfb0";
@@ -120,6 +124,7 @@ export default function WalkthroughPrintPacketPreview() {
     params.set("length", setup.length);
     params.set("frameworkDomain", setup.frameworkDomain);
     params.set("focusDomain", (setup.focusAreas.length ? setup.focusAreas : [DEFAULT_FOCUS_AREA]).join(","));
+    params.set("organizeBy", "framework");
     params.set("pairedWithDomain5", "false");
     params.set("bigRockLens", setup.bigRockLens);
     if (setup.schoolLevel) params.set("schoolLevel", setup.schoolLevel);
@@ -274,7 +279,7 @@ export default function WalkthroughPrintPacketPreview() {
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
-              <div>
+              {SHOW_ADVANCED_SETUP && (<div>
                 <FieldLabel>Observation mode</FieldLabel>
                 <select value={setup.mode} onChange={(event) => setField("mode", event.target.value)} style={selectStyle()}>
                   {OBSERVATION_TYPE_OPTIONS.map((option) => (
@@ -283,7 +288,7 @@ export default function WalkthroughPrintPacketPreview() {
                     </option>
                   ))}
                 </select>
-              </div>
+              </div>)}
 
               <div>
                 <FieldLabel>Visit length</FieldLabel>
@@ -307,13 +312,13 @@ export default function WalkthroughPrintPacketPreview() {
                 </select>
               </div>
 
-              <div style={{ gridColumn: "1 / -1" }}>
+              {SHOW_ADVANCED_SETUP && (<div style={{ gridColumn: "1 / -1" }}>
                 <FieldLabel>Focus areas</FieldLabel>
                 <FocusAreaPicker value={setup.focusAreas} onChange={(v) => setField("focusAreas", v)} />
-              </div>
+              </div>)}
 
               <div>
-                <FieldLabel>Framework area</FieldLabel>
+                <FieldLabel>Framework category</FieldLabel>
                 <select
                   value={setup.frameworkDomain}
                   onChange={(event) => setField("frameworkDomain", event.target.value)}
@@ -327,7 +332,7 @@ export default function WalkthroughPrintPacketPreview() {
                 </select>
               </div>
 
-              <div style={{ gridColumn: "1 / -1" }}>
+              {SHOW_ADVANCED_SETUP && (<div style={{ gridColumn: "1 / -1" }}>
                 <FieldLabel>Optional district priority lens</FieldLabel>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "9px" }}>
                   {BIG_ROCK_LENS_OPTIONS.map((option) => {
@@ -368,7 +373,7 @@ export default function WalkthroughPrintPacketPreview() {
                     );
                   })}
                 </div>
-              </div>
+              </div>)}
             </div>
 
             <div
