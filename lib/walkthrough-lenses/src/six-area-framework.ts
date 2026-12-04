@@ -48,7 +48,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "1.1",
         text: "Students use their home languages or everyday ways of speaking to make sense of the work, and adults respond to the idea before correcting the form.",
-        categories: ["instruction"],
+        categories: ["instruction", "assessment"],
         examples: [
           "In a 2nd grade math group, two students argue about a strategy in Spanish, then explain it to the teacher in English, and the teacher asks them to show it again.",
           "A 9th grader answers in casual speech (\"nah, he was lowkey scared the whole time\"), and the teacher says, \"Say more about scared. What in the text shows that?\"",
@@ -70,7 +70,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "1.3",
         text: "Names, texts, images, and examples in the lesson reflect the students in the room as well as people and places beyond it.",
-        categories: ["planning"],
+        categories: ["planning", "environment"],
         examples: [
           "Word problems use a range of names and everyday settings, not the same ones every time.",
           "The anchor text, the slides, or the mentor work include authors, artists, or scientists from many backgrounds.",
@@ -164,7 +164,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "2.4",
         text: "Students have tools to get unstuck and to check their own work, like success criteria, worked examples, or a partner check, so they're building independence instead of waiting for an adult.",
-        categories: ["assessment"],
+        categories: ["assessment", "environment"],
         examples: [
           "A student checks a worked example on the wall before raising a hand.",
           "Partners use a routine like \"ask two classmates, then the teacher.\"",
@@ -232,7 +232,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "3.3",
         text: "Students make meaningful choices about how they work or how they show what they know.",
-        categories: ["assessment"],
+        categories: ["assessment", "planning"],
         examples: [
           "Students choose between two texts on the same topic.",
           "In math, students pick a strategy and are asked to explain why they chose it.",
@@ -302,7 +302,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "4.2",
         text: "Students back up claims with evidence, more than one reasoned conclusion is welcome, and the teacher responds to students' reasoning, not only whether the answer is right.",
-        categories: ["instruction", "assessment"],
+        categories: ["instruction", "assessment", "environment"],
         examples: [
           "\"What's your evidence?\" is a routine students ask each other.",
           "Two groups reach different conclusions, and both are asked to defend them.",
@@ -394,7 +394,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "5.3",
         text: "Students make, imagine, or create something as part of the learning.",
-        categories: ["instruction"],
+        categories: ["instruction", "assessment"],
         examples: [
           "In 2nd grade, students build a model of a habitat out of classroom materials.",
           "In ELA, students write a new scene where a character makes a different choice.",
@@ -418,7 +418,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "5.5",
         text: "Art, movement, music, or storytelling are used to think, not just to decorate or reward.",
-        categories: ["instruction"],
+        categories: ["instruction", "planning"],
         examples: [
           "Students act out a word problem to figure out which operation it needs.",
           "Students pick a song for a scene in a novel and explain why it fits.",
@@ -464,7 +464,7 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       {
         code: "6.2",
         text: "Every student is physically and socially inside the learning, not seated apart, in the hall, or left out of a group.",
-        categories: ["environment"],
+        categories: ["environment", "instruction"],
         examples: [
           "Every desk is part of a group or a pair.",
           "A student with an IEP works in the same group as their peers.",
@@ -498,8 +498,8 @@ const PLAIN_SIX_AREAS: SixArea[] = [
       },
       {
         code: "6.5",
-        text: "Supports and labels don't decide where students sit or what they get to do, and students with IEPs, multilingual learners, and students with behavior plans are full members of the class.",
-        categories: ["planning"],
+        text: "Supports and labels don't decide where students sit or what they get to do, and students with IEPs, multilingual learners, and students with behavior plans are full members of the class, with the same chances to show what they know.",
+        categories: ["planning", "assessment"],
         examples: [
           "Support staff work with the whole room instead of pulling the same fixed group every time.",
           "A student's behavior plan supports happen quietly inside the class.",
@@ -643,7 +643,7 @@ const EXPLICIT_OVERRIDES: Record<string, LookForOverride> = {
     question: "Whose behavior was read as defiance, and whose as personality?",
   },
   "6.5": {
-    text: "Supports and labels don't decide where students sit or what they get to do, and labels don't stack up by race in who is referred for special education, put on a behavior plan, or placed in the advanced group.",
+    text: "Supports and labels don't decide where students sit or what they get to do, and labels don't stack up by race in who is referred for special education, put on a behavior plan, or placed in the advanced group, and every student gets the same chances to show what they know.",
     question: "Did any label decide where a student sat or what they could do, and did those labels follow race?",
   },
 };
