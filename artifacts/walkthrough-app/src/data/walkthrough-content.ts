@@ -278,8 +278,8 @@ export function getAlignedFrameworkCodes(
 
 export const STUDENT_VOICE_QUESTIONS: Record<string, string[]> = {
   area_1_identity_language: [
-    "Do you ever get to bring what you know from home or outside school into your work here?",
-    "Is it okay to use the language you're most comfortable in when you're figuring something out?",
+    "Do you ever get to talk about your family or things you love in this class?",
+    "What languages do you speak, and do you ever use them when you're working here?",
   ],
   area_2_rigor_struggle: [
     "When you get stuck, what do you do?",
