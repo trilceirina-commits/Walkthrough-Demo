@@ -255,7 +255,7 @@ router.post(
       ? `\n\nMarked Instructional Framework Indicators (observer selections, not ratings or proof of access; reason from the statements and their evidence notes):\n${markedEvidence}`
       : "";
     const frameworkInput = frameworkArea
-      ? `\n\nSelected Instructional Framework Area: ${frameworkArea}`
+      ? `\n\nFramework Category: ${frameworkArea}`
       : "";
 
     try {

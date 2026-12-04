@@ -125,7 +125,7 @@ describe("saved walkthrough and session AI inputs", () => {
     expect(system).not.toContain("Equity Focus Domain");
     expect(evidence).not.toContain("Equity Focus Domain:");
     expect(evidence).not.toContain("Focus Domain:");
-    expect(evidence).toContain("Selected Instructional Framework Area: Instruction");
+    expect(evidence).toContain("Framework Category: Instruction");
     expect(evidence).toContain(marked.label);
     expect(evidence).toContain(marked.note);
     expect(evidence).toContain(`PLC Lens Evidence`);

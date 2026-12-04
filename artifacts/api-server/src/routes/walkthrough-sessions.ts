@@ -185,14 +185,14 @@ Guidelines for each section:
 2. ${HEADINGS.sessionPatterns}: Two to four sentences connecting what was observed across classrooms to access and opportunity: participation structures, identity affirmation, task design, language assets, belonging, ${mode === "explicit" ? "disproportionality, " : ""}or rigor. Be explicit that access is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin, inconsistent, or absent.
 
 3. Connection to the District Instructional Framework: Use this exact structure:
-Selected Instructional Framework Area: [name the selected instructional framework area, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
+Framework Category: [the selected category, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
 Then write one to three sentences connecting the session evidence to the selected Instructional Framework Area as the district instructional anchor.
 
 4. District Priority Lens Connections: If no district priority lens was selected for this session, begin with exactly: "No district priority lens was selected for this session." Then briefly connect the evidence to the general framework only. If a lens was selected, connect the cross-walkthrough evidence to that lens using the session synthesis guidance provided. For any selected lens, name what was present, what was absent or thin, and what remains unclear. Do not invent lens evidence that was not recorded.
 
 5. Questions for Follow-Up Inquiry: Provide four to six questions that would guide the team's collective inquiry, professional learning, or follow-up data gathering. Questions must be genuinely curious and open, not leading toward a predetermined answer. Begin each question with a dash (-).
 
-6. Recommended Next Moves: Begin with exactly "Consider first..." and name a specific collective evidence-gathering, inquiry, or professional learning move before recommending any technical fix. This should be grounded in what was actually observed across the session. Frame it as an invitation, not a directive. Then name one or two additional possible next moves as separate sentences.
+6. Recommended Next Moves: Begin with the word "Consider" (for example, "Consider studying...") and name a specific collective evidence-gathering, inquiry, or professional learning move before recommending any technical fix. This should be grounded in what was actually observed across the session. Frame it as an invitation, not a directive. Then name one or two additional possible next moves as separate sentences.
 
 7. What Not to Over-Interpret: Explicitly name two to three things this session's walkthroughs cannot establish, about teachers, students, overall patterns, or school-wide instructional quality, and name what additional evidence would be needed to draw those conclusions. This section protects educators and the integrity of collective inquiry.`;
 
@@ -243,7 +243,7 @@ router.post("/walkthrough-sessions/:id/synthesize", requireAuth, async (req, res
 
   const sessionParts: string[] = [
     `Session Title: ${session.title}`,
-    `Selected Instructional Framework Area: ${formatFrameworkAreaLabel(session.frameworkDomain)}`,
+    `Framework Category: ${formatFrameworkAreaLabel(session.frameworkDomain)}`,
     `Total Submitted Walkthroughs: ${submitted.length}`,
   ];
   if (session.school) sessionParts.push(`School: ${session.school}`);

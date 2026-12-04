@@ -31,7 +31,7 @@ describe("priority lenses", () => {
 
 describe("framework context", () => {
   it("names the selected framework area and lists every area's codes", () => {
-    expect(formatFrameworkContext({ frameworkDomain: "planning" })).toContain("Selected Instructional Framework Area: Planning");
+    expect(formatFrameworkContext({ frameworkDomain: "planning" })).toContain("Framework Category: Planning");
     expect(formatFrameworkContext({})).toContain("Not recorded");
     const codes = describeFrameworkCodes();
     for (const area of SIX_AREAS) expect(codes).toContain(area.title);

@@ -51,9 +51,9 @@ export function formatFrameworkAreaLabel(value: string | null | undefined): stri
 export function formatFrameworkContext(args: { frameworkDomain?: string | null; mode?: string | null }): string {
   return [
     "\nRequired Instructional Framework Section Language:",
-    `Selected Instructional Framework Area: ${formatFrameworkAreaLabel(args.frameworkDomain)}`,
-    args.mode ? `Observation Type / Evidence Setting: ${args.mode}` : "",
-    "In any instructional framework section, use the selected framework area above as the instructional anchor before explaining the evidence connection.",
+    `Framework Category: ${formatFrameworkAreaLabel(args.frameworkDomain)}`,
+    args.mode ? `Setting: ${args.mode.replace(/_/g, " ")} (context only; do not repeat this line in the output)` : "",
+    "In any instructional framework section, use the framework category above as the instructional anchor before explaining the evidence connection.",
   ].filter(Boolean).join("\n");
 }
 

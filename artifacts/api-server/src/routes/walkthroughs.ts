@@ -360,13 +360,13 @@ Guidelines for each section:
 
 4. Reflective Questions: Provide 3–5 coaching questions that would help the teacher or team reflect on student experience, access, belonging, rigor, responsive support, and adult practice. Questions must feel genuinely curious, not like a disguised accusation or a leading question toward a predetermined conclusion. Begin each question with a dash (-).
 
-5. Collaborative Next Move: Begin with exactly "Consider first..." and name a specific evidence-gathering, inquiry, or collaborative planning move before any technical fix. This move should be grounded in what was actually observed. Frame it as an invitation, not a directive.
+5. Collaborative Next Move: Begin with the word "Consider" (for example, "Consider studying...") and name a specific evidence-gathering, inquiry, or collaborative planning move before any technical fix. This move should be grounded in what was actually observed. Frame it as an invitation, not a directive.
 
 6. Evidence to Gather Next: Name what additional evidence would help before drawing stronger conclusions from this walkthrough. Be specific. This may include student voice, student work samples, PLC planning notes, intervention data, additional observation, or teacher self-reflection. Begin each item with a dash (-).
 
 7. What to Avoid Over-Interpreting: Explicitly name one to two things this single walkthrough cannot establish, about the teacher, students, patterns, or overall instructional quality. Name what additional evidence would be needed to draw those conclusions. This section protects both the teacher and the integrity of the coaching relationship.`;
 
-const summarySystemPrompt = (mode: LanguageMode) => `You are a coaching and reflection support tool for instructional observers.
+const summarySystemPrompt = (mode: LanguageMode, hasLens: boolean) => `You are a coaching and reflection support tool for instructional observers.
 Your task is to generate a concise Observer Reflection from submitted walkthrough notes.
 
 This is a professional learning and coaching support, not a formal evaluation instrument. It is written for the observer's own reflection, not for the teacher being observed.
@@ -385,30 +385,26 @@ Tone requirements:
 - Stay grounded in the notes provided. Do not fill gaps with assumptions or invented strengths.
 - Write in plain prose. No bold text. No emojis.
 
-Structure your response in exactly these six sections using these exact headings (with the number prefix). Always include all six sections, even when evidence is thin:
+Structure your response in exactly these ${hasLens ? "six" : "five"} sections using these exact headings (with the number prefix). Always include every section, even when evidence is thin:
 
 1. Evidence Summary
 2. ${HEADINGS.noticing}
 3. Connection to the District Instructional Framework
-4. Connection to the District Priority Lens
-5. Recommended Next Move
-6. What Not to Over-Interpret
+${hasLens ? "4. Connection to the District Priority Lens\n5. Recommended Next Move\n6. What Not to Over-Interpret" : "4. Recommended Next Move\n5. What Not to Over-Interpret"}
 
 Guidelines for each section:
 
-1. Evidence Summary: Two to three sentences describing the most telling observable facts as a coherent picture. Describe only, do not interpret. Focus on what was directly documented, not a complete inventory of every note.
+1. Evidence Summary: Two to three sentences describing the most telling observable facts as a coherent picture. Describe only, do not interpret. Focus on what was directly documented, not a complete inventory of every note. If Student Conversation Notes are included, add one sentence on what students said, using their words in quotation marks.
 
-2. ${HEADINGS.noticing}: Two to three sentences connecting what was observed to access and opportunity: participation structures, identity affirmation, task design, language assets, belonging, or rigor. Be explicit that access is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin or absent.
+2. ${HEADINGS.noticing}: Two to three sentences connecting what was observed to access and opportunity: participation structures, identity affirmation, task design, language assets, belonging, or rigor. Be explicit that access is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin or absent.${mode === "explicit" ? " If a pattern tally is included, name the counts plainly (for example, \"three of the four redirections went to Black students\") and treat them as a question to bring to the debrief, not a conclusion." : ""}
 
 3. Connection to the District Instructional Framework: Use this exact structure:
-Selected Instructional Framework Area: [name the selected instructional framework area, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
-Then write one to three sentences connecting the recorded evidence to the selected Instructional Framework Area as the district instructional anchor.
+Framework Category: [the selected category, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
+Then write one to three sentences connecting the recorded evidence to that category as the district instructional anchor. Do not list the observation type or any setting codes.
 
-4. Connection to the District Priority Lens: If no District Priority Lens was selected for this walkthrough, begin with exactly: "No district priority lens was selected for this walkthrough." Then briefly connect the evidence to the general instructional framework only, do not use lens-specific language. If a lens was selected, connect the evidence (where present) to that lens using the Priority Lens AI Guidance included with the walkthrough. If evidence for the selected lens is absent or thin, say so plainly rather than speculating.
+${hasLens ? `4. Connection to the District Priority Lens: If no District Priority Lens was selected for this walkthrough, begin with exactly: "No district priority lens was selected for this walkthrough." Then briefly connect the evidence to the general instructional framework only, do not use lens-specific language. If a lens was selected, connect the evidence (where present) to that lens using the Priority Lens AI Guidance included with the walkthrough. If evidence for the selected lens is absent or thin, say so plainly rather than speculating.\n\n` : ""}5. Recommended Next Move: Begin with the word "Consider" (for example, "Consider studying...") and name a specific next move grounded in what was observed. This move may be an evidence-gathering or coaching move, or it may be naming a candidate condition to examine together, framed as a hypothesis rather than a fix. Frame it as an invitation, not a directive.
 
-5. Recommended Next Move: Begin with exactly "Consider first..." and name a specific next move grounded in what was observed. This move may be an evidence-gathering or coaching move, or it may be naming a candidate condition to examine together, framed as a hypothesis rather than a fix. Frame it as an invitation, not a directive.
-
-6. What Not to Over-Interpret: Explicitly name one to two things this single walkthrough cannot establish, about the teacher, students, patterns, or overall instructional quality, and name what additional evidence would be needed to draw those conclusions.`;
+${hasLens ? "6" : "5"}. What Not to Over-Interpret: Explicitly name one to two things this single walkthrough cannot establish, about the teacher, students, patterns, or overall instructional quality, and name what additional evidence would be needed to draw those conclusions.`;
 
 const followUpDraftSystemPrompt = (mode: LanguageMode) => `You are a coaching and professional learning support tool for instructional observers.
 Your task is to generate a Conversation Follow-Up Draft from submitted walkthrough notes. This draft is for the observer, a coach, principal, or instructional leader, to review, personalize, and send to a teacher or team only if they choose. It is not a formal evaluation document. It is not auto-shared. It must not be sent without the observer's careful review and professional judgment.
@@ -449,7 +445,7 @@ Guidelines for each section:
 
 4. Reflection or Inquiry Question: One genuinely curious, open-ended question the observer could raise with the teacher or team to invite their perspective and reasoning. The question must feel collaborative, not accusatory or leading toward a predetermined conclusion.
 
-5. Collaborative Next Step: Begin with exactly "Consider first..." and name a specific, concrete next step the observer and teacher or team could take together, grounded directly in the walkthrough evidence. Frame as an invitation, not a directive. Do not recommend a student-level fix. Prefer an evidence-gathering, sense-making, or collaborative planning move.
+5. Collaborative Next Step: Begin with the word "Consider" (for example, "Consider studying...") and name a specific, concrete next step the observer and teacher or team could take together, grounded directly in the walkthrough evidence. Frame as an invitation, not a directive. Do not recommend a student-level fix. Prefer an evidence-gathering, sense-making, or collaborative planning move.
 
 6. Invitation to Continue the Conversation: One to two sentences inviting the teacher or team to continue the dialogue, to share their perspective, add context about what the observer may have missed, or set up a follow-up time.
 
@@ -503,7 +499,8 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
   const outputType = (rawBody?.outputType as string | undefined) ?? "observer_reflection";
   const isCoachingGuide = outputType === "coaching_conversation_guide";
   const languageMode = getLanguageMode();
-  const systemPrompt = isCoachingGuide ? coachingGuideSystemPrompt(languageMode) : summarySystemPrompt(languageMode);
+  const hasLens = !!walkthrough.bigRockLens && walkthrough.bigRockLens !== "none";
+  const systemPrompt = isCoachingGuide ? coachingGuideSystemPrompt(languageMode) : summarySystemPrompt(languageMode, hasLens);
 
   // Build the user prompt, internal notes intentionally excluded
   type IndicatorRecord = { id: string; label: string; type: string; state: "affirmed" | "watch_for" | "noted"; note: string };
