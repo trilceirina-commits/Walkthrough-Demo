@@ -67,7 +67,7 @@ function SectionCard({ label, children }: { label: string; children: React.React
       <div style={{ fontSize: "0.72rem", fontWeight: 700, color: BLUE_HERO, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: "18px" }}>
         {label}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="wt-field-grid">
         {children}
       </div>
     </div>
@@ -248,7 +248,7 @@ export default function WalkthroughSetup() {
       </div>
 
       {/* ── Page content ────────────────────────────────────────────────────── */}
-      <div style={{ maxWidth: "560px", margin: "0 auto", padding: "20px 16px 48px" }}>
+      <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "20px 16px 48px" }}>
         {sessionClosed && (
           <div style={{ backgroundColor: "#ede8df", border: "1px solid #c8bfb0", borderLeft: "4px solid #6b6560", borderRadius: "10px", padding: "24px 20px", textAlign: "center" }}>
             <Lock size={28} style={{ color: "#a39b8f", marginBottom: "12px" }} />

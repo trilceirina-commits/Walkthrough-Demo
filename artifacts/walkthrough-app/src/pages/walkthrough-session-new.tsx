@@ -64,7 +64,7 @@ function SectionCard({ label, children }: { label: string; children: React.React
       <div style={{ backgroundColor: "#f5f2ec", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px" }}>
         <span style={{ fontSize: "0.76rem", fontWeight: 800, color: BLUE_NAV, textTransform: "uppercase" as const, letterSpacing: "0.07em" }}>{label}</span>
       </div>
-      <div style={{ padding: "18px 18px", display: "flex", flexDirection: "column" as const, gap: "16px" }}>
+      <div className="wt-field-grid" style={{ padding: "18px 18px" }}>
         {children}
       </div>
     </div>
@@ -136,7 +136,7 @@ export default function WalkthroughSessionNew() {
     <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif" }}>
       {/* ── Header ── */}
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "16px clamp(16px, 5vw, 48px)" }}>
-        <div style={{ maxWidth: "600px", margin: "0 auto", display: "flex", alignItems: "center", gap: "12px" }}>
+        <div style={{ maxWidth: "1080px", margin: "0 auto", display: "flex", alignItems: "center", gap: "12px" }}>
           <Link href="/walkthrough-sessions" style={{ color: TEXT_MID, display: "flex", alignItems: "center" }}>
             <ArrowLeft size={18} />
           </Link>
@@ -147,7 +147,7 @@ export default function WalkthroughSessionNew() {
         </div>
       </div>
 
-      <div style={{ maxWidth: "600px", margin: "0 auto", padding: "20px 16px 48px" }}>
+      <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "20px 16px 48px" }}>
         <form onSubmit={handleSubmit} noValidate>
 
           {/* Guardrail */}

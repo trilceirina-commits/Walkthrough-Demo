@@ -1587,7 +1587,7 @@ export default function WalkthroughCapture() {
       </div>
 
       {/* ── Page content ─────────────────────────────────────────────────────── */}
-      <div style={{ maxWidth: "600px", margin: "0 auto", padding: "16px 14px 8px" }}>
+      <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "16px 14px 8px" }}>
 
         {/* ── Walkthrough summary ───────────────────────────────────────────── */}
         <div
@@ -1700,7 +1700,7 @@ export default function WalkthroughCapture() {
             {dimensionIndicatorLists.map((dim, dimIndex) => (
               <div key={dim.name}>
                 <DimensionHeading name={dim.name} index={dimIndex} />
-                {dim.items.map((ind) => (
+                <div className="wt-card-grid">{dim.items.map((ind) => (
                   <IndicatorCard
                     key={ind.id}
                     indicator={withObservationTypeIndicatorLabel(ind, wt.mode)}
@@ -1714,7 +1714,7 @@ export default function WalkthroughCapture() {
                     alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, domain.key)}
                     notePlaceholder="Record the evidence that fits this observation type. For meetings, capture adult discourse, data/artifacts used, assumptions, decisions, and next steps. For environment walks, capture shared-space evidence. For artifact reviews, capture what the documents reveal."
                   />
-                ))}
+                ))}</div>
               </div>
             ))}
           </CollapsibleSection>
@@ -1737,7 +1737,7 @@ export default function WalkthroughCapture() {
               onToggle={() => setCoreIndicatorsOpen((v) => !v)}
               marginBottom="24px"
             >
-              {qwIndicators.map((ind, idx) => (
+              <div className="wt-card-grid">{qwIndicators.map((ind, idx) => (
                 <IndicatorCard
                   key={ind.id}
                   indicator={ind}
@@ -1754,7 +1754,7 @@ export default function WalkthroughCapture() {
                   noteHelperText={observationTypeGuidance.evidencePrompt}
                   notePlaceholder="Record the evidence that fits this observation type. For meetings, capture adult discourse, data/artifacts used, assumptions, decisions, and next steps. For environment walks, capture shared-space evidence. For artifact reviews, capture what the documents reveal."
                 />
-              ))}
+              ))}</div>
             </CollapsibleSection>
 
             {/* ── Additional Look-Fors for Longer Observations ──────────────────── */}
@@ -1766,7 +1766,7 @@ export default function WalkthroughCapture() {
                 onToggle={() => setAdditionalLookForsOpen((v) => !v)}
                 marginBottom="24px"
               >
-                {foIndicators.map((ind, idx) => (
+                <div className="wt-card-grid">{foIndicators.map((ind, idx) => (
                   <IndicatorCard
                     key={ind.id}
                     indicator={withObservationTypeIndicatorLabel(ind, wt.mode)}
@@ -1783,7 +1783,7 @@ export default function WalkthroughCapture() {
                     onNoteToggle={() => toggleNote(ind.id)}
                     onNoteChange={(v) => { setIndicatorNotes((prev) => ({ ...prev, [ind.id]: v })); setSaveSuccess(false); setSaveError(null); }}
                   />
-                ))}
+                ))}</div>
               </CollapsibleSection>
             )}
           </>
@@ -1797,7 +1797,7 @@ export default function WalkthroughCapture() {
           onToggle={() => setWatchForsOpen((v) => !v)}
           marginBottom="24px"
         >
-          {watchFors.map((wf, idx) => (
+          <div className="wt-card-grid">{watchFors.map((wf, idx) => (
             <WatchForChip
               key={wf.id}
               wf={withObservationTypeWatchForLabel(wf, wt.mode)}
@@ -1810,7 +1810,7 @@ export default function WalkthroughCapture() {
               onNoteToggle={() => setWatchForNoteOpen((prev) => ({ ...prev, [wf.id]: !prev[wf.id] }))}
               onNoteChange={(v) => { setWatchForNotes((prev) => ({ ...prev, [wf.id]: v })); setSaveSuccess(false); setSaveError(null); }}
             />
-          ))}
+          ))}</div>
         </CollapsibleSection>
 
         {/* ── Pattern Tally (explicit mode only) ─────────────────────────────── */}
