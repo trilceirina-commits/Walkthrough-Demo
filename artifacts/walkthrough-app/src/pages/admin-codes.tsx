@@ -11,7 +11,7 @@ type CodeRow = {
   createdAt: string;
 };
 
-const NAVY = "#1a3869";
+const NAVY = "#2f4f2f";
 
 export default function AdminCodes() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -34,7 +34,7 @@ export default function AdminCodes() {
   useEffect(() => { void loadCodes(); }, []);
 
   return (
-    <main style={{ minHeight: "100dvh", background: "#f5f7fa", padding: "40px 16px", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+    <main style={{ minHeight: "100dvh", background: "#fdfaf5", padding: "40px 16px", fontFamily: "'DM Sans', Arial, sans-serif" }}>
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
         <h1 style={{ color: NAVY, fontSize: "1.5rem", fontWeight: 700, marginBottom: 8 }}>{PRODUCT_NAME}: access codes</h1>
         {error && <p role="alert" style={{ color: "#b42318", marginBottom: 16 }}>{error}</p>}
@@ -138,10 +138,10 @@ function CodeManager({ codes, reload }: { codes: CodeRow[]; reload: () => Promis
           const expired = new Date(c.expiresAt).getTime() <= Date.now();
           const status = c.revokedAt ? "Turned off" : expired ? "Expired" : "Active";
           return (
-            <div key={c.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "10px 0", borderTop: "1px solid #e2e8f0", flexWrap: "wrap" }}>
+            <div key={c.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "10px 0", borderTop: "1px solid #ddd8ce", flexWrap: "wrap" }}>
               <div>
                 <p style={{ fontWeight: 600 }}>{c.label}</p>
-                <p style={{ color: "#64748b", fontSize: "0.85rem" }}>
+                <p style={{ color: "#6b6560", fontSize: "0.85rem" }}>
                   {status} · works until {new Date(c.expiresAt).toLocaleDateString()} · {c.aiCallsUsed} of {c.maxAiCalls} AI drafts used
                 </p>
               </div>
@@ -157,7 +157,7 @@ function CodeManager({ codes, reload }: { codes: CodeRow[]; reload: () => Promis
   );
 }
 
-const card = { background: "#fff", borderRadius: 14, padding: "24px", border: "1px solid #e2e8f0", marginBottom: 20 } as const;
+const card = { background: "#fff", borderRadius: 14, padding: "24px", border: "1px solid #ddd8ce", marginBottom: 20 } as const;
 const label = { display: "block", fontWeight: 600, color: NAVY, margin: "8px 0 6px" } as const;
-const input = { width: "100%", border: "1px solid #cbd5e1", borderRadius: 8, padding: "10px 12px", marginBottom: 8 } as const;
+const input = { width: "100%", border: "1px solid #c8bfb0", borderRadius: 8, padding: "10px 12px", marginBottom: 8 } as const;
 const button = { backgroundColor: NAVY, color: "#fff", fontWeight: 600, padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", marginTop: 8 } as const;

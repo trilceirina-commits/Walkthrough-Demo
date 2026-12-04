@@ -12,23 +12,23 @@ import {
 } from "../data/walkthrough-content";
 import { getPriorityLens } from "@workspace/walkthrough-lenses";
 
-const BLUE_NAV     = "#1a3869";
-const BLUE_HERO    = "#1d5296";
-const BORDER       = "#e2e8f0";
-const TEXT_DARK    = "#1e293b";
-const TEXT_MID     = "#475569";
-const TEXT_LIGHT   = "#94a3b8";
-const GREEN        = "#2e7d32";
-const GREEN_BG     = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
+const BLUE_NAV     = "#2f4f2f";
+const BLUE_HERO    = "#3a6e3a";
+const BORDER       = "#ddd8ce";
+const TEXT_DARK    = "#1a1a1a";
+const TEXT_MID     = "#5a4e3a";
+const TEXT_LIGHT   = "#a39b8f";
+const GREEN        = "#3a6e3a";
+const GREEN_BG     = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
 const AMBER        = "#b45309";
-const AMBER_BG     = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
-const PURPLE       = "#5c35a0";
-const PURPLE_BG    = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
-const TEAL         = "#00695c";
-const TEAL_BG      = "#e0f2f1";
+const AMBER_BG     = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
+const PURPLE       = "#b85c38";
+const PURPLE_BG    = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
+const TEAL         = "#5a4e3a";
+const TEAL_BG      = "#ede8df";
 
 type CapturedIndicator = {
   id: string;
@@ -143,7 +143,7 @@ function MetaRow({ label, value }: { label: string; value: React.ReactNode }) {
 
 function CardHeader({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ backgroundColor: "#f8fafc", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px" }}>
+    <div style={{ backgroundColor: "#f5f2ec", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px" }}>
       <span style={{ fontSize: "0.72rem", fontWeight: 800, color: BLUE_NAV, textTransform: "uppercase" as const, letterSpacing: "0.07em" }}>
         {children}
       </span>
@@ -178,7 +178,7 @@ function PatternBar({ label, code, count, maxCount, submittedTotal, accent }: {
         <span style={{ fontSize: "0.73rem", fontWeight: 700, color: TEXT_DARK, flexShrink: 0 }}>{count}</span>
         <span style={{ fontSize: "0.68rem", color: TEXT_MID, flexShrink: 0, minWidth: "32px", textAlign: "right" }}>{totalPct}%</span>
       </div>
-      <div style={{ height: "6px", backgroundColor: "#e2e8f0", borderRadius: "3px", overflow: "hidden" }}>
+      <div style={{ height: "6px", backgroundColor: "#ddd8ce", borderRadius: "3px", overflow: "hidden" }}>
         <div style={{ height: "100%", width: `${barPct}%`, backgroundColor: accent, borderRadius: "3px", transition: "width 0.3s" }} />
       </div>
     </div>
@@ -196,7 +196,7 @@ function LookForRow({ label, count, maxCount, submittedTotal, accent }: {
       <span style={{ fontSize: "0.71rem", color: TEXT_MID, display: "block", marginBottom: "4px" }}>
         {count} of {submittedTotal} submitted · {totalPct}%
       </span>
-      <div style={{ height: "4px", backgroundColor: "#e2e8f0", borderRadius: "2px", overflow: "hidden" }}>
+      <div style={{ height: "4px", backgroundColor: "#ddd8ce", borderRadius: "2px", overflow: "hidden" }}>
         <div style={{ height: "100%", width: `${barPct}%`, backgroundColor: accent, borderRadius: "2px", transition: "width 0.3s" }} />
       </div>
     </div>
@@ -436,13 +436,13 @@ export default function WalkthroughSessionDetail() {
   const maxPriorityLensCount = priorityLensPatterns[0]?.count ?? 1;
 
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif" }}>
 
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "24px clamp(16px, 5vw, 48px)" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b7c99", fontWeight: 600, marginBottom: "6px" }}>
-            ← <Link href="/walkthrough-sessions" style={{ color: "#6b7c99", textDecoration: "none" }}>Group Walkthrough Sessions</Link>
+          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
+            ← <Link href="/walkthrough-sessions" style={{ color: "#6b6560", textDecoration: "none" }}>Group Walkthrough Sessions</Link>
           </p>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
             <div>
@@ -450,7 +450,7 @@ export default function WalkthroughSessionDetail() {
                 {session.title}
               </h1>
               {session.school && (
-                <p style={{ color: "#5a6e8c", fontSize: "0.88rem", marginTop: "5px", marginBottom: 0 }}>
+                <p style={{ color: "#6b6560", fontSize: "0.88rem", marginTop: "5px", marginBottom: 0 }}>
                   {session.school}
                 </p>
               )}
@@ -479,7 +479,7 @@ export default function WalkthroughSessionDetail() {
                   <button
                     type="button"
                     onClick={() => { setModalError(null); setModal("close"); }}
-                    style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", color: "#64748b", fontWeight: 600, fontSize: "0.86rem", padding: "9px 16px", borderRadius: "8px", border: "1.5px solid #cbd5e1", cursor: "pointer", fontFamily: "inherit" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", color: "#6b6560", fontWeight: 600, fontSize: "0.86rem", padding: "9px 16px", borderRadius: "8px", border: "1.5px solid #c8bfb0", cursor: "pointer", fontFamily: "inherit" }}
                   >
                     <Lock size={14} />
                     Close Session
@@ -503,11 +503,11 @@ export default function WalkthroughSessionDetail() {
                 </Link>
               </div>
               {session.status !== "closed" ? (
-                <p style={{ margin: 0, fontSize: "0.72rem", color: "#5a6e8c", textAlign: "right", lineHeight: 1.5, maxWidth: "360px" }}>
+                <p style={{ margin: 0, fontSize: "0.72rem", color: "#6b6560", textAlign: "right", lineHeight: 1.5, maxWidth: "360px" }}>
                   Use this page as home base during a group walkthrough. Close the session when the learning walk is complete — closed sessions remain available for review.
                 </p>
               ) : (
-                <p style={{ margin: 0, fontSize: "0.72rem", color: "#64748b", textAlign: "right", lineHeight: 1.5, maxWidth: "360px" }}>
+                <p style={{ margin: 0, fontSize: "0.72rem", color: "#6b6560", textAlign: "right", lineHeight: 1.5, maxWidth: "360px" }}>
                   This session is closed. You can still review submitted walkthroughs and patterns.
                 </p>
               )}
@@ -520,17 +520,17 @@ export default function WalkthroughSessionDetail() {
 
         {/* ── Closed session banner ───────────────────────────────────────── */}
         {session.status === "closed" && (
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", backgroundColor: "#f1f5f9", border: "1px solid #cbd5e1", borderLeft: "4px solid #64748b", borderRadius: "8px", padding: "12px 16px", marginBottom: "16px", fontSize: "0.82rem", color: "#475569", lineHeight: 1.6 }}>
-            <Lock size={14} style={{ flexShrink: 0, marginTop: "2px", color: "#64748b" }} />
+          <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", backgroundColor: "#ede8df", border: "1px solid #c8bfb0", borderLeft: "4px solid #6b6560", borderRadius: "8px", padding: "12px 16px", marginBottom: "16px", fontSize: "0.82rem", color: "#5a4e3a", lineHeight: 1.6 }}>
+            <Lock size={14} style={{ flexShrink: 0, marginTop: "2px", color: "#6b6560" }} />
             <div>
-              <strong style={{ display: "block", marginBottom: "2px", color: "#334155" }}>Session Closed</strong>
+              <strong style={{ display: "block", marginBottom: "2px", color: "#2a2a2a" }}>Session Closed</strong>
               This session is closed for new walkthroughs. You can still review submitted walkthroughs and patterns. Use the Reopen Session button to allow new walkthroughs.
             </div>
           </div>
         )}
 
         {/* ── Guardrail language ──────────────────────────────────────────── */}
-        <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "10px", fontSize: "0.8rem", color: "#7c5c10", lineHeight: 1.65 }}>
+        <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "10px", fontSize: "0.8rem", color: "#8a6e20", lineHeight: 1.65 }}>
           Session patterns should be used to guide collective inquiry, coaching, and professional learning. They should not be used to rank teachers, compare observers, or evaluate individual classrooms.
         </div>
         <div style={{ backgroundColor: "#fffff0", border: `1px solid #e6e682`, borderLeft: `4px solid #c8a000`, borderRadius: "8px", padding: "11px 16px", marginBottom: "20px", fontSize: "0.78rem", color: "#5a4800", lineHeight: 1.65 }}>
@@ -709,21 +709,21 @@ export default function WalkthroughSessionDetail() {
               These patterns help identify what evidence the group collected and what may still need to be gathered.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "10px" }}>
-              <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
+              <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
                 <div style={{ fontSize: "0.67rem", fontWeight: 800, color: TEXT_MID, textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: "6px" }}>Student Voice</div>
                 <div style={{ fontSize: "1.4rem", fontWeight: 800, color: PURPLE, lineHeight: 1.1 }}>{svCount}</div>
                 <div style={{ fontSize: "0.72rem", color: TEXT_MID, marginTop: "4px" }}>
                   of {submittedCount} submitted · {pct(svCount, submittedCount)}
                 </div>
               </div>
-              <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
+              <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
                 <div style={{ fontSize: "0.67rem", fontWeight: 800, color: TEXT_MID, textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: "6px" }}>Domain 5 Paired</div>
                 <div style={{ fontSize: "1.4rem", fontWeight: 800, color: TEAL, lineHeight: 1.1 }}>{domain5Count}</div>
                 <div style={{ fontSize: "0.72rem", color: TEXT_MID, marginTop: "4px" }}>
                   of {total} walkthroughs · {pct(domain5Count, total)}
                 </div>
               </div>
-              <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
+              <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px" }}>
                 <div style={{ fontSize: "0.67rem", fontWeight: 800, color: TEXT_MID, textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: "6px" }}>Developmental Reflection</div>
                 <div style={{ fontSize: "1.4rem", fontWeight: 800, color: BLUE_HERO, lineHeight: 1.1 }}>{devReflCount}</div>
                 <div style={{ fontSize: "0.72rem", color: TEXT_MID, marginTop: "4px" }}>
@@ -765,7 +765,7 @@ export default function WalkthroughSessionDetail() {
 
           {/* Linked walkthroughs card */}
           <div style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "10px", overflow: "hidden" }}>
-            <div style={{ backgroundColor: "#f8fafc", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ backgroundColor: "#f5f2ec", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "0.72rem", fontWeight: 800, color: BLUE_NAV, textTransform: "uppercase", letterSpacing: "0.07em" }}>Linked Walkthroughs</span>
               <span style={{ fontSize: "0.73rem", color: TEXT_MID }}>
                 {total} total · {submittedCount} submitted
@@ -806,7 +806,7 @@ export default function WalkthroughSessionDetail() {
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
                         <span style={{
                           fontSize: "0.68rem", fontWeight: 700, padding: "2px 7px", borderRadius: "4px",
-                          backgroundColor: w.status === "submitted" ? GREEN_BG : "#f1f5f9",
+                          backgroundColor: w.status === "submitted" ? GREEN_BG : "#ede8df",
                           color: w.status === "submitted" ? GREEN : TEXT_MID,
                           border: `1px solid ${w.status === "submitted" ? GREEN_BORDER : BORDER}`,
                         }}>
@@ -835,7 +835,7 @@ export default function WalkthroughSessionDetail() {
             )}
 
             {session.status !== "closed" && (
-              <div style={{ padding: "12px 18px", borderTop: `1px solid ${BORDER}`, backgroundColor: "#f8fafc" }}>
+              <div style={{ padding: "12px 18px", borderTop: `1px solid ${BORDER}`, backgroundColor: "#f5f2ec" }}>
                 <Link
                   href={`/walkthrough-tool/new?sessionId=${session.id}`}
                   style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: BLUE_HERO, fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}
@@ -859,7 +859,7 @@ export default function WalkthroughSessionDetail() {
 
           <div style={{ padding: "16px 18px" }}>
             {/* guardrail note */}
-            <div style={{ fontSize: "0.78rem", color: "#475569", lineHeight: 1.6, marginBottom: "14px", backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "7px", padding: "10px 13px" }}>
+            <div style={{ fontSize: "0.78rem", color: "#5a4e3a", lineHeight: 1.6, marginBottom: "14px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "7px", padding: "10px 13px" }}>
               Session patterns should guide collective inquiry, coaching, and professional learning. They should not rank teachers, compare classrooms, or serve as evaluation evidence. Frequency is not truth — a pattern reflects what observers noticed, not what is definitively happening. Watch-fors are inquiry flags, not failures.
             </div>
 
@@ -879,7 +879,7 @@ export default function WalkthroughSessionDetail() {
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "7px",
                   padding: "9px 18px", borderRadius: "8px", border: "none",
-                  backgroundColor: synthesisLoading ? "#90a4c4" : BLUE_HERO,
+                  backgroundColor: synthesisLoading ? "#a39b8f" : BLUE_HERO,
                   color: "#fff", fontWeight: 700, fontSize: "0.86rem",
                   cursor: synthesisLoading ? "not-allowed" : "pointer",
                   fontFamily: "inherit",
@@ -933,7 +933,7 @@ export default function WalkthroughSessionDetail() {
       {/* ── Close / Reopen modal ─────────────────────────────────────────── */}
       {modal !== null && (
         <div
-          style={{ position: "fixed", inset: 0, backgroundColor: "rgba(15,23,42,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: "20px" }}
+          style={{ position: "fixed", inset: 0, backgroundColor: "rgba(42,31,26,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: "20px" }}
           onClick={handleModalCancel}
         >
           <div
@@ -945,11 +945,11 @@ export default function WalkthroughSessionDetail() {
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <div style={{
                   width: "36px", height: "36px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-                  backgroundColor: modal === "close" ? "#fff7ed" : "#f0fdf4",
+                  backgroundColor: modal === "close" ? "#fff7ed" : "#eef5ee",
                 }}>
                   {modal === "close"
                     ? <Lock size={18} style={{ color: "#d97706" }} />
-                    : <Unlock size={18} style={{ color: "#16a34a" }} />
+                    : <Unlock size={18} style={{ color: "#3a6e3a" }} />
                   }
                 </div>
                 <h2 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", lineHeight: 1.3 }}>
@@ -960,14 +960,14 @@ export default function WalkthroughSessionDetail() {
                 type="button"
                 onClick={handleModalCancel}
                 disabled={modalLoading}
-                style={{ background: "none", border: "none", cursor: modalLoading ? "not-allowed" : "pointer", color: "#94a3b8", padding: "2px", marginLeft: "8px", flexShrink: 0 }}
+                style={{ background: "none", border: "none", cursor: modalLoading ? "not-allowed" : "pointer", color: "#a39b8f", padding: "2px", marginLeft: "8px", flexShrink: 0 }}
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Body */}
-            <div style={{ padding: "0 24px 20px", fontSize: "0.875rem", color: "#475569", lineHeight: 1.65 }}>
+            <div style={{ padding: "0 24px 20px", fontSize: "0.875rem", color: "#5a4e3a", lineHeight: 1.65 }}>
               <p style={{ margin: "0 0 10px" }}>
                 {modal === "close"
                   ? "Closed sessions remain available for review, but new walkthroughs cannot be added unless the session is reopened."
@@ -975,7 +975,7 @@ export default function WalkthroughSessionDetail() {
                 }
               </p>
               {modal === "close" && (
-                <p style={{ margin: 0, fontSize: "0.8rem", color: "#64748b", fontStyle: "italic" }}>
+                <p style={{ margin: 0, fontSize: "0.8rem", color: "#6b6560", fontStyle: "italic" }}>
                   This does not delete any walkthroughs or session data.
                 </p>
               )}
@@ -988,12 +988,12 @@ export default function WalkthroughSessionDetail() {
             </div>
 
             {/* Footer */}
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", padding: "16px 24px", borderTop: "1px solid #f1f5f9", backgroundColor: "#f8fafc" }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", padding: "16px 24px", borderTop: "1px solid #ede8df", backgroundColor: "#f5f2ec" }}>
               <button
                 type="button"
                 onClick={handleModalCancel}
                 disabled={modalLoading}
-                style={{ padding: "9px 18px", borderRadius: "8px", border: "1.5px solid #cbd5e1", backgroundColor: "#fff", color: "#475569", fontWeight: 600, fontSize: "0.86rem", cursor: modalLoading ? "not-allowed" : "pointer", fontFamily: "inherit", opacity: modalLoading ? 0.6 : 1 }}
+                style={{ padding: "9px 18px", borderRadius: "8px", border: "1.5px solid #c8bfb0", backgroundColor: "#fff", color: "#5a4e3a", fontWeight: 600, fontSize: "0.86rem", cursor: modalLoading ? "not-allowed" : "pointer", fontFamily: "inherit", opacity: modalLoading ? 0.6 : 1 }}
               >
                 Cancel
               </button>
@@ -1004,7 +1004,7 @@ export default function WalkthroughSessionDetail() {
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "6px",
                   padding: "9px 20px", borderRadius: "8px", border: "none",
-                  backgroundColor: modal === "close" ? "#d97706" : "#16a34a",
+                  backgroundColor: modal === "close" ? "#d97706" : "#3a6e3a",
                   color: "#fff", fontWeight: 700, fontSize: "0.86rem",
                   cursor: modalLoading ? "not-allowed" : "pointer",
                   fontFamily: "inherit", opacity: modalLoading ? 0.75 : 1,

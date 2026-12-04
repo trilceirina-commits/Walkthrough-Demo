@@ -78,13 +78,13 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 210 20% 97%;
-  --foreground: 215 30% 15%;
-  --border: 214 20% 90%;
+  --background: 40 33% 98%; /* #fdfaf5 */
+  --foreground: 0 0% 10%; /* #1a1a1a */
+  --border: 39 20% 85%; /* #ddd8ce */
   
-  --card: 0 0% 100%;
-  --card-foreground: 215 30% 15%;
-  --card-border: 214 20% 90%;
+  --card: 40 25% 95%; /* #f5f2ec */
+  --card-foreground: 0 0% 10%;
+  --card-border: 39 20% 85%;
   
   --sidebar: 210 20% 97%;
   --sidebar-foreground: 215 30% 15%;
@@ -99,16 +99,16 @@
   --popover-foreground: 215 30% 15%;
   --popover-border: 214 20% 90%;
   
-  --primary: 214 52% 24%; /* Deep Navy */
+  --primary: 120 31% 33%; /* #3a6e3a Sage */
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 155 40% 30%; /* Forest Green */
+  --secondary: 20 54% 47%; /* #b85c38 Terracotta */
   --secondary-foreground: 0 0% 100%;
   
-  --muted: 210 20% 92%;
-  --muted-foreground: 215 15% 45%;
+  --muted: 40 20% 92%;
+  --muted-foreground: 25 6% 40%; /* #6b6560 */
   
-  --accent: 155 40% 30%;
+  --accent: 44 62% 33%; /* #8a6e20 Gold */
   --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84% 60%;
@@ -123,8 +123,8 @@
   --chart-4: 300 70% 40%;
   --chart-5: 0 60% 50%;
 
-  --app-font-sans: 'Georgia', serif;
-  --app-font-serif: 'Georgia', serif;
+  --app-font-sans: 'DM Sans', Arial, sans-serif;
+  --app-font-serif: 'DM Serif Display', Georgia, serif;
   --app-font-mono: 'Menlo', monospace;
   --radius: .5rem;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -349,4 +349,15 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+}
+/* Analyzer-style type: DM Sans for reading, DM Serif Display for page and section titles */
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #fdfaf5;
+  color: #1a1a1a;
+}
+h1, h2 {
+  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
 }

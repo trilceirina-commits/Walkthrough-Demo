@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const DEFAULT_NAV_BLUE = "#1a3869";
+const DEFAULT_NAV_BLUE = "#2f4f2f";
 const DEFAULT_GREEN = "#4caf50";
 const DEFAULT_TEXT_DARK = "#333333";
 const DEFAULT_TEXT_MID = "#555555";
@@ -61,11 +61,11 @@ export function ProcessStepList({
           <div
             key={step.number}
             style={{
-              backgroundColor: isActive || isComplete ? "#ffffff" : "#f1f5f9",
+              backgroundColor: isActive || isComplete ? "#ffffff" : "#ede8df",
               border: isActive ? `2px solid ${colors.navBlue}` : `1px solid ${colors.border}`,
               borderRadius: "12px",
               padding: "12px 14px",
-              boxShadow: isActive ? "0 10px 22px rgba(26, 56, 105, 0.12)" : "none",
+              boxShadow: isActive ? "0 10px 22px rgba(47, 79, 47, 0.12)" : "none",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "7px" }}>
@@ -196,7 +196,7 @@ export function SelectedSummaryBox({
     <div
       style={{
         marginTop: "22px",
-        backgroundColor: "#f8fafc",
+        backgroundColor: "#f5f2ec",
         border: `1px solid ${colors.border}`,
         borderRadius: "10px",
         padding: "16px 18px",
@@ -280,7 +280,7 @@ export function CollapsibleSupportSection({
         onClick={onToggle}
         style={{
           width: "100%",
-          backgroundColor: open ? "#f8fafc" : "#ffffff",
+          backgroundColor: open ? "#f5f2ec" : "#ffffff",
           border: "none",
           borderBottom: open ? `1px solid ${colors.border}` : "none",
           cursor: "pointer",
@@ -352,8 +352,8 @@ export function StarterPromptList({
           onClick={() => onSelectPrompt(prompt)}
           style={{
             textAlign: "left",
-            backgroundColor: selectedPrompt === prompt ? "#e8f0fb" : colors.grayBg,
-            border: `1px solid ${selectedPrompt === prompt ? colors.navBlue : "#d0daea"}`,
+            backgroundColor: selectedPrompt === prompt ? "#eef5ee" : colors.grayBg,
+            border: `1px solid ${selectedPrompt === prompt ? colors.navBlue : "#c8bfb0"}`,
             borderRadius: "8px",
             padding: "13px 16px",
             fontSize: "0.86rem",
@@ -364,7 +364,7 @@ export function StarterPromptList({
             transition: "background-color 0.1s",
           }}
           onMouseEnter={(e) => {
-            if (selectedPrompt !== prompt) e.currentTarget.style.backgroundColor = "#e8f0fb";
+            if (selectedPrompt !== prompt) e.currentTarget.style.backgroundColor = "#eef5ee";
           }}
           onMouseLeave={(e) => {
             if (selectedPrompt !== prompt) e.currentTarget.style.backgroundColor = colors.grayBg;

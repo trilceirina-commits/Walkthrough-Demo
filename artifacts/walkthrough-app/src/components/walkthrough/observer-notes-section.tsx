@@ -58,23 +58,23 @@ export function ObserverNotesSection({
 
   return (
     <section aria-label="Observer Notes" style={{ marginBottom: "12px" }}>
-      <h3 style={{ fontSize: "0.72rem", fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 6px" }}>
+      <h3 style={{ fontSize: "0.72rem", fontWeight: 700, color: "#5a4e3a", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 6px" }}>
         Observer Notes
       </h3>
-      <p style={{ fontSize: "0.76rem", color: "#475569", margin: "0 0 10px", lineHeight: 1.5 }}>
+      <p style={{ fontSize: "0.76rem", color: "#5a4e3a", margin: "0 0 10px", lineHeight: 1.5 }}>
         {OBSERVER_NOTES_DESCRIPTION}
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
         {notes.map((indicator, index) => (
           <div key={`${indicator.sourceLabel ?? ""}:${indicator.id}:${index}`}
-            style={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderLeft: "3px solid #64748b", borderRadius: "6px", padding: "9px 12px", overflowWrap: "anywhere" }}>
+            style={{ backgroundColor: "#f5f2ec", border: "1px solid #ddd8ce", borderLeft: "3px solid #6b6560", borderRadius: "6px", padding: "9px 12px", overflowWrap: "anywhere" }}>
             {indicator.sourceLabel && (
-              <p style={{ fontSize: "0.72rem", color: "#475569", margin: "0 0 4px" }}>{indicator.sourceLabel}</p>
+              <p style={{ fontSize: "0.72rem", color: "#5a4e3a", margin: "0 0 4px" }}>{indicator.sourceLabel}</p>
             )}
-            <p style={{ fontSize: "0.82rem", color: "#1e293b", margin: 0, lineHeight: 1.55 }}>
+            <p style={{ fontSize: "0.82rem", color: "#1a1a1a", margin: 0, lineHeight: 1.55 }}>
               {indicatorLabel(indicator)}
             </p>
-            <p style={{ fontSize: "0.76rem", color: "#475569", margin: "5px 0 0", lineHeight: 1.5, fontStyle: "italic", whiteSpace: "pre-wrap" }}>
+            <p style={{ fontSize: "0.76rem", color: "#5a4e3a", margin: "5px 0 0", lineHeight: 1.5, fontStyle: "italic", whiteSpace: "pre-wrap" }}>
               Observation note: {indicator.note}
             </p>
           </div>

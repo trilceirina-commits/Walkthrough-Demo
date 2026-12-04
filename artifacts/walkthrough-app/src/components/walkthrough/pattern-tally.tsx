@@ -1,8 +1,8 @@
 import { PATTERN_TALLY_COLUMNS, PATTERN_TALLY_ROWS, type PatternTally } from "@workspace/walkthrough-lenses";
 
-const NAVY = "#1a3869";
-const BORDER = "#e2e8f0";
-const TEXT_MID = "#475569";
+const NAVY = "#2f4f2f";
+const BORDER = "#ddd8ce";
+const TEXT_MID = "#5a4e3a";
 
 /**
  * Explicit mode only. A quick count of who is called on, praised for thinking,
@@ -40,7 +40,7 @@ export function PatternTallyCard({
           <tbody>
             {PATTERN_TALLY_ROWS.map((row) => (
               <tr key={row.key}>
-                <td style={{ padding: "8px", borderBottom: `1px solid ${BORDER}`, fontWeight: 600, color: "#1e293b" }}>{row.label}</td>
+                <td style={{ padding: "8px", borderBottom: `1px solid ${BORDER}`, fontWeight: 600, color: "#1a1a1a" }}>{row.label}</td>
                 {PATTERN_TALLY_COLUMNS.map((col) => (
                   <td key={col.key} style={{ padding: "6px 4px", borderBottom: `1px solid ${BORDER}`, textAlign: "center" }}>
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
@@ -57,7 +57,7 @@ export function PatternTallyCard({
                         type="button"
                         aria-label={`Add one: ${row.label}, ${col.label}`}
                         onClick={() => bump(row.key, col.key, 1)}
-                        style={{ width: 26, height: 26, borderRadius: 6, border: `1px solid ${NAVY}`, background: "#eef2ff", color: NAVY, cursor: "pointer", fontWeight: 700 }}
+                        style={{ width: 26, height: 26, borderRadius: 6, border: `1px solid ${NAVY}`, background: "#eef5ee", color: NAVY, cursor: "pointer", fontWeight: 700 }}
                       >
                         +
                       </button>

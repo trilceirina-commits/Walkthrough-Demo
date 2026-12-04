@@ -2,20 +2,20 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ShieldCheck, Printer, MessageSquare } from "lucide-react";
 
-const BLUE_NAV = "#1a3869";
-const BLUE_HERO = "#1d5296";
-const BORDER = "#e2e8f0";
-const TEXT_DARK = "#1e293b";
-const TEXT_MID = "#475569";
-const GREEN = "#2e7d32";
-const GREEN_BG = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
+const BLUE_NAV = "#2f4f2f";
+const BLUE_HERO = "#3a6e3a";
+const BORDER = "#ddd8ce";
+const TEXT_DARK = "#1a1a1a";
+const TEXT_MID = "#5a4e3a";
+const GREEN = "#3a6e3a";
+const GREEN_BG = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
 const AMBER = "#b45309";
-const AMBER_BG = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
-const PURPLE = "#5c35a0";
-const PURPLE_BG = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
+const AMBER_BG = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
+const PURPLE = "#b85c38";
+const PURPLE_BG = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
 
 const levels = [
   {
@@ -99,8 +99,8 @@ const domains = [
     title: "Domain 2: Rigorous and Responsive Instruction",
     shortTitle: "Domain 2",
     accent: BLUE_HERO,
-    bg: "#f0f5ff",
-    border: "#c7d7f5",
+    bg: "#eef5ee",
+    border: "#c4d9c4",
     dimensions: [
       {
         name: "Access to grade-level thinking",
@@ -260,9 +260,9 @@ const domains = [
     id: "domain-5",
     title: "Domain 5: Equity-Explicit Look-Fors",
     shortTitle: "Domain 5",
-    accent: "#00695c",
-    bg: "#e0f2f1",
-    border: "#80cbc4",
+    accent: "#5a4e3a",
+    bg: "#ede8df",
+    border: "#c8bfb0",
     dimensions: [
       {
         name: "Naming identity, power, and patterns",
@@ -381,7 +381,7 @@ function DimensionCard({
             className="rubrics-print-level-box"
             key={label}
             style={{
-              backgroundColor: "#f8fafc",
+              backgroundColor: "#f5f2ec",
               border: `1px solid ${BORDER}`,
               borderRadius: "10px",
               padding: "14px",
@@ -449,9 +449,9 @@ export default function WalkthroughRubricsPrint() {
     <div
       className="rubrics-print-root"
       style={{
-        background: "#f5f7fa",
+        background: "#fdfaf5",
         minHeight: "100%",
-        fontFamily: "'Open Sans', Arial, sans-serif",
+        fontFamily: "'DM Sans', Arial, sans-serif",
         overflowX: "hidden",
       }}
     >
@@ -614,8 +614,8 @@ export default function WalkthroughRubricsPrint() {
         }}
       >
         <div style={{ maxWidth: "1040px", margin: "0 auto" }}>
-          <p className="rubrics-print-back-link" style={{ fontSize: "0.78rem", color: "#6b7c99", fontWeight: 600, marginBottom: "6px" }}>
-            <Link href="/walkthrough-rubrics" style={{ color: "#6b7c99", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+          <p className="rubrics-print-back-link" style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
+            <Link href="/walkthrough-rubrics" style={{ color: "#6b6560", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
               <ArrowLeft size={14} />
               Walkthrough Rubrics
             </Link>

@@ -13,18 +13,18 @@ import {
 import { GuidanceCardRow } from "@/components/visual-supports";
 import { FRAMEWORK_AREAS, SIX_AREAS, lookForsForCategory, type FrameworkCategory } from "@workspace/walkthrough-lenses";
 
-const BLUE_NAV = "#1a3869";
-const BLUE_HERO = "#1d5296";
-const BORDER = "#e2e8f0";
-const TEXT_DARK = "#1e293b";
-const TEXT_MID = "#475569";
-const TEXT_LIGHT = "#64748b";
-const GREEN = "#2e7d32";
-const GREEN_BG = "#f0f7f0";
+const BLUE_NAV = "#2f4f2f";
+const BLUE_HERO = "#3a6e3a";
+const BORDER = "#ddd8ce";
+const TEXT_DARK = "#1a1a1a";
+const TEXT_MID = "#5a4e3a";
+const TEXT_LIGHT = "#6b6560";
+const GREEN = "#3a6e3a";
+const GREEN_BG = "#eef5ee";
 const AMBER = "#b45309";
-const AMBER_BG = "#fffbeb";
-const PURPLE = "#5c35a0";
-const PURPLE_BG = "#f5f1fc";
+const AMBER_BG = "#fdf8ec";
+const PURPLE = "#b85c38";
+const PURPLE_BG = "#faf3ef";
 
 const frameworkAreas = FRAMEWORK_AREAS.map((area) => ({
   title: area.label,
@@ -128,7 +128,7 @@ function ObservationTypeCard({
 
   return (
     <div style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "20px", display: "flex", gap: "14px", alignItems: "flex-start" }}>
-      <div style={{ width: "42px", height: "42px", borderRadius: "10px", backgroundColor: "#eef2ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <div style={{ width: "42px", height: "42px", borderRadius: "10px", backgroundColor: "#eef5ee", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
         <Icon size={19} style={{ color: BLUE_HERO }} />
       </div>
       <div>
@@ -156,7 +156,7 @@ function FrameworkCard({
   };
 }) {
   return (
-    <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "18px" }}>
+    <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "18px" }}>
       <h3 style={{ margin: "0 0 8px", color: BLUE_NAV, fontSize: "0.98rem", fontWeight: 800 }}>
         {area.title}
       </h3>
@@ -194,7 +194,7 @@ function DomainGuideCard({
             {domain.title}
           </h2>
         </div>
-        <div style={{ backgroundColor: GREEN_BG, color: GREEN, border: "1px solid #a5d6a7", borderRadius: "999px", padding: "7px 12px", fontSize: "0.76rem", fontWeight: 800, whiteSpace: "nowrap" }}>
+        <div style={{ backgroundColor: GREEN_BG, color: GREEN, border: "1px solid #c4d9c4", borderRadius: "999px", padding: "7px 12px", fontSize: "0.76rem", fontWeight: 800, whiteSpace: "nowrap" }}>
           Non-evaluative guide
         </div>
       </div>
@@ -204,7 +204,7 @@ function DomainGuideCard({
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
-        <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "18px" }}>
+        <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "18px" }}>
           <h3 style={{ margin: "0 0 12px", color: TEXT_DARK, fontSize: "0.92rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "8px" }}>
             <Search size={16} />
             Observable evidence might include
@@ -242,12 +242,12 @@ function DomainGuideCard({
 
 export default function WalkthroughEvidenceGuides() {
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%", fontFamily: "'Open Sans', Arial, sans-serif", overflowX: "hidden" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif", overflowX: "hidden" }}>
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "24px clamp(16px, 5vw, 48px)" }}>
         <div style={{ maxWidth: "1040px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b7c99", fontWeight: 600, marginBottom: "6px" }}>
+          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
             ←{" "}
-            <Link href="/walkthrough-tool" style={{ color: "#6b7c99", textDecoration: "none" }}>
+            <Link href="/walkthrough-tool" style={{ color: "#6b6560", textDecoration: "none" }}>
               Walkthrough Tool
             </Link>
           </p>
@@ -331,7 +331,7 @@ export default function WalkthroughEvidenceGuides() {
               <h2 style={{ margin: "0 0 12px", fontSize: "1.08rem", fontWeight: 800 }}>
                 Developmental reflection questions
               </h2>
-              <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.88rem", lineHeight: 1.7, color: "#e2e8f0" }}>
+              <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.88rem", lineHeight: 1.7, color: "#ddd8ce" }}>
                 {reflectionQuestions.map((question) => (
                   <li key={question}>{question}</li>
                 ))}

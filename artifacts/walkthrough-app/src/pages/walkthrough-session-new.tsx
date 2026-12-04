@@ -10,18 +10,18 @@ import {
 import { FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
 import { SCHOOLS } from "../lib/schools";
 
-const BLUE_NAV    = "#1a3869";
-const BLUE_HERO   = "#1d5296";
-const BORDER      = "#e2e8f0";
-const TEXT_DARK   = "#1e293b";
-const TEXT_MID    = "#475569";
+const BLUE_NAV    = "#2f4f2f";
+const BLUE_HERO   = "#3a6e3a";
+const BORDER      = "#ddd8ce";
+const TEXT_DARK   = "#1a1a1a";
+const TEXT_MID    = "#5a4e3a";
 const RED         = "#c62828";
 const AMBER       = "#b45309";
-const AMBER_BG    = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
-const PURPLE      = "#5c35a0";
-const PURPLE_BG   = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
+const AMBER_BG    = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
+const PURPLE      = "#b85c38";
+const PURPLE_BG   = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
 
 
 function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
@@ -61,7 +61,7 @@ function textareaStyle(): React.CSSProperties {
 function SectionCard({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "10px", marginBottom: "20px", overflow: "hidden" }}>
-      <div style={{ backgroundColor: "#f8fafc", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px" }}>
+      <div style={{ backgroundColor: "#f5f2ec", borderBottom: `1px solid ${BORDER}`, padding: "11px 18px" }}>
         <span style={{ fontSize: "0.76rem", fontWeight: 800, color: BLUE_NAV, textTransform: "uppercase" as const, letterSpacing: "0.07em" }}>{label}</span>
       </div>
       <div style={{ padding: "18px 18px", display: "flex", flexDirection: "column" as const, gap: "16px" }}>
@@ -133,7 +133,7 @@ export default function WalkthroughSessionNew() {
   }
 
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif" }}>
       {/* ── Header ── */}
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "16px clamp(16px, 5vw, 48px)" }}>
         <div style={{ maxWidth: "600px", margin: "0 auto", display: "flex", alignItems: "center", gap: "12px" }}>
@@ -151,7 +151,7 @@ export default function WalkthroughSessionNew() {
         <form onSubmit={handleSubmit} noValidate>
 
           {/* Guardrail */}
-          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "20px", fontSize: "0.8rem", color: "#7c5c10", lineHeight: 1.65 }}>
+          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "20px", fontSize: "0.8rem", color: "#8a6e20", lineHeight: 1.65 }}>
             Group walkthrough sessions are designed for collective learning and coaching. Session patterns should not be used to rank teachers, compare observers, or evaluate individual classrooms.
           </div>
 
@@ -231,7 +231,7 @@ export default function WalkthroughSessionNew() {
                     style={{
                       display: "flex", alignItems: "center", gap: "10px", padding: "10px 13px",
                       borderRadius: "8px", border: `1px solid ${form.bigRockLens === opt.value ? BLUE_HERO : BORDER}`,
-                      backgroundColor: opt.disabled ? "#f8fafc" : form.bigRockLens === opt.value ? "#f0f5ff" : "#fff",
+                      backgroundColor: opt.disabled ? "#f5f2ec" : form.bigRockLens === opt.value ? "#eef5ee" : "#fff",
                       cursor: opt.disabled ? "not-allowed" : "pointer", opacity: opt.disabled ? 0.6 : 1,
                     }}
                   >
@@ -245,7 +245,7 @@ export default function WalkthroughSessionNew() {
                       {opt.label}
                     </span>
                     {opt.comingSoon && (
-                      <span style={{ fontSize: "0.68rem", color: TEXT_MID, backgroundColor: "#f1f5f9", border: `1px solid ${BORDER}`, borderRadius: "4px", padding: "1px 6px", marginLeft: "auto", flexShrink: 0 }}>
+                      <span style={{ fontSize: "0.68rem", color: TEXT_MID, backgroundColor: "#ede8df", border: `1px solid ${BORDER}`, borderRadius: "4px", padding: "1px 6px", marginLeft: "auto", flexShrink: 0 }}>
                         Coming soon
                       </span>
                     )}
@@ -290,7 +290,7 @@ export default function WalkthroughSessionNew() {
             <button
               type="submit"
               disabled={saving}
-              style={{ flex: 2, padding: "13px", borderRadius: "9px", backgroundColor: saving ? "#90a4c4" : BLUE_HERO, color: "#fff", fontWeight: 700, fontSize: "0.95rem", border: "none", cursor: saving ? "not-allowed" : "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+              style={{ flex: 2, padding: "13px", borderRadius: "9px", backgroundColor: saving ? "#a39b8f" : BLUE_HERO, color: "#fff", fontWeight: 700, fontSize: "0.95rem", border: "none", cursor: saving ? "not-allowed" : "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
             >
               {saving && <Loader2 size={16} style={{ animation: "spin 1s linear infinite" }} />}
               {saving ? "Creating session…" : "Create Session"}

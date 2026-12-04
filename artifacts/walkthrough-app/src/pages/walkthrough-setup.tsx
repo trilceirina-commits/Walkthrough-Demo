@@ -12,22 +12,22 @@ import { FOCUS_AREA_OPTIONS, focusAreaOrDefault } from "../data/walkthrough-focu
 import { SCHOOLS } from "../lib/schools";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
-const BLUE_NAV    = "#1a3869";
-const BLUE_HERO   = "#1d5296";
-const BORDER      = "#e2e8f0";
-const TEXT_DARK   = "#1e293b";
-const TEXT_MID    = "#475569";
+const BLUE_NAV    = "#2f4f2f";
+const BLUE_HERO   = "#3a6e3a";
+const BORDER      = "#ddd8ce";
+const TEXT_DARK   = "#1a1a1a";
+const TEXT_MID    = "#5a4e3a";
 const RED         = "#c62828";
 const RED_BG      = "#fff5f5";
 const AMBER       = "#b45309";
-const AMBER_BG    = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
-const GREEN_DARK  = "#1b5e20";
-const GREEN_BG    = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
-const PURPLE      = "#5c35a0";
-const PURPLE_BG   = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
+const AMBER_BG    = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
+const GREEN_DARK  = "#2f4f2f";
+const GREEN_BG    = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
+const PURPLE      = "#b85c38";
+const PURPLE_BG   = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
 
 const SCHOOL_LEVEL_OPTIONS = [
   { value: "elementary",        label: "Elementary" },
@@ -232,7 +232,7 @@ export default function WalkthroughSetup() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#f7f9fc", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+    <div style={{ minHeight: "100vh", backgroundColor: "#f5f2ec", fontFamily: "'DM Sans', Arial, sans-serif" }}>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
 
       {/* ── Top bar ─────────────────────────────────────────────────────────── */}
@@ -250,10 +250,10 @@ export default function WalkthroughSetup() {
       {/* ── Page content ────────────────────────────────────────────────────── */}
       <div style={{ maxWidth: "560px", margin: "0 auto", padding: "20px 16px 48px" }}>
         {sessionClosed && (
-          <div style={{ backgroundColor: "#f1f5f9", border: "1px solid #cbd5e1", borderLeft: "4px solid #64748b", borderRadius: "10px", padding: "24px 20px", textAlign: "center" }}>
-            <Lock size={28} style={{ color: "#94a3b8", marginBottom: "12px" }} />
-            <p style={{ fontWeight: 700, color: "#334155", fontSize: "1rem", margin: "0 0 6px" }}>This session is closed</p>
-            <p style={{ fontSize: "0.84rem", color: "#475569", margin: "0 0 16px", lineHeight: 1.6 }}>
+          <div style={{ backgroundColor: "#ede8df", border: "1px solid #c8bfb0", borderLeft: "4px solid #6b6560", borderRadius: "10px", padding: "24px 20px", textAlign: "center" }}>
+            <Lock size={28} style={{ color: "#a39b8f", marginBottom: "12px" }} />
+            <p style={{ fontWeight: 700, color: "#2a2a2a", fontSize: "1rem", margin: "0 0 6px" }}>This session is closed</p>
+            <p style={{ fontSize: "0.84rem", color: "#5a4e3a", margin: "0 0 16px", lineHeight: 1.6 }}>
               {sessionTitle ? `"${sessionTitle}"` : "This group walkthrough session"} is closed for new walkthroughs. Reopen the session before adding new walkthroughs.
             </p>
             {sessionId && (
@@ -276,7 +276,7 @@ export default function WalkthroughSetup() {
             </strong>
             This walkthrough is set up for a classroom instructional walk. Add your visit length, school, teacher identifier, and focus area, then begin. Need a different focus, a non-classroom observation, or a district priority lens? Use Change setup.
           </div>
-          <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "11px 16px", marginBottom: "20px", fontSize: "0.8rem", color: BLUE_NAV, lineHeight: 1.6, display: "flex", gap: "10px", alignItems: "flex-start" }}>
+          <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "11px 16px", marginBottom: "20px", fontSize: "0.8rem", color: BLUE_NAV, lineHeight: 1.6, display: "flex", gap: "10px", alignItems: "flex-start" }}>
             <Info size={13} style={{ flexShrink: 0, marginTop: "2px" }} />
             <span>Avoid drawing conclusions from a single moment. Use this tool to name evidence, generate questions, and identify what to learn next.</span>
           </div>
@@ -376,7 +376,7 @@ export default function WalkthroughSetup() {
                 ))}
               </select>
               {showDefaultFocusHint && (
-                <p style={{ fontSize: "0.76rem", color: "#7c5c10", backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderRadius: "6px", padding: "7px 10px", margin: "8px 0 0", lineHeight: 1.5 }}>
+                <p style={{ fontSize: "0.76rem", color: "#8a6e20", backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderRadius: "6px", padding: "7px 10px", margin: "8px 0 0", lineHeight: 1.5 }}>
                   The framework area is still set for a classroom instructional walk — check that it fits this observation type.
                 </p>
               )}
@@ -387,7 +387,7 @@ export default function WalkthroughSetup() {
           <SectionCard label="Instructional Framework Focus">
 
             {/* ── How to choose your focus (collapsible) ───────────────────── */}
-            <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", overflow: "hidden" }}>
+            <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", overflow: "hidden" }}>
               <button
                 type="button"
                 onClick={() => setShowFocusGuide((v) => !v)}
@@ -440,7 +440,7 @@ export default function WalkthroughSetup() {
                 Which area should I choose?
               </button>
               {showDomainGuide && (
-                <div style={{ marginTop: "6px", backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "7px 10px", fontSize: "0.74rem", color: TEXT_DARK, lineHeight: 1.5 }}>
+                <div style={{ marginTop: "6px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "7px 10px", fontSize: "0.74rem", color: TEXT_DARK, lineHeight: 1.5 }}>
                   {[
                     { label: "Environment", items: ["belonging", "routines", "representation", "materials", "restorative interactions", "safety and inclusion"] },
                     { label: "Planning", items: ["lesson design", "vocabulary", "resources", "collaborative planning", "standards-aligned tasks", "data-informed preparation"] },
@@ -475,7 +475,7 @@ export default function WalkthroughSetup() {
                       </p>
                     )}
                     {showLookFors && (
-                      <div style={{ marginTop: "6px", backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "8px 10px" }}>
+                      <div style={{ marginTop: "6px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "8px 10px" }}>
                         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                           {d.lookFors.map((lf) => (
                             <div key={lf.code} style={{ display: "flex", gap: "7px", alignItems: "baseline", fontSize: "0.74rem", lineHeight: 1.4, color: TEXT_DARK }}>
@@ -521,7 +521,7 @@ export default function WalkthroughSetup() {
                         display: "flex", alignItems: "center", gap: "10px",
                         padding: "10px 13px", borderRadius: "8px",
                         border: `1px solid ${form.bigRockLens === opt.value ? BLUE_HERO : BORDER}`,
-                        backgroundColor: isDisabled ? "#f8fafc" : form.bigRockLens === opt.value ? "#f0f5ff" : "#fff",
+                        backgroundColor: isDisabled ? "#f5f2ec" : form.bigRockLens === opt.value ? "#eef5ee" : "#fff",
                         cursor: isDisabled ? "not-allowed" : "pointer",
                         opacity: isDisabled ? 0.6 : 1,
                       }}
@@ -539,7 +539,7 @@ export default function WalkthroughSetup() {
                         {displayLabel}
                       </span>
                       {!isNowAvailable && opt.comingSoon && (
-                        <span style={{ fontSize: "0.68rem", color: TEXT_MID, backgroundColor: "#f1f5f9", border: `1px solid ${BORDER}`, borderRadius: "4px", padding: "1px 6px", marginLeft: "auto", flexShrink: 0 }}>
+                        <span style={{ fontSize: "0.68rem", color: TEXT_MID, backgroundColor: "#ede8df", border: `1px solid ${BORDER}`, borderRadius: "4px", padding: "1px 6px", marginLeft: "auto", flexShrink: 0 }}>
                           Coming soon
                         </span>
                       )}
@@ -548,12 +548,12 @@ export default function WalkthroughSetup() {
                 })}
               </div>
               {form.bigRockLens === "mtss" && (
-                <div style={{ marginTop: "10px", backgroundColor: PURPLE_BG, border: `1px solid ${PURPLE_BORDER}`, borderLeft: `3px solid ${PURPLE}`, borderRadius: "6px", padding: "10px 13px", fontSize: "0.77rem", color: "#3d2274", lineHeight: 1.6 }}>
+                <div style={{ marginTop: "10px", backgroundColor: PURPLE_BG, border: `1px solid ${PURPLE_BORDER}`, borderLeft: `3px solid ${PURPLE}`, borderRadius: "6px", padding: "10px 13px", fontSize: "0.77rem", color: "#8a3f22", lineHeight: 1.6 }}>
                   MTSS lens will surface its focus areas in the capture screen, and each area supports per-card evidence notes.
                 </div>
               )}
               {form.bigRockLens === "plc" && (
-                <div style={{ marginTop: "10px", backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `3px solid ${BLUE_HERO}`, borderRadius: "6px", padding: "10px 13px", fontSize: "0.77rem", color: BLUE_NAV, lineHeight: 1.6 }}>
+                <div style={{ marginTop: "10px", backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `3px solid ${BLUE_HERO}`, borderRadius: "6px", padding: "10px 13px", fontSize: "0.77rem", color: BLUE_NAV, lineHeight: 1.6 }}>
                   PLC lens will surface its focus areas in the capture screen, and each area supports per-card evidence notes.
                 </div>
               )}
@@ -563,7 +563,7 @@ export default function WalkthroughSetup() {
           )}
 
           {/* ── Privacy reminder ─────────────────────────────────────────────── */}
-          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "13px 16px", marginBottom: "16px", fontSize: "0.81rem", color: "#7c5c10", lineHeight: 1.65 }}>
+          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "13px 16px", marginBottom: "16px", fontSize: "0.81rem", color: "#8a6e20", lineHeight: 1.65 }}>
             <strong style={{ display: "block", marginBottom: "3px" }}>Privacy reminder</strong>
             Do not include student names, IEP details, discipline history, or other personally identifying information in any field.
           </div>
@@ -630,7 +630,7 @@ export default function WalkthroughSetup() {
             disabled={saving}
             style={{
               width: "100%", padding: "14px", borderRadius: "9px",
-              backgroundColor: saving ? "#90a4c4" : BLUE_HERO,
+              backgroundColor: saving ? "#a39b8f" : BLUE_HERO,
               color: "#fff", fontWeight: 700, fontSize: "1rem",
               border: "none", cursor: saving ? "not-allowed" : "pointer",
               fontFamily: "inherit", display: "flex", alignItems: "center",

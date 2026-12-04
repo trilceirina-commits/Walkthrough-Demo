@@ -9,16 +9,16 @@ import {
 } from "../data/walkthrough-content";
 import { DEFAULT_FOCUS_AREA, FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
 
-const BLUE_NAV = "#1a3869";
-const BLUE_HERO = "#1d5296";
-const BORDER = "#cbd5e1";
-const TEXT_DARK = "#1e293b";
-const TEXT_MID = "#475569";
-const TEXT_LIGHT = "#64748b";
-const GREEN = "#2e7d32";
-const GREEN_BG = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
-const AMBER_BG = "#fffbeb";
+const BLUE_NAV = "#2f4f2f";
+const BLUE_HERO = "#3a6e3a";
+const BORDER = "#c8bfb0";
+const TEXT_DARK = "#1a1a1a";
+const TEXT_MID = "#5a4e3a";
+const TEXT_LIGHT = "#6b6560";
+const GREEN = "#3a6e3a";
+const GREEN_BG = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
+const AMBER_BG = "#fdf8ec";
 const AMBER_BORDER = "#fde68a";
 const AMBER_TEXT = "#92400e";
 
@@ -88,7 +88,7 @@ function Card({ children }: { children: React.ReactNode }) {
         border: `1px solid ${BORDER}`,
         borderRadius: "12px",
         padding: "22px",
-        boxShadow: "0 10px 24px rgba(15, 23, 42, 0.05)",
+        boxShadow: "0 10px 24px rgba(42, 31, 26, 0.05)",
       }}
     >
       {children}
@@ -133,9 +133,9 @@ export default function WalkthroughPrintPacketPreview() {
   return (
     <div
       style={{
-        backgroundColor: "#f5f7fa",
+        backgroundColor: "#fdfaf5",
         minHeight: "100vh",
-        fontFamily: "Open Sans, Arial, sans-serif",
+        fontFamily: "DM Sans, Arial, sans-serif",
         color: TEXT_DARK,
       }}
     >
@@ -256,9 +256,9 @@ export default function WalkthroughPrintPacketPreview() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "8px",
-                backgroundColor: "#eef5ff",
+                backgroundColor: "#eef5ee",
                 color: BLUE_HERO,
-                border: "1px solid #c7d7f5",
+                border: "1px solid #c4d9c4",
                 borderRadius: "999px",
                 padding: "6px 11px",
                 fontSize: "0.75rem",
@@ -351,7 +351,7 @@ export default function WalkthroughPrintPacketPreview() {
                           alignItems: "center",
                           gap: "9px",
                           border: `1px solid ${selected ? BLUE_HERO : BORDER}`,
-                          backgroundColor: selected ? "#f0f5ff" : "#fff",
+                          backgroundColor: selected ? "#eef5ee" : "#fff",
                           borderRadius: "8px",
                           padding: "10px 12px",
                           color: disabled ? TEXT_LIGHT : TEXT_DARK,
@@ -417,7 +417,7 @@ export default function WalkthroughPrintPacketPreview() {
                     width: "38px",
                     height: "38px",
                     borderRadius: "10px",
-                    backgroundColor: "#eef5ff",
+                    backgroundColor: "#eef5ee",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",

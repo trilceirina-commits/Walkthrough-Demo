@@ -9,12 +9,12 @@ import {
   BIG_ROCK_LENS_OPTIONS,
 } from "../data/walkthrough-content";
 
-const BLUE_NAV = "#1a3869";
-const BLUE_HERO = "#1d5296";
-const BORDER = "#cbd5e1";
-const TEXT_DARK = "#1e293b";
-const TEXT_MID = "#475569";
-const TEXT_LIGHT = "#64748b";
+const BLUE_NAV = "#2f4f2f";
+const BLUE_HERO = "#3a6e3a";
+const BORDER = "#c8bfb0";
+const TEXT_DARK = "#1a1a1a";
+const TEXT_MID = "#5a4e3a";
+const TEXT_LIGHT = "#6b6560";
 const RED = "#b91c1c";
 
 type CapturedIndicator = {
@@ -195,7 +195,7 @@ export default function WalkthroughSessionPrintPacket() {
     <div className="page-shell">
       <style>{`
         .page-shell {
-          background: #f5f7fa;
+          background: #fdfaf5;
           min-height: 100vh;
           font-family: "Open Sans", Arial, sans-serif;
           color: ${TEXT_DARK};
@@ -284,7 +284,7 @@ export default function WalkthroughSessionPrintPacket() {
         }
 
         .prototype-note {
-          background: #fffbeb;
+          background: #fdf8ec;
           border: 1px solid #fde68a;
           color: #92400e;
           border-radius: 12px;
@@ -297,7 +297,7 @@ export default function WalkthroughSessionPrintPacket() {
         .packet {
           background: #ffffff;
           border: 1px solid ${BORDER};
-          box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+          box-shadow: 0 18px 45px rgba(42, 31, 26, 0.08);
           padding: 36px;
         }
 
@@ -375,7 +375,7 @@ export default function WalkthroughSessionPrintPacket() {
 
         .privacy-box {
           border: 2px solid ${BLUE_NAV};
-          background: #f8fafc;
+          background: #f5f2ec;
           border-radius: 10px;
           padding: 14px 16px;
         }
@@ -440,7 +440,7 @@ export default function WalkthroughSessionPrintPacket() {
               to bottom,
               #ffffff,
               #ffffff 27px,
-              #e2e8f0 28px
+              #ddd8ce 28px
             );
           border-radius: 8px;
           overflow: hidden;

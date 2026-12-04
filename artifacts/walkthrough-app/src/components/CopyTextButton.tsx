@@ -42,9 +42,9 @@ export function CopyTextButton({ text, label = "Copy" }: CopyTextButtonProps) {
           gap: "5px",
           padding: "5px 12px",
           borderRadius: "6px",
-          border: `1.5px solid ${copied ? "#a5d6a7" : "#cbd5e1"}`,
-          backgroundColor: copied ? "#f0fdf4" : "#f8fafc",
-          color: copied ? "#2e7d32" : "#475569",
+          border: `1.5px solid ${copied ? "#c4d9c4" : "#c8bfb0"}`,
+          backgroundColor: copied ? "#eef5ee" : "#f5f2ec",
+          color: copied ? "#3a6e3a" : "#5a4e3a",
           fontSize: "0.75rem",
           fontWeight: 600,
           cursor: "pointer",
@@ -57,15 +57,15 @@ export function CopyTextButton({ text, label = "Copy" }: CopyTextButtonProps) {
         {copied ? (
           <>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2 6l3 3 5-5" stroke="#2e7d32" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M2 6l3 3 5-5" stroke="#3a6e3a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             Copied
           </>
         ) : (
           <>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <rect x="4" y="1" width="7" height="8" rx="1.2" stroke="#475569" strokeWidth="1.4" />
-              <rect x="1" y="3.5" width="7" height="8" rx="1.2" stroke="#475569" strokeWidth="1.4" fill="#f8fafc" />
+              <rect x="4" y="1" width="7" height="8" rx="1.2" stroke="#5a4e3a" strokeWidth="1.4" />
+              <rect x="1" y="3.5" width="7" height="8" rx="1.2" stroke="#5a4e3a" strokeWidth="1.4" fill="#f5f2ec" />
             </svg>
             {label}
           </>

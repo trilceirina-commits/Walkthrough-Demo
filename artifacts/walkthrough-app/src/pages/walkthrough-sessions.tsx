@@ -3,18 +3,18 @@ import { Link } from "wouter";
 import { Plus, Users, Loader2, AlertTriangle, Calendar, Lock } from "lucide-react";
 import { FRAMEWORK_AREAS, OBSERVATION_TYPE_OPTIONS } from "../data/walkthrough-content";
 
-const BLUE_NAV    = "#1a3869";
-const BLUE_HERO   = "#1d5296";
-const BORDER      = "#e2e8f0";
-const TEXT_DARK   = "#1e293b";
-const TEXT_MID    = "#475569";
-const TEXT_LIGHT  = "#94a3b8";
-const GREEN       = "#2e7d32";
-const GREEN_BG    = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
+const BLUE_NAV    = "#2f4f2f";
+const BLUE_HERO   = "#3a6e3a";
+const BORDER      = "#ddd8ce";
+const TEXT_DARK   = "#1a1a1a";
+const TEXT_MID    = "#5a4e3a";
+const TEXT_LIGHT  = "#a39b8f";
+const GREEN       = "#3a6e3a";
+const GREEN_BG    = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
 const AMBER       = "#b45309";
-const AMBER_BG    = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
+const AMBER_BG    = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
 
 type Session = {
   id: number;
@@ -56,19 +56,19 @@ export default function WalkthroughSessions() {
   }, []);
 
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif" }}>
       {/* ── Header ── */}
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "24px clamp(16px, 5vw, 48px)" }}>
         <div style={{ maxWidth: "860px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b7c99", fontWeight: 600, marginBottom: "6px" }}>
-            ← <Link href="/walkthrough-tool" style={{ color: "#6b7c99", textDecoration: "none" }}>Walkthrough Tool</Link>
+          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
+            ← <Link href="/walkthrough-tool" style={{ color: "#6b6560", textDecoration: "none" }}>Walkthrough Tool</Link>
           </p>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
             <div>
               <h1 style={{ fontFamily: "'DM Serif Display', serif", color: BLUE_NAV, fontSize: "clamp(1.3rem, 3vw, 1.9rem)", fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
                 Group Walkthrough Sessions
               </h1>
-              <p style={{ color: "#5a6e8c", fontSize: "0.88rem", marginTop: "6px", marginBottom: 0, lineHeight: 1.65 }}>
+              <p style={{ color: "#6b6560", fontSize: "0.88rem", marginTop: "6px", marginBottom: 0, lineHeight: 1.65 }}>
                 Create a shared learning walk for multiple observers to collect aligned evidence.
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function WalkthroughSessions() {
       <div style={{ maxWidth: "860px", margin: "0 auto", padding: "28px clamp(16px, 5vw, 48px)" }}>
 
         {/* Guardrail */}
-        <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "20px", fontSize: "0.81rem", color: "#7c5c10", lineHeight: 1.65 }}>
+        <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "8px", padding: "12px 16px", marginBottom: "20px", fontSize: "0.81rem", color: "#8a6e20", lineHeight: 1.65 }}>
           Group walkthrough sessions are designed for collective learning and coaching. Session patterns should not be used to rank teachers, compare observers, or evaluate individual classrooms.
         </div>
 
@@ -137,13 +137,13 @@ export default function WalkthroughSessions() {
                 href={`/walkthrough-sessions/${session.id}`}
                 style={{ textDecoration: "none", display: "block" }}
               >
-                <div style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderLeft: `4px solid ${isClosed ? "#94a3b8" : BLUE_HERO}`, borderRadius: "10px", padding: "16px 20px", transition: "box-shadow 0.15s", opacity: isClosed ? 0.85 : 1 }}>
+                <div style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderLeft: `4px solid ${isClosed ? "#a39b8f" : BLUE_HERO}`, borderRadius: "10px", padding: "16px 20px", transition: "box-shadow 0.15s", opacity: isClosed ? 0.85 : 1 }}>
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
                         <span style={{ fontWeight: 700, fontSize: "0.95rem", color: isClosed ? TEXT_MID : BLUE_NAV }}>{session.title}</span>
                         {isClosed ? (
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: "3px", fontSize: "0.67rem", fontWeight: 700, color: "#64748b", backgroundColor: "#f1f5f9", border: "1px solid #cbd5e1", borderRadius: "4px", padding: "1px 6px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: "3px", fontSize: "0.67rem", fontWeight: 700, color: "#6b6560", backgroundColor: "#ede8df", border: "1px solid #c8bfb0", borderRadius: "4px", padding: "1px 6px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                             <Lock size={9} />
                             Closed
                           </span>
@@ -157,7 +157,7 @@ export default function WalkthroughSessions() {
                         {session.school && <span>{session.school}</span>}
                         <span style={{ color: BLUE_HERO, fontWeight: 600 }}>{frameworkLabel(session.frameworkDomain)}</span>
                         {session.observationType && <span>{observationLabel(session.observationType)}</span>}
-                        {session.pairedWithDomain5 && <span style={{ color: "#5c35a0", fontWeight: 600 }}>+ Domain 5</span>}
+                        {session.pairedWithDomain5 && <span style={{ color: "#b85c38", fontWeight: 600 }}>+ Domain 5</span>}
                       </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "0.75rem", color: TEXT_LIGHT, flexShrink: 0 }}>

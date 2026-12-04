@@ -10,24 +10,24 @@ import { CompanionIndicatorPicker } from "../components/walkthrough/companion-in
 // ─────────────────────────────────────────────
 // Brand palette (cool blue tone)
 // ─────────────────────────────────────────────
-const BLUE_NAV   = "#1a3869";
-const BLUE_HERO  = "#1d5296";
-const BLUE_LIGHT = "#d0daea";
-const GREEN      = "#2e7d32";
+const BLUE_NAV   = "#2f4f2f";
+const BLUE_HERO  = "#3a6e3a";
+const BLUE_LIGHT = "#c8bfb0";
+const GREEN      = "#3a6e3a";
 const GREEN_LIGHT = "#e8f5e9";
-const GOLD       = "#7c5c10";
+const GOLD       = "#8a6e20";
 const GOLD_LIGHT = "#fdf6e3";
 const GOLD_BORDER = "#e0cc88";
-const TEAL       = "#00695c";
-const TEAL_LIGHT = "#e0f2f1";
+const TEAL       = "#5a4e3a";
+const TEAL_LIGHT = "#ede8df";
 const AMBER      = "#b45309";
-const AMBER_LIGHT = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
+const AMBER_LIGHT = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
 const INDIGO     = "#3730a3";
-const INDIGO_LIGHT = "#eef2ff";
-const SLATE      = "#475569";
-const SLATE_LIGHT = "#f8fafc";
-const BORDER     = "#e2e8f0";
+const INDIGO_LIGHT = "#eef5ee";
+const SLATE      = "#5a4e3a";
+const SLATE_LIGHT = "#f5f2ec";
+const BORDER     = "#ddd8ce";
 
 // ─────────────────────────────────────────────
 // Types
@@ -231,7 +231,7 @@ function renderWithCodes(text: string): React.ReactNode {
 // Prose renderer — renders bullet lists cleanly,
 // preserves paragraph breaks
 // ─────────────────────────────────────────────
-function ProseBlock({ text, color = "#2d3748" }: { text: string; color?: string }) {
+function ProseBlock({ text, color = "#2a2a2a" }: { text: string; color?: string }) {
   const lines = text.trim().split("\n");
   const elements: React.ReactNode[] = [];
   let bulletBuffer: string[] = [];
@@ -283,17 +283,17 @@ type CardConfig = {
 };
 
 const CARD_CONFIG: Record<SectionKey, CardConfig> = {
-  "Evidence Summary":                   { bg: "#f0f5ff", border: "#c7d7f5", accent: BLUE_HERO,  headerColor: BLUE_NAV  },
-  "Observations vs. Interpretations":   { bg: SLATE_LIGHT, border: BORDER,  accent: SLATE,      headerColor: "#1e293b" },
-  "Access and Opportunity Indicators Present":          { bg: GREEN_LIGHT, border: "#c8e6c9", accent: GREEN,     headerColor: "#1b5e20" },
+  "Evidence Summary":                   { bg: "#eef5ee", border: "#c4d9c4", accent: BLUE_HERO,  headerColor: BLUE_NAV  },
+  "Observations vs. Interpretations":   { bg: SLATE_LIGHT, border: BORDER,  accent: SLATE,      headerColor: "#1a1a1a" },
+  "Access and Opportunity Indicators Present":          { bg: GREEN_LIGHT, border: "#c8e6c9", accent: GREEN,     headerColor: "#2f4f2f" },
   "Access and Opportunity Indicators Not Yet Evidenced":{ bg: GOLD_LIGHT,  border: GOLD_BORDER, accent: GOLD,   headerColor: GOLD      },
-  "Access and Opportunity Noticing":           { bg: "#f0f4ff", border: "#c4cfee", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
-  "Instructional Framework Alignment": { bg: "#f0f4ff", border: "#c4cfee", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
-  "Confidence Level":                   { bg: SLATE_LIGHT, border: BORDER,  accent: "#94a3b8",  headerColor: SLATE     },
+  "Access and Opportunity Noticing":           { bg: "#eef5ee", border: "#c4d9c4", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
+  "Instructional Framework Alignment": { bg: "#eef5ee", border: "#c4d9c4", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
+  "Confidence Level":                   { bg: SLATE_LIGHT, border: BORDER,  accent: "#a39b8f",  headerColor: SLATE     },
   "Coaching Questions":                 { bg: INDIGO_LIGHT, border: "#c7d2fe", accent: INDIGO,  headerColor: INDIGO    },
   "Recommended Next Moves":             { bg: TEAL_LIGHT,  border: "#b2dfdb", accent: TEAL,     headerColor: TEAL      },
   "Cautions Before Sharing":            { bg: AMBER_LIGHT, border: AMBER_BORDER, accent: AMBER, headerColor: AMBER     },
-  "Growing Your Lens":           { bg: "#f0fdf4",   border: "#bbf7d0",    accent: "#16a34a", headerColor: "#14532d" },
+  "Growing Your Lens":           { bg: "#eef5ee",   border: "#c4d9c4",    accent: "#3a6e3a", headerColor: "#14532d" },
 };
 
 function SectionCard({ sectionKey, content }: { sectionKey: SectionKey; content: string }) {
@@ -332,7 +332,7 @@ function SectionCard({ sectionKey, content }: { sectionKey: SectionKey; content:
       >
         {displaySectionTitle[sectionKey]}
       </h3>
-      <ProseBlock text={content} color={cfg.headerColor === BLUE_NAV ? "#1e3a6e" : "#2d3748"} />
+      <ProseBlock text={content} color={cfg.headerColor === BLUE_NAV ? "#1e3a6e" : "#2a2a2a"} />
     </div>
   );
 }
@@ -389,7 +389,7 @@ function AnalysisOutput({
           onClick={handleCopy}
           style={{
             display: "flex", alignItems: "center", gap: "6px",
-            background: copied ? "#f0fdf4" : "none",
+            background: copied ? "#eef5ee" : "none",
             border: `1px solid ${copied ? "#86efac" : BORDER}`,
             borderRadius: "6px",
             padding: "8px 16px", fontSize: "0.82rem",
@@ -418,7 +418,7 @@ function AnalysisOutput({
       {walkthroughId !== null ? (
         <div
           style={{
-            backgroundColor: "#fffbeb",
+            backgroundColor: "#fdf8ec",
             border: "1px solid #fcd34d",
             borderRadius: "6px",
             padding: "10px 16px",
@@ -487,7 +487,7 @@ function AnalysisOutput({
           )}
         </div>
       ) : raw ? (
-        <div style={{ fontSize: "0.87rem", lineHeight: 1.85, color: "#2d3748", whiteSpace: "pre-wrap" }}>
+        <div style={{ fontSize: "0.87rem", lineHeight: 1.85, color: "#2a2a2a", whiteSpace: "pre-wrap" }}>
           {raw}
         </div>
       ) : null}
@@ -509,7 +509,7 @@ function GuidancePanel({ length }: { length: "brief" | "full" }) {
         <p style={{ fontSize: "0.68rem", letterSpacing: "0.1em", textTransform: "uppercase", color: BLUE_HERO, fontWeight: 700, margin: "0 0 6px" }}>
           What this tool does
         </p>
-        <p style={{ fontSize: "0.82rem", lineHeight: 1.7, color: "#374151", margin: 0 }}>
+        <p style={{ fontSize: "0.82rem", lineHeight: 1.7, color: "#2a2a2a", margin: 0 }}>
           This companion helps observers organize walkthrough notes through an instructional access-and-opportunity lens — separating evidence from interpretation and generating coaching questions. It does not evaluate teachers.
         </p>
       </div>
@@ -520,7 +520,7 @@ function GuidancePanel({ length }: { length: "brief" | "full" }) {
         </p>
         <ol style={{ margin: 0, padding: "0 0 0 18px", display: "flex", flexDirection: "column", gap: "5px" }}>
           {sectionKeys.map((k, i) => (
-            <li key={k} style={{ fontSize: "0.75rem", color: "#374151", lineHeight: 1.55 }}>
+            <li key={k} style={{ fontSize: "0.75rem", color: "#2a2a2a", lineHeight: 1.55 }}>
               <span style={{ color: BLUE_HERO, fontWeight: 600, marginRight: "4px" }}>{i + 1}.</span>
               {k}
             </li>
@@ -530,7 +530,7 @@ function GuidancePanel({ length }: { length: "brief" | "full" }) {
 
       <div
         style={{
-          background: "#fffbeb",
+          background: "#fdf8ec",
           border: "1px solid #fcd34d",
           borderRadius: "6px",
           padding: "12px 14px",
@@ -649,7 +649,7 @@ function IdentityQuestionsForm({
           border: "none",
           padding: 0,
           fontSize: "0.82rem",
-          color: isAnalyzing ? "#94a3b8" : BLUE_HERO,
+          color: isAnalyzing ? "#a39b8f" : BLUE_HERO,
           cursor: isAnalyzing ? "not-allowed" : "pointer",
           fontFamily: "inherit",
           textDecoration: "underline",
@@ -664,7 +664,7 @@ function IdentityQuestionsForm({
         <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "1.25rem", fontWeight: 400, color: BLUE_NAV, margin: "0 0 10px" }}>
           Before the analysis
         </h2>
-        <p style={{ fontSize: "0.86rem", lineHeight: 1.7, color: "#374151", margin: 0 }}>
+        <p style={{ fontSize: "0.86rem", lineHeight: 1.7, color: "#2a2a2a", margin: 0 }}>
           These questions are part of every walkthrough. They ask about what you observed, not about students' designated status. If you did not track something, say so. That's useful information about the observation, not a failure.
         </p>
       </div>
@@ -674,7 +674,7 @@ function IdentityQuestionsForm({
         {IDENTITY_QUESTIONS.map((question, i) => (
           <div key={i}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", marginBottom: "6px", flexWrap: "wrap" }}>
-              <label style={{ fontSize: "0.84rem", lineHeight: 1.55, color: "#1e293b", fontWeight: 500, flex: 1 }}>
+              <label style={{ fontSize: "0.84rem", lineHeight: 1.55, color: "#1a1a1a", fontWeight: 500, flex: 1 }}>
                 <span style={{ color: BLUE_HERO, fontWeight: 700, marginRight: "6px" }}>{i + 1}.</span>
                 {question}
               </label>
@@ -707,7 +707,7 @@ function IdentityQuestionsForm({
                 fontFamily: "inherit",
                 fontSize: "0.86rem",
                 lineHeight: 1.65,
-                color: "#1e293b",
+                color: "#1a1a1a",
                 background: responses[i] === NOT_TRACKED ? SLATE_LIGHT : "#fff",
                 border: `1px solid ${!responses[i].trim() && error ? "#e53e3e" : BORDER}`,
                 borderRadius: "7px",
@@ -741,7 +741,7 @@ function IdentityQuestionsForm({
           gap: "8px",
           width: "100%",
           padding: "13px",
-          background: isAnalyzing ? "#94a3b8" : BLUE_HERO,
+          background: isAnalyzing ? "#a39b8f" : BLUE_HERO,
           color: "#fff",
           border: "none",
           borderRadius: "7px",
@@ -938,7 +938,7 @@ function InputForm({
           style={{
             fontFamily: "inherit",
             fontSize: "0.86rem",
-            color: "#1e293b",
+            color: "#1a1a1a",
             background: "#fff",
             border: `1px solid ${BORDER}`,
             borderRadius: "7px",
@@ -992,7 +992,7 @@ function InputForm({
                   padding: "10px 12px",
                   border: `1px solid ${checked ? BLUE_HERO : BORDER}`,
                   borderRadius: "7px",
-                  background: checked ? "#f0f5ff" : "#fff",
+                  background: checked ? "#eef5ee" : "#fff",
                   cursor: "pointer",
                   transition: "all 0.12s",
                 }}
@@ -1010,7 +1010,7 @@ function InputForm({
                   style={{ marginTop: "3px", accentColor: BLUE_HERO, cursor: "pointer", flexShrink: 0 }}
                 />
                 <div>
-                  <div style={{ fontSize: "0.82rem", fontWeight: 600, color: checked ? BLUE_NAV : "#1e293b", lineHeight: 1.3 }}>
+                  <div style={{ fontSize: "0.82rem", fontWeight: 600, color: checked ? BLUE_NAV : "#1a1a1a", lineHeight: 1.3 }}>
                     {fw.label}
                   </div>
                   <div style={{ fontSize: "0.72rem", color: SLATE, lineHeight: 1.5, marginTop: "3px" }}>
@@ -1090,7 +1090,7 @@ Do not include student names, IEPs, discipline records, or other identifying inf
             fontFamily: "inherit",
             fontSize: "0.88rem",
             lineHeight: 1.7,
-            color: "#1e293b",
+            color: "#1a1a1a",
             background: "#fff",
             border: `1px solid ${BORDER}`,
             borderRadius: "8px",
@@ -1119,7 +1119,7 @@ Do not include student names, IEPs, discipline records, or other identifying inf
                 borderRadius: "5px",
                 padding: "3px 10px",
                 fontSize: "0.72rem",
-                color: notes.trim() ? SLATE : "#94a3b8",
+                color: notes.trim() ? SLATE : "#a39b8f",
                 cursor: notes.trim() ? "pointer" : "not-allowed",
                 fontFamily: "inherit",
                 lineHeight: 1.6,
@@ -1177,7 +1177,7 @@ Do not include student names, IEPs, discipline records, or other identifying inf
         Continue to observation questions
       </button>
 
-      <p style={{ fontSize: "0.72rem", color: "#94a3b8", lineHeight: 1.6, margin: 0 }}>
+      <p style={{ fontSize: "0.72rem", color: "#a39b8f", lineHeight: 1.6, margin: 0 }}>
         AI analysis can miss important context. Review every section with your knowledge of the teacher, classroom, and school. This is a starting point for a conversation, not a final word.
       </p>
     </div>

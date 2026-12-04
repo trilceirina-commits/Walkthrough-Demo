@@ -131,9 +131,9 @@ export function VoiceDictationButton({ value, onChange, disabled = false }: Voic
           gap: "5px",
           padding: "4px 10px",
           borderRadius: "6px",
-          border: `1.5px solid ${listening ? "#c62828" : "#cbd5e1"}`,
-          backgroundColor: listening ? "#fff5f5" : "#f8fafc",
-          color: listening ? "#c62828" : "#64748b",
+          border: `1.5px solid ${listening ? "#c62828" : "#c8bfb0"}`,
+          backgroundColor: listening ? "#fff5f5" : "#f5f2ec",
+          color: listening ? "#c62828" : "#6b6560",
           fontSize: "0.71rem",
           fontWeight: 600,
           cursor: disabled ? "not-allowed" : "pointer",
@@ -149,7 +149,7 @@ export function VoiceDictationButton({ value, onChange, disabled = false }: Voic
             height: "7px",
             borderRadius: "50%",
             flexShrink: 0,
-            backgroundColor: listening ? "#c62828" : "#94a3b8",
+            backgroundColor: listening ? "#c62828" : "#a39b8f",
             animation: listening ? "voicePulse 1.1s ease-in-out infinite" : "none",
           }}
         />
@@ -160,7 +160,7 @@ export function VoiceDictationButton({ value, onChange, disabled = false }: Voic
         display: "block",
         marginTop: "3px",
         fontSize: "0.68rem",
-        color: "#94a3b8",
+        color: "#a39b8f",
         lineHeight: 1.45,
       }}>
         Pause ended dictation? Tap Dictate again to continue.
@@ -171,7 +171,7 @@ export function VoiceDictationButton({ value, onChange, disabled = false }: Voic
           display: "block",
           marginTop: "3px",
           fontSize: "0.69rem",
-          color: "#64748b",
+          color: "#6b6560",
           fontStyle: "italic",
           lineHeight: 1.45,
         }}>

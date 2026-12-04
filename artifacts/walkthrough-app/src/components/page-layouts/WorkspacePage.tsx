@@ -1,9 +1,9 @@
 import { Link } from "wouter";
 import type { ReactNode } from "react";
 
-const BLUE_HERO  = "#1d5296";
-const BLUE_NAV   = "#1a3869";
-const BLUE_LIGHT = "#d0daea";
+const BLUE_HERO  = "#3a6e3a";
+const BLUE_NAV   = "#2f4f2f";
+const BLUE_LIGHT = "#c8bfb0";
 
 interface WorkspacePageProps {
   title: string;
@@ -34,7 +34,7 @@ export function WorkspacePage({
   children,
 }: WorkspacePageProps) {
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%" }}>
       {/* Compact header */}
       <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${accentColor}`, padding: "20px 40px" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px" }}>
@@ -42,7 +42,7 @@ export function WorkspacePage({
             {backHref && (
               <Link
                 href={backHref}
-                style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#6b7c99", fontSize: "0.78rem", fontWeight: 600, textDecoration: "none", marginBottom: "6px" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#6b6560", fontSize: "0.78rem", fontWeight: 600, textDecoration: "none", marginBottom: "6px" }}
               >
                 ← {backLabel ?? "Back"}
               </Link>
@@ -51,7 +51,7 @@ export function WorkspacePage({
               {title}
             </h1>
             {subtitle && (
-              <p style={{ color: "#5a6e8c", fontSize: "0.82rem", marginTop: "4px", marginBottom: 0, lineHeight: 1.5 }}>
+              <p style={{ color: "#6b6560", fontSize: "0.82rem", marginTop: "4px", marginBottom: 0, lineHeight: 1.5 }}>
                 {subtitle}
               </p>
             )}
@@ -92,8 +92,8 @@ export function WorkspacePage({
           {privacyNotice && (
             <div
               style={{
-                backgroundColor: "#f0f5ff",
-                border: "1px solid #c7d7f5",
+                backgroundColor: "#eef5ee",
+                border: "1px solid #c4d9c4",
                 borderLeft: `4px solid ${accentColor}`,
                 borderRadius: "6px",
                 padding: "12px 16px",

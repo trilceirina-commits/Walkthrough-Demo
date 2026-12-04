@@ -11,17 +11,17 @@ import {
 import { Link } from "wouter";
 
 const BLUE_HERO = "#0051BA";
-const BLUE_NAV = "#1a3869";
-const GREEN = "#2E7D32";
-const GREEN_BG = "#f0fdf4";
-const GREEN_BORDER = "#bbf7d0";
+const BLUE_NAV = "#2f4f2f";
+const GREEN = "#3a6e3a";
+const GREEN_BG = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
 const RED = "#b91c1c";
 const RED_BG = "#fef2f2";
 const TEXT_DARK = "#111827";
-const TEXT_MID = "#475569";
-const TEXT_LIGHT = "#64748b";
+const TEXT_MID = "#5a4e3a";
+const TEXT_LIGHT = "#6b6560";
 const BORDER = "#dbe3ef";
-const BG = "#f8fafc";
+const BG = "#f5f2ec";
 
 const SECTION_KEYS = [
   "1. Packet Readiness Check",
@@ -400,7 +400,7 @@ export default function WalkthroughPacketUpload() {
             borderRadius: "14px",
             padding: "24px",
             marginBottom: "18px",
-            boxShadow: "0 10px 24px rgba(15, 23, 42, 0.05)",
+            boxShadow: "0 10px 24px rgba(42, 31, 26, 0.05)",
           }}
         >
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "18px", flexWrap: "wrap" }}>
@@ -410,9 +410,9 @@ export default function WalkthroughPacketUpload() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "8px",
-                  backgroundColor: "#eef5ff",
+                  backgroundColor: "#eef5ee",
                   color: BLUE_HERO,
-                  border: "1px solid #c7d7f5",
+                  border: "1px solid #c4d9c4",
                   borderRadius: "999px",
                   padding: "6px 11px",
                   fontSize: "0.75rem",
@@ -504,7 +504,7 @@ export default function WalkthroughPacketUpload() {
                 padding: "18px",
                 textAlign: "center",
                 cursor: "pointer",
-                backgroundColor: "#f8fafc",
+                backgroundColor: "#f5f2ec",
                 marginBottom: "12px",
               }}
             >
@@ -629,7 +629,7 @@ export default function WalkthroughPacketUpload() {
                 border: "none",
                 borderRadius: "9px",
                 padding: "11px 14px",
-                backgroundColor: isExtracting || !hasInput ? "#94a3b8" : BLUE_HERO,
+                backgroundColor: isExtracting || !hasInput ? "#a39b8f" : BLUE_HERO,
                 color: "#fff",
                 fontWeight: 800,
                 fontSize: "0.88rem",
@@ -712,8 +712,8 @@ export default function WalkthroughPacketUpload() {
 
             <div
               style={{
-                backgroundColor: "#eef2ff",
-                border: "1px solid #c7d7f5",
+                backgroundColor: "#eef5ee",
+                border: "1px solid #c4d9c4",
                 borderLeft: `4px solid ${BLUE_HERO}`,
                 borderRadius: "8px",
                 padding: "11px 13px",
@@ -763,7 +763,7 @@ export default function WalkthroughPacketUpload() {
                   textAlign: "center",
                   border: `1px dashed ${BORDER}`,
                   borderRadius: "10px",
-                  backgroundColor: "#f8fafc",
+                  backgroundColor: "#f5f2ec",
                   color: TEXT_MID,
                   padding: "24px",
                 }}

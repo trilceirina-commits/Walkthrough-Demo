@@ -3,19 +3,19 @@ import { SIX_AREAS } from "@workspace/walkthrough-lenses";
 import { Plus, ClipboardList, BookOpen, Eye, Sparkles, Users, Printer, Upload } from "lucide-react";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
-const BLUE_NAV    = "#1a3869";
-const BLUE_HERO   = "#1d5296";
-const BORDER      = "#e2e8f0";
-const TEXT_DARK   = "#1e293b";
-const TEXT_MID    = "#475569";
-const TEXT_LIGHT  = "#94a3b8";
-const GREEN       = "#2e7d32";
-const GREEN_BG    = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
-const PURPLE      = "#5c35a0";
-const PURPLE_BG   = "#f5f1fc";
+const BLUE_NAV    = "#2f4f2f";
+const BLUE_HERO   = "#3a6e3a";
+const BORDER      = "#ddd8ce";
+const TEXT_DARK   = "#1a1a1a";
+const TEXT_MID    = "#5a4e3a";
+const TEXT_LIGHT  = "#a39b8f";
+const GREEN       = "#3a6e3a";
+const GREEN_BG    = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
+const PURPLE      = "#b85c38";
+const PURPLE_BG   = "#faf3ef";
 const AMBER       = "#b45309";
-const AMBER_BG    = "#fffbeb";
+const AMBER_BG    = "#fdf8ec";
 
 // ─── Domain overview list ─────────────────────────────────────────────────────
 const DOMAINS = SIX_AREAS.map((area) => ({ n: area.number, label: area.title }));
@@ -29,7 +29,7 @@ const SECONDARY_PATHS = [
     cta: "Start New Walkthrough",
     icon: Plus,
     accent: BLUE_HERO,
-    bg: "#eef2ff",
+    bg: "#eef5ee",
     disabled: false,
   },
   {
@@ -50,8 +50,8 @@ const SECONDARY_PATHS = [
     href: "/walkthrough-sessions",
     cta: "View Sessions",
     icon: Users,
-    accent: "#00695c",
-    bg: "#e0f2f1",
+    accent: "#5a4e3a",
+    bg: "#ede8df",
     disabled: false,
   },
   {
@@ -84,7 +84,7 @@ const SECONDARY_PATHS = [
     cta: "Upload Packet",
     icon: Upload,
     accent: BLUE_HERO,
-    bg: "#eef2ff",
+    bg: "#eef5ee",
     disabled: false,
   },
   {
@@ -95,7 +95,7 @@ const SECONDARY_PATHS = [
     cta: "Preview Packet Format",
     icon: Printer,
     accent: TEXT_LIGHT,
-    bg: "#f1f5f9",
+    bg: "#ede8df",
     disabled: false,
   },
 ];
@@ -178,7 +178,7 @@ function SecondaryCard({
               display: "inline-flex",
               alignItems: "center",
               gap: "8px",
-              backgroundColor: "#f1f5f9",
+              backgroundColor: "#ede8df",
               color: TEXT_LIGHT,
               fontWeight: 700,
               fontSize: "0.86rem",
@@ -221,9 +221,9 @@ export default function WalkthroughTool() {
   return (
     <div
       style={{
-        background: "#f5f7fa",
+        background: "#fdfaf5",
         minHeight: "100%",
-        fontFamily: "'Open Sans', Arial, sans-serif",
+        fontFamily: "'DM Sans', Arial, sans-serif",
         overflowX: "hidden",
       }}
     >
@@ -236,7 +236,7 @@ export default function WalkthroughTool() {
         }}
       >
         <div style={{ maxWidth: "980px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b7c99", fontWeight: 600, marginBottom: "6px" }}>
+          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
             Instructional Framework Walkthroughs
           </p>
           <h1
@@ -251,7 +251,7 @@ export default function WalkthroughTool() {
           >
             Instructional Framework Walkthroughs
           </h1>
-          <p style={{ color: "#5a6e8c", fontSize: "0.9rem", marginTop: "8px", marginBottom: 0, lineHeight: 1.7, maxWidth: "720px" }}>
+          <p style={{ color: "#6b6560", fontSize: "0.9rem", marginTop: "8px", marginBottom: 0, lineHeight: 1.7, maxWidth: "720px" }}>
             Gather evidence and reflect on student experience within the Instructional Framework, with access and opportunity at the center, and identify next moves aligned to district priorities.
           </p>
         </div>
@@ -288,7 +288,7 @@ export default function WalkthroughTool() {
         <div
           style={{
             backgroundColor: "#fff",
-            border: `1px solid #c7d7f5`,
+            border: `1px solid #c4d9c4`,
             borderLeft: `6px solid ${BLUE_HERO}`,
             borderRadius: "14px",
             padding: "28px 32px",
@@ -301,7 +301,7 @@ export default function WalkthroughTool() {
                 width: "52px",
                 height: "52px",
                 borderRadius: "12px",
-                backgroundColor: "#eef2ff",
+                backgroundColor: "#eef5ee",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -369,7 +369,7 @@ export default function WalkthroughTool() {
         >
           <div
             style={{
-              backgroundColor: "#f8fafc",
+              backgroundColor: "#f5f2ec",
               borderBottom: `1px solid ${BORDER}`,
               padding: "14px 22px",
               display: "flex",
@@ -483,7 +483,7 @@ export default function WalkthroughTool() {
         >
           <div
             style={{
-              backgroundColor: "#f8fafc",
+              backgroundColor: "#f5f2ec",
               borderBottom: `1px solid ${BORDER}`,
               padding: "14px 24px",
               display: "flex",
@@ -533,7 +533,7 @@ export default function WalkthroughTool() {
           </div>
           <div
             style={{
-              backgroundColor: "#f8fafc",
+              backgroundColor: "#f5f2ec",
               borderTop: `1px solid ${BORDER}`,
               padding: "12px 24px",
               fontSize: "0.76rem",
@@ -548,8 +548,8 @@ export default function WalkthroughTool() {
         {/* Privacy notice */}
         <div
           style={{
-            backgroundColor: "#f0f5ff",
-            border: "1px solid #c7d7f5",
+            backgroundColor: "#eef5ee",
+            border: "1px solid #c4d9c4",
             borderLeft: `4px solid ${BLUE_HERO}`,
             borderRadius: "8px",
             padding: "12px 18px",

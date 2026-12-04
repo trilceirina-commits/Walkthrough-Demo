@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAccess, ACCESS_QUERY_KEY } from "../lib/access";
 import { PRODUCT_NAME, DISTRICT_NAME } from "../lib/product";
 
-const NAVY = "#1a3869";
+const NAVY = "#2f4f2f";
 
 export function AccessGate({ children }: { children: ReactNode }) {
   const { data, isLoading, error, refetch } = useAccess();
@@ -54,10 +54,10 @@ function AccessCodeForm() {
   }
 
   return (
-    <main style={{ minHeight: "100dvh", background: "#f5f7fa", padding: "48px 16px", fontFamily: "'Open Sans', Arial, sans-serif" }}>
-      <div style={{ maxWidth: 460, margin: "0 auto", background: "#fff", borderRadius: 14, padding: "36px 32px", border: "1px solid #e2e8f0" }}>
+    <main style={{ minHeight: "100dvh", background: "#fdfaf5", padding: "48px 16px", fontFamily: "'DM Sans', Arial, sans-serif" }}>
+      <div style={{ maxWidth: 460, margin: "0 auto", background: "#fff", borderRadius: 14, padding: "36px 32px", border: "1px solid #ddd8ce" }}>
         <h1 style={{ color: NAVY, fontSize: "1.6rem", fontWeight: 700, marginBottom: 12 }}>{PRODUCT_NAME}</h1>
-        <p style={{ color: "#475569", lineHeight: 1.65, marginBottom: 24 }}>
+        <p style={{ color: "#5a4e3a", lineHeight: 1.65, marginBottom: 24 }}>
           Enter the access code you were given to try the walkthrough tool. The demo is set up for {DISTRICT_NAME}, a fictional North Carolina district. Everything you create stays in your own workspace, and this demo is for practice only, so please don't enter student names or other identifying information.
         </p>
         <form onSubmit={submit}>
@@ -69,7 +69,7 @@ function AccessCodeForm() {
             autoComplete="off"
             autoCapitalize="characters"
             placeholder="WALK-XXXX-XXXX"
-            style={{ width: "100%", border: "1px solid #cbd5e1", borderRadius: 8, padding: "12px 14px", fontSize: "1rem", marginBottom: 16 }}
+            style={{ width: "100%", border: "1px solid #c8bfb0", borderRadius: 8, padding: "12px 14px", fontSize: "1rem", marginBottom: 16 }}
           />
           {error && <p role="alert" style={{ color: "#b42318", marginBottom: 16 }}>{error}</p>}
           <button type="submit" disabled={submitting || !code.trim()} style={{ ...buttonStyle, width: "100%", opacity: submitting || !code.trim() ? 0.7 : 1 }}>
@@ -83,7 +83,7 @@ function AccessCodeForm() {
 
 function CenteredMessage({ children }: { children: ReactNode }) {
   return (
-    <div role="status" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", gap: 16, alignItems: "center", justifyContent: "center", color: NAVY, fontFamily: "'Open Sans', Arial, sans-serif", textAlign: "center", padding: 24 }}>
+    <div role="status" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", gap: 16, alignItems: "center", justifyContent: "center", color: NAVY, fontFamily: "'DM Sans', Arial, sans-serif", textAlign: "center", padding: 24 }}>
       {children}
     </div>
   );

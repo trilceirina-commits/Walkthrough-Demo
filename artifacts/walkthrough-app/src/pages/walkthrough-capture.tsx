@@ -46,25 +46,25 @@ import { PLANNING_INDICATORS, PLANNING_INDICATOR_SET_KEY } from "../data/plannin
 import { MTSS_LENS, getPriorityLens } from "@workspace/walkthrough-lenses";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
-const BLUE_NAV     = "#1a3869";
-const BLUE_HERO    = "#1d5296";
-const BORDER       = "#e2e8f0";
-const TEXT_DARK    = "#1e293b";
-const TEXT_MID     = "#475569";
-const TEXT_LIGHT   = "#94a3b8";
-const GREEN        = "#2e7d32";
-const GREEN_BG     = "#f0f7f0";
-const GREEN_BORDER = "#a5d6a7";
-const GREEN_DARK   = "#1b5e20";
+const BLUE_NAV     = "#2f4f2f";
+const BLUE_HERO    = "#3a6e3a";
+const BORDER       = "#ddd8ce";
+const TEXT_DARK    = "#1a1a1a";
+const TEXT_MID     = "#5a4e3a";
+const TEXT_LIGHT   = "#a39b8f";
+const GREEN        = "#3a6e3a";
+const GREEN_BG     = "#eef5ee";
+const GREEN_BORDER = "#c4d9c4";
+const GREEN_DARK   = "#2f4f2f";
 const RED          = "#c62828";
 const RED_BG       = "#fff5f5";
 const AMBER        = "#b45309";
-const AMBER_BG     = "#fffbeb";
-const AMBER_BORDER = "#f0d080";
-const AMBER_DARK   = "#7c5c10";
-const PURPLE       = "#5c35a0";
-const PURPLE_BG    = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
+const AMBER_BG     = "#fdf8ec";
+const AMBER_BORDER = "#e3cf98";
+const AMBER_DARK   = "#8a6e20";
+const PURPLE       = "#b85c38";
+const PURPLE_BG    = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type IndicatorStateValue = "unmarked" | "affirmed" | "watch_for";
@@ -285,12 +285,12 @@ function IndicatorCard({
             </button>
           )}
           {examples && showExamples && (
-            <div style={{ marginTop: "8px", backgroundColor: "#f8f9fa", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
+            <div style={{ marginTop: "8px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
               <ul style={{ margin: 0, paddingLeft: "16px" }}>
                 {examples.examples.map((ex, i) => <li key={i} style={{ marginBottom: "3px" }}>{ex}</li>)}
               </ul>
               {examples.equityQuestion && (
-                <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#5c35a0", fontSize: "0.74rem" }}>
+                <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#b85c38", fontSize: "0.74rem" }}>
                   ↳ {examples.equityQuestion}
                 </p>
               )}
@@ -441,12 +441,12 @@ function WatchForChip({
             {examplesLabel ?? "What this might look like"}
           </button>
           {showExamples && (
-            <div style={{ marginBottom: "10px", backgroundColor: "#f8f9fa", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
+            <div style={{ marginBottom: "10px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
               <ul style={{ margin: 0, paddingLeft: "16px" }}>
                 {examples.examples.map((ex, i) => <li key={i} style={{ marginBottom: "3px" }}>{ex}</li>)}
               </ul>
               {examples.equityQuestion && (
-                <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#5c35a0", fontSize: "0.74rem" }}>
+                <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#b85c38", fontSize: "0.74rem" }}>
                   ↳ {examples.equityQuestion}
                 </p>
               )}
@@ -1388,7 +1388,7 @@ export default function WalkthroughCapture() {
   // ── Loading state ───────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "14px", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", gap: "14px", fontFamily: "'DM Sans', Arial, sans-serif" }}>
         <Loader2 size={28} style={{ color: BLUE_HERO, animation: "spin 1s linear infinite" }} />
         <p style={{ color: TEXT_MID, fontSize: "0.88rem" }}>Loading walkthrough…</p>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -1399,7 +1399,7 @@ export default function WalkthroughCapture() {
   // ── Fetch error ─────────────────────────────────────────────────────────────
   if (fetchError || !wt) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "40px 20px", textAlign: "center", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "40px 20px", textAlign: "center", fontFamily: "'DM Sans', Arial, sans-serif" }}>
         <AlertTriangle size={32} style={{ color: RED, marginBottom: "12px" }} />
         <p style={{ color: RED, fontWeight: 600, marginBottom: "8px" }}>{fetchError ?? "Walkthrough not found."}</p>
         <Link href="/walkthrough-tool" style={{ color: BLUE_HERO, fontSize: "0.85rem", fontWeight: 600 }}>
@@ -1412,7 +1412,7 @@ export default function WalkthroughCapture() {
   // ── Already submitted (read-only) ───────────────────────────────────────────
   if (wt.status === "submitted") {
     return (
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "40px 20px", textAlign: "center", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "40px 20px", textAlign: "center", fontFamily: "'DM Sans', Arial, sans-serif" }}>
         <CheckCheck size={36} style={{ color: GREEN, marginBottom: "14px" }} />
         <p style={{ fontWeight: 700, color: BLUE_NAV, fontSize: "1.05rem", marginBottom: "8px" }}>
           Walkthrough #{wt.id} has already been submitted.
@@ -1439,7 +1439,7 @@ export default function WalkthroughCapture() {
   // Unrecognised domain key — should not happen with current data
   if (!domain) {
     return (
-      <div style={{ fontFamily: "'Open Sans', Arial, sans-serif", minHeight: "100vh", backgroundColor: "#f7f9fc" }}>
+      <div style={{ fontFamily: "'DM Sans', Arial, sans-serif", minHeight: "100vh", backgroundColor: "#f5f2ec" }}>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
         <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "14px 20px", display: "flex", alignItems: "center", gap: "10px" }}>
           <Link href="/walkthrough-tool" style={{ color: BLUE_HERO, display: "flex", alignItems: "center", gap: "5px", fontSize: "0.82rem", fontWeight: 600, textDecoration: "none" }}>
@@ -1538,8 +1538,8 @@ export default function WalkthroughCapture() {
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#f7f9fc",
-        fontFamily: "'Open Sans', Arial, sans-serif",
+        backgroundColor: "#f5f2ec",
+        fontFamily: "'DM Sans', Arial, sans-serif",
         paddingBottom: "96px",
       }}
     >
@@ -1577,7 +1577,7 @@ export default function WalkthroughCapture() {
         <div style={{ width: "1px", height: "18px", background: BORDER, flexShrink: 0 }} />
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: "0.82rem", fontWeight: 700, color: BLUE_NAV, lineHeight: 1.25 }}>
-            Instructional Framework: {selectedFrameworkArea?.label ?? "Not selected"}
+            Focus Area {domain.number}: {domain.title}
           </div>
           <div style={{ fontSize: "0.68rem", color: TEXT_MID, marginTop: "2px" }}>
             {markedCount} indicator{markedCount !== 1 ? "s" : ""} marked
@@ -1612,6 +1612,12 @@ export default function WalkthroughCapture() {
 
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
+              label="Focus Area"
+              value={`${domain.number}. ${domain.title}`}
+            />
+          </div>
+          <div style={{ gridColumn: "1 / -1" }}>
+            <LensSummaryItem
               label="Instructional Framework Area"
               value={selectedFrameworkArea?.label ?? "Not selected"}
             />
@@ -1630,9 +1636,9 @@ export default function WalkthroughCapture() {
         {wt.sessionId && (
           <div
             style={{
-              backgroundColor: "#eef4ff",
+              backgroundColor: "#eef5ee",
               border: "1px solid #c3d5f5",
-              borderLeft: "4px solid #1d5296",
+              borderLeft: "4px solid #3a6e3a",
               borderRadius: "8px",
               padding: "10px 14px",
               marginBottom: "14px",
@@ -1642,7 +1648,7 @@ export default function WalkthroughCapture() {
             }}
           >
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 800, color: "#1a3869", textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: "2px" }}>
+              <div style={{ fontSize: "0.75rem", fontWeight: 800, color: "#2f4f2f", textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: "2px" }}>
                 Group Walkthrough Session{sessionTitle ? `: ${sessionTitle}` : ""}
               </div>
               <div style={{ fontSize: "0.74rem", color: "#3d5a8a", lineHeight: 1.5 }}>
@@ -1877,9 +1883,9 @@ export default function WalkthroughCapture() {
                   style={{
                     marginBottom: "8px",
                     borderRadius: "8px",
-                    border: `1px solid ${isChecked ? "#5c35a0" : "#c4b3e8"}`,
-                    borderLeft: `4px solid ${isChecked ? "#5c35a0" : "#c4b3e8"}`,
-                    backgroundColor: isChecked ? "#f5f1fc" : "#fff",
+                    border: `1px solid ${isChecked ? "#b85c38" : "#e0c4b6"}`,
+                    borderLeft: `4px solid ${isChecked ? "#b85c38" : "#e0c4b6"}`,
+                    backgroundColor: isChecked ? "#faf3ef" : "#fff",
                     overflow: "hidden",
                   }}
                 >
@@ -1902,10 +1908,10 @@ export default function WalkthroughCapture() {
                         );
                         setSaveSuccess(false); setSaveError(null);
                       }}
-                      style={{ width: "17px", height: "17px", accentColor: "#5c35a0", flexShrink: 0, marginTop: "2px", cursor: "pointer" }}
+                      style={{ width: "17px", height: "17px", accentColor: "#b85c38", flexShrink: 0, marginTop: "2px", cursor: "pointer" }}
                     />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#3d2274", lineHeight: 1.4, marginBottom: "2px" }}>
+                      <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#8a3f22", lineHeight: 1.4, marginBottom: "2px" }}>
                         {group.label}
                       </div>
                       <div style={{ fontSize: "0.76rem", color: TEXT_MID, lineHeight: 1.5 }}>
@@ -1915,7 +1921,7 @@ export default function WalkthroughCapture() {
                   </label>
 
                   {/* Examples toggle */}
-                  <div style={{ borderTop: `1px solid ${isChecked ? "#c4b3e8" : "#e2e8f0"}`, padding: "0 14px 0 43px" }}>
+                  <div style={{ borderTop: `1px solid ${isChecked ? "#e0c4b6" : "#ddd8ce"}`, padding: "0 14px 0 43px" }}>
                     <button
                       type="button"
                       onClick={() => setMtssExamplesOpen((prev) => ({ ...prev, [group.key]: !exOpen }))}
@@ -1925,14 +1931,14 @@ export default function WalkthroughCapture() {
                       What this might look like
                     </button>
                     {exOpen && (
-                      <div style={{ marginBottom: "10px", backgroundColor: "#f8f9fa", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
+                      <div style={{ marginBottom: "10px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
                         <ul style={{ margin: 0, paddingLeft: "16px" }}>
                           {group.examples.map((ex, i) => (
                             <li key={i} style={{ marginBottom: "3px" }}>{ex}</li>
                           ))}
                         </ul>
                         {group.prompts[0] && (
-                          <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#5c35a0", fontSize: "0.74rem" }}>
+                          <p style={{ margin: "8px 0 0", fontStyle: "italic", color: "#b85c38", fontSize: "0.74rem" }}>
                             ↳ {group.prompts[0]}
                           </p>
                         )}
@@ -1942,11 +1948,11 @@ export default function WalkthroughCapture() {
 
                   {/* Per-card evidence note — only when selected */}
                   {isChecked && (
-                    <div style={{ borderTop: `1px solid #c4b3e8`, padding: "0 14px" }}>
+                    <div style={{ borderTop: `1px solid #e0c4b6`, padding: "0 14px" }}>
                       <button
                         type="button"
                         onClick={() => setMtssNoteOpen((prev) => ({ ...prev, [group.key]: !noteOpen }))}
-                        style={{ display: "flex", alignItems: "center", gap: "5px", background: "none", border: "none", cursor: "pointer", padding: "10px 0", fontSize: "0.78rem", fontWeight: 600, color: "#5c35a0", fontFamily: "inherit" }}
+                        style={{ display: "flex", alignItems: "center", gap: "5px", background: "none", border: "none", cursor: "pointer", padding: "10px 0", fontSize: "0.78rem", fontWeight: 600, color: "#b85c38", fontFamily: "inherit" }}
                       >
                         {noteOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                         {noteVal ? "Edit evidence note" : "Add evidence note"}
@@ -1967,7 +1973,7 @@ export default function WalkthroughCapture() {
                             }}
                             placeholder="Example: Three students in the small group worked on a different, lower-rigor version of the task. Worth following up on whether this is a scaffold or a substitution."
                             rows={3}
-                            style={{ width: "100%", border: "1px solid #c4b3e8", borderRadius: "6px", padding: "9px 11px", fontSize: "0.84rem", fontFamily: "inherit", color: TEXT_DARK, background: "#fff", resize: "vertical", boxSizing: "border-box", outline: "none" }}
+                            style={{ width: "100%", border: "1px solid #e0c4b6", borderRadius: "6px", padding: "9px 11px", fontSize: "0.84rem", fontFamily: "inherit", color: TEXT_DARK, background: "#fff", resize: "vertical", boxSizing: "border-box", outline: "none" }}
                           />
                           <VoiceDictationButton
                             value={noteVal}
@@ -1995,8 +2001,8 @@ export default function WalkthroughCapture() {
 
             <div
               style={{
-                backgroundColor: "#f0f5ff",
-                border: "1px solid #c7d7f5",
+                backgroundColor: "#eef5ee",
+                border: "1px solid #c4d9c4",
                 borderLeft: `4px solid ${BLUE_HERO}`,
                 borderRadius: "8px",
                 padding: "11px 14px",
@@ -2015,8 +2021,8 @@ export default function WalkthroughCapture() {
               const exOpen    = priorityLensExamplesOpen[group.key] ?? false;
               const noteVal   = priorityLensEvidenceNotes[group.key] ?? "";
               const accentColor = BLUE_HERO;
-              const accentBorder = "#c7d7f5";
-              const accentBg = "#f0f5ff";
+              const accentBorder = "#c4d9c4";
+              const accentBg = "#eef5ee";
               const accentDark = BLUE_NAV;
 
               return (
@@ -2093,7 +2099,7 @@ export default function WalkthroughCapture() {
                       What this might look like
                     </button>
                     {exOpen && (
-                      <div style={{ marginBottom: "10px", backgroundColor: "#f8f9fa", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
+                      <div style={{ marginBottom: "10px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.76rem", lineHeight: 1.6, color: TEXT_MID }}>
                         <ul style={{ margin: 0, paddingLeft: "16px" }}>
                           {group.examples.map((ex, i) => (
                             <li key={i} style={{ marginBottom: "3px" }}>{ex}</li>
@@ -2204,7 +2210,7 @@ export default function WalkthroughCapture() {
             {studentVoiceIncluded && (
               <div>
                 {studentVoicePrompts.length > 0 && (
-                  <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderRadius: "6px", padding: "10px 14px", marginBottom: "12px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
+                  <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderRadius: "6px", padding: "10px 14px", marginBottom: "12px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
                     <div style={{ fontWeight: 700, marginBottom: "6px" }}>Questions you could ask a student:</div>
                     {studentVoicePrompts.map((q, i) => <div key={i} style={{ marginBottom: "3px" }}>• {q}</div>)}
                   </div>
@@ -2223,7 +2229,7 @@ export default function WalkthroughCapture() {
                 <p style={{ fontSize: "0.73rem", color: TEXT_MID, margin: "8px 0 0", lineHeight: 1.5 }}>
                   Do not record student names. Use general terms like "several students" or "one student shared."
                 </p>
-                <p style={{ fontSize: "0.71rem", color: "#7c5c10", backgroundColor: "#fffbeb", border: "1px solid #f0d080", borderRadius: "6px", padding: "7px 10px", margin: "8px 0 0", lineHeight: 1.5 }}>
+                <p style={{ fontSize: "0.71rem", color: "#8a6e20", backgroundColor: "#fdf8ec", border: "1px solid #e3cf98", borderRadius: "6px", padding: "7px 10px", margin: "8px 0 0", lineHeight: 1.5 }}>
                   Voice dictation converts your speech to text in this field. Do not record students without following district policy. When capturing student voice, summarize respectfully and use direct quotes only when appropriate.
                 </p>
               </div>
@@ -2243,13 +2249,13 @@ export default function WalkthroughCapture() {
             <p style={{ fontSize: "0.82rem", color: TEXT_DARK, marginTop: 0, marginBottom: "10px", lineHeight: 1.6 }}>
               Based on the evidence from this walkthrough, how developed did the observed practice appear in this moment?
             </p>
-            <p style={{ fontSize: "0.76rem", color: "#7c5c10", marginBottom: "14px", lineHeight: 1.55, padding: "8px 12px", backgroundColor: "#fffbeb", borderRadius: "6px", border: "1px solid #f0d080" }}>
+            <p style={{ fontSize: "0.76rem", color: "#8a6e20", marginBottom: "14px", lineHeight: 1.55, padding: "8px 12px", backgroundColor: "#fdf8ec", borderRadius: "6px", border: "1px solid #e3cf98" }}>
               This reflects the evidence gathered during this visit only. It is not a rating of the teacher or a conclusion about overall practice.
             </p>
             {DEVELOPMENTAL_REFLECTION_OPTIONS.map((opt) => (
               <label
                 key={opt.value}
-                style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "10px 12px", marginBottom: "8px", borderRadius: "8px", border: `1px solid ${developmentalReflection === opt.value ? BLUE_HERO : BORDER}`, backgroundColor: developmentalReflection === opt.value ? "#f0f5ff" : "#fff", cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "10px 12px", marginBottom: "8px", borderRadius: "8px", border: `1px solid ${developmentalReflection === opt.value ? BLUE_HERO : BORDER}`, backgroundColor: developmentalReflection === opt.value ? "#eef5ee" : "#fff", cursor: "pointer" }}
               >
                 <input
                   type="radio"
@@ -2361,7 +2367,7 @@ export default function WalkthroughCapture() {
             disabled={saving || submitting}
             style={{
               flex: 2,
-              backgroundColor: submitting ? "#93a8c8" : BLUE_HERO,
+              backgroundColor: submitting ? "#a39b8f" : BLUE_HERO,
               color: "#fff",
               fontWeight: 700,
               fontSize: "0.9rem",

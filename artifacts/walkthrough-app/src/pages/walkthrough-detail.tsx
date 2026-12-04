@@ -15,24 +15,24 @@ import {
 import { getPriorityLens } from "@workspace/walkthrough-lenses";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
-const BLUE_NAV      = "#1a3869";
-const BLUE_HERO     = "#1d5296";
-const BLUE_LIGHT    = "#d0daea";
-const BORDER        = "#e2e8f0";
-const TEXT_DARK     = "#1e293b";
-const TEXT_MID      = "#475569";
-const TEXT_LIGHT    = "#94a3b8";
-const GREEN         = "#2e7d32";
-const GREEN_BG      = "#f0f7f0";
-const GREEN_BORDER  = "#a5d6a7";
+const BLUE_NAV      = "#2f4f2f";
+const BLUE_HERO     = "#3a6e3a";
+const BLUE_LIGHT    = "#c8bfb0";
+const BORDER        = "#ddd8ce";
+const TEXT_DARK     = "#1a1a1a";
+const TEXT_MID      = "#5a4e3a";
+const TEXT_LIGHT    = "#a39b8f";
+const GREEN         = "#3a6e3a";
+const GREEN_BG      = "#eef5ee";
+const GREEN_BORDER  = "#c4d9c4";
 const AMBER         = "#b45309";
-const AMBER_BG      = "#fffbeb";
-const AMBER_BORDER  = "#f0d080";
+const AMBER_BG      = "#fdf8ec";
+const AMBER_BORDER  = "#e3cf98";
 const RED           = "#c62828";
 const RED_BG        = "#fff5f5";
-const PURPLE        = "#5c35a0";
-const PURPLE_BG     = "#f5f1fc";
-const PURPLE_BORDER = "#c4b3e8";
+const PURPLE        = "#b85c38";
+const PURPLE_BG     = "#faf3ef";
+const PURPLE_BORDER = "#e0c4b6";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function formatDate(iso: string): string {
@@ -121,7 +121,7 @@ function DetailBlock({ label, value }: { label: string; value: string | null | u
     <div style={{ marginBottom: "14px" }}>
       <div style={{ color: TEXT_MID, fontWeight: 600, fontSize: "0.78rem", marginBottom: "5px" }}>{label}</div>
       {value ? (
-        <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+        <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 12px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
           {value}
         </div>
       ) : (
@@ -137,9 +137,9 @@ function StatusBadge({ status }: { status: string }) {
     <span style={{
       display: "inline-block", padding: "2px 9px", borderRadius: "999px",
       fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.04em", textTransform: "capitalize",
-      backgroundColor: isDraft ? "#f1f5fd" : GREEN_BG,
+      backgroundColor: isDraft ? "#eef5ee" : GREEN_BG,
       color: isDraft ? BLUE_NAV : GREEN,
-      border: `1px solid ${isDraft ? BLUE_LIGHT : "#a5d6a7"}`,
+      border: `1px solid ${isDraft ? BLUE_LIGHT : "#c4d9c4"}`,
     }}>
       {status}
     </span>
@@ -158,7 +158,7 @@ function FormattedAiOutput({ text }: { text: string }) {
     return (
       <div
         style={{
-          backgroundColor: "#f8fafc",
+          backgroundColor: "#f5f2ec",
           border: `1px solid ${BORDER}`,
           borderRadius: "8px",
           padding: "18px 20px",
@@ -349,7 +349,7 @@ export default function WalkthroughDetail() {
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div style={{ background: "#f5f7fa", minHeight: "100%", fontFamily: "'Open Sans', Arial, sans-serif", overflowX: "hidden" }}>
+    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif", overflowX: "hidden" }}>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
 
       {/* ── Sticky top bar ──────────────────────────────────────────── */}
@@ -424,7 +424,7 @@ export default function WalkthroughDetail() {
         <div style={{ maxWidth: "720px", margin: "0 auto", padding: "20px 16px 56px" }}>
 
           {/* Non-eval notice */}
-          <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "10px 14px", marginBottom: "4px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
+          <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "10px 14px", marginBottom: "4px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
             This walkthrough supports coaching and reflection — not formal evaluation.
           </div>
 
@@ -689,7 +689,7 @@ export default function WalkthroughDetail() {
                           <div style={{ fontSize: "0.83rem", fontWeight: 700, color: PURPLE }}>{group?.label ?? key}</div>
                           {group?.description && <div style={{ fontSize: "0.76rem", color: TEXT_MID, marginTop: "3px", lineHeight: 1.5 }}>{group.description}</div>}
                           {evidenceNote && (
-                            <div style={{ marginTop: "7px", backgroundColor: "#ede9f8", borderRadius: "5px", padding: "7px 10px", fontSize: "0.76rem", color: "#3d2274", lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+                            <div style={{ marginTop: "7px", backgroundColor: "#f3e2d9", borderRadius: "5px", padding: "7px 10px", fontSize: "0.76rem", color: "#8a3f22", lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                               <span style={{ fontWeight: 700 }}>Evidence note: </span>{evidenceNote}
                             </div>
                           )}
@@ -716,11 +716,11 @@ export default function WalkthroughDetail() {
                     const group = priorityLensItems.find((g) => g.key === key);
                     const evidenceNote = priorityLensEvidenceNotes?.[key];
                     const isPlc = priorityLensKey === "plc";
-                    const bg = isPlc ? "#f0f5ff" : PURPLE_BG;
-                    const border = isPlc ? "#c7d7f5" : PURPLE_BORDER;
+                    const bg = isPlc ? "#eef5ee" : PURPLE_BG;
+                    const border = isPlc ? "#c4d9c4" : PURPLE_BORDER;
                     const accent = isPlc ? BLUE_HERO : PURPLE;
-                    const noteBg = isPlc ? "#eef4ff" : "#ede9f8";
-                    const noteColor = isPlc ? BLUE_NAV : "#3d2274";
+                    const noteBg = isPlc ? "#eef5ee" : "#f3e2d9";
+                    const noteColor = isPlc ? BLUE_NAV : "#8a3f22";
 
                     return (
                       <div
@@ -765,14 +765,14 @@ export default function WalkthroughDetail() {
               </div>
               <div
                 style={{
-                  backgroundColor: "#fffbeb",
-                  border: "1px solid #f0d080",
+                  backgroundColor: "#fdf8ec",
+                  border: "1px solid #e3cf98",
                   borderLeft: `3px solid ${AMBER}`,
                   borderRadius: "6px",
                   padding: "8px 12px",
                   marginBottom: "12px",
                   fontSize: "0.76rem",
-                  color: "#7c5c10",
+                  color: "#8a6e20",
                   lineHeight: 1.6,
                 }}
               >
@@ -786,7 +786,7 @@ export default function WalkthroughDetail() {
             <>
               <SectionHead>Student Voice</SectionHead>
               {sv.notes ? (
-                <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 14px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", marginBottom: "12px" }}>
+                <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 14px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", marginBottom: "12px" }}>
                   {sv.notes}
                 </div>
               ) : (
@@ -804,12 +804,12 @@ export default function WalkthroughDetail() {
                 const devReflNote = (detail.walkthroughPayload as Record<string, unknown> | null)?.developmentalReflectionNote as string | undefined;
                 return (
                   <>
-                    <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `3px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "12px 14px", marginBottom: "10px" }}>
+                    <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `3px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "12px 14px", marginBottom: "10px" }}>
                       <div style={{ fontSize: "0.84rem", fontWeight: 700, color: BLUE_NAV }}>{opt?.label ?? devRefl}</div>
                       {opt?.description && <div style={{ fontSize: "0.76rem", color: TEXT_MID, marginTop: "3px", lineHeight: 1.5 }}>{opt.description}</div>}
                     </div>
                     {devReflNote && (
-                      <div style={{ backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 14px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", marginBottom: "12px" }}>
+                      <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "6px", padding: "10px 14px", fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.75, whiteSpace: "pre-wrap", marginBottom: "12px" }}>
                         {devReflNote}
                       </div>
                     )}
@@ -821,7 +821,7 @@ export default function WalkthroughDetail() {
 
           {/* ── Internal Notes ────────────────────────────────────────── */}
           <SectionHead>Internal Notes</SectionHead>
-          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "6px", padding: "8px 12px", marginBottom: "10px", fontSize: "0.76rem", color: "#7c5c10", lineHeight: 1.6 }}>
+          <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderLeft: `4px solid ${AMBER}`, borderRadius: "6px", padding: "8px 12px", marginBottom: "10px", fontSize: "0.76rem", color: "#8a6e20", lineHeight: 1.6 }}>
             Internal notes are visible only to you.
           </div>
           <DetailBlock label="Internal Notes" value={detail.internalNotes} />
@@ -851,7 +851,7 @@ export default function WalkthroughDetail() {
                 <span style={{ fontWeight: 700, fontSize: "0.82rem", color: PURPLE, textTransform: "uppercase", letterSpacing: "0.06em" }}>AI Outputs</span>
               </div>
 
-              <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "6px", padding: "10px 14px", marginBottom: "16px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
+              <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "6px", padding: "10px 14px", marginBottom: "16px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
                 AI outputs are coaching and reflection supports — not formal evaluations. They are grounded in the evidence you recorded and are private to you. Review carefully before sharing with others.
               </div>
 
@@ -878,7 +878,7 @@ export default function WalkthroughDetail() {
                   type="button"
                   onClick={() => void handleGenerateCoachingGuide()}
                   disabled={coachingLoading}
-                  style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: coachingGuide ? "#f0fdf4" : PURPLE_BG, border: `1px solid ${coachingGuide ? GREEN_BORDER : PURPLE_BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: coachingLoading ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "left", opacity: coachingLoading ? 0.7 : 1 }}
+                  style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: coachingGuide ? "#eef5ee" : PURPLE_BG, border: `1px solid ${coachingGuide ? GREEN_BORDER : PURPLE_BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: coachingLoading ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "left", opacity: coachingLoading ? 0.7 : 1 }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     {coachingLoading
@@ -895,7 +895,7 @@ export default function WalkthroughDetail() {
                   type="button"
                   onClick={() => void handleGenerateFollowUpDraft()}
                   disabled={followUpLoading}
-                  style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: followUpDraft ? "#f0fdf4" : PURPLE_BG, border: `1px solid ${followUpDraft ? GREEN_BORDER : PURPLE_BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: followUpLoading ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "left", opacity: followUpLoading ? 0.7 : 1 }}
+                  style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: followUpDraft ? "#eef5ee" : PURPLE_BG, border: `1px solid ${followUpDraft ? GREEN_BORDER : PURPLE_BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: followUpLoading ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "left", opacity: followUpLoading ? 0.7 : 1 }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     {followUpLoading
@@ -908,7 +908,7 @@ export default function WalkthroughDetail() {
                   <span style={{ fontSize: "0.72rem", color: TEXT_MID, lineHeight: 1.4 }}>Private draft for the observer to revise and share if appropriate</span>
                 </button>
 
-                <button type="button" disabled style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: "not-allowed", fontFamily: "inherit", textAlign: "left", opacity: 0.55 }}>
+                <button type="button" disabled style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "4px", backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "12px 14px", cursor: "not-allowed", fontFamily: "inherit", textAlign: "left", opacity: 0.55 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <BarChart2 size={13} style={{ color: TEXT_MID }} />
                     <span style={{ fontSize: "0.82rem", fontWeight: 700, color: TEXT_MID }}>Pattern Summary</span>
