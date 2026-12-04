@@ -232,6 +232,23 @@ export function focusAreasLabel(value: string | null | undefined): string {
   return domains.map((d) => `${d.number}. ${d.title}`).join("; ");
 }
 
+/**
+ * A short, readable title for a walkthrough's focus: "Instruction Walkthrough"
+ * for category walks, "Instruction: Focus Areas 2, 3" when both were picked,
+ * "Focus Areas 1, 3" for several areas, or the area's full name for one.
+ */
+export function walkthroughFocusTitle(focusDomain: string | null | undefined, payload: unknown): string {
+  const p = (payload && typeof payload === "object" ? payload : {}) as Record<string, unknown>;
+  const category = FRAMEWORK_AREAS.find((fa) => fa.key === p.frameworkDomain)?.label;
+  const organizeBy = getOrganizeBy(p);
+  const domains = getFocusDomains(focusDomain);
+  const numbers = domains.map((d) => d.number).join(", ");
+  if (organizeBy === "framework" && category) return `${category} Walkthrough`;
+  if (organizeBy === "category_and_areas" && category) return `${category}: Focus Area${domains.length > 1 ? "s" : ""} ${numbers}`;
+  if (domains.length > 1) return `Focus Areas ${numbers}`;
+  return focusAreasLabel(focusDomain);
+}
+
 export function getIndicatorsForAreas(domains: DomainContent[], length: string): IndicatorItem[] {
   return domains.flatMap((d) => getIndicatorsForLength(d, length));
 }

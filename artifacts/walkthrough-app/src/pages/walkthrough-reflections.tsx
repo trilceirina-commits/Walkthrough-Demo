@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { focusAreasLabel, parseFocusAreas } from "../data/walkthrough-content";
+import { focusAreasLabel, parseFocusAreas, walkthroughFocusTitle } from "../data/walkthrough-content";
 import { Link } from "wouter";
 import {
   Loader2, CheckCircle2, AlertTriangle, RefreshCw, ClipboardList,
@@ -413,7 +413,7 @@ function WalkthroughDetailPanel({
               <DetailRow label="Submitted"    value={detail.submittedAt ? formatDate(detail.submittedAt) : "—"} />
               <DetailRow label="Mode"         value={labelFor(MODE_LABEL, detail.mode)} />
               <DetailRow label="Length"       value={labelFor(LENGTH_LABEL, detail.length)} />
-              <DetailRow label="Focus Area" value={focusAreasLabel(detail.focusDomain)} />
+              <DetailRow label="Focus" value={walkthroughFocusTitle(detail.focusDomain, detail.walkthroughPayload)} />
               <DetailRow label="Domain 5 Paired" value={detail.pairedWithDomain5 ? "Yes — paired with Domain 5" : "No"} />
               {detail.bigRockLens && detail.bigRockLens !== "none" && (
                 <DetailRow label="Big Rock Lens" value={detail.bigRockLens.toUpperCase()} />
@@ -700,7 +700,7 @@ function WalkthroughCard({
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", minWidth: 0 }}>
           <StatusBadge status={row.status} />
           <span style={{ fontWeight: 700, fontSize: "0.85rem", color: BLUE_NAV, lineHeight: 1.3, minWidth: 0 }}>
-            {focusAreasLabel(row.focusDomain)}
+            {walkthroughFocusTitle(row.focusDomain, row.walkthroughPayload)}
           </span>
           <span style={{ fontSize: "0.72rem", color: TEXT_MID, flexShrink: 0 }}>#{row.id}</span>
         </div>
@@ -931,12 +931,13 @@ export default function WalkthroughReflections() {
   const debriefCount = rows.filter((row) => !!row.aiSummary).length;
   const focusDomainCounts = rows.reduce<Record<string, number>>((acc, row) => {
     if (!row.focusDomain) return acc;
-    for (const key of parseFocusAreas(row.focusDomain)) acc[key] = (acc[key] ?? 0) + 1;
+    const title = walkthroughFocusTitle(row.focusDomain, row.walkthroughPayload);
+    acc[title] = (acc[title] ?? 0) + 1;
     return acc;
   }, {});
   const mostUsedFocusDomainEntry = Object.entries(focusDomainCounts).sort((a, b) => b[1] - a[1])[0];
   const mostUsedFocusDomain = mostUsedFocusDomainEntry
-    ? labelFor(DOMAIN_LABEL, mostUsedFocusDomainEntry[0])
+    ? mostUsedFocusDomainEntry[0]
     : "—";
 
   // ── Filter helpers ────────────────────────────────────────────────────────
