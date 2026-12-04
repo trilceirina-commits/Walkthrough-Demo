@@ -855,9 +855,9 @@ function getObservationTypeGuidance(mode: string): ObservationTypeGuidance {
       return {
         title: "Evidence setting: MTSS / Problem-Solving Meeting",
         body:
-          "For this observation type, foreground the equity guardrail: examine Tier 1 access, adult practice, and system conditions before moving to student-level explanations or interventions. Without that guardrail, MTSS can slide into deficit thinking.",
+          "For this observation type, keep the access guardrail up front: look at core instruction, adult practice, and learning conditions before moving to student-level explanations or interventions. Without that guardrail, MTSS can slide into deficit thinking.",
         evidencePrompt:
-          "Capture whether the team examined Tier 1 instruction, belonging, language access, disability access, environment, and adult/system conditions before assigning the concern to the student.",
+          "Capture whether the team examined Tier 1 instruction, belonging, language access, disability access, environment, and adult and school conditions before assigning the concern to the student.",
       };
     case "schoolwide_environment":
       return {
@@ -908,13 +908,13 @@ function getContextualWatchForLabel(label: string, mode: string): string {
 
   switch (mode) {
     case "plc_team_meeting":
-      return `Meeting watch-for: adult talk, planning, data use, or team decisions may suggest this pattern — ${lowerFirst(clean)}.`;
+      return `Meeting watch-for: adult talk, planning, data use, or team decisions may suggest this pattern: ${lowerFirst(clean)}.`;
     case "mtss_problem_solving":
-      return `MTSS equity guardrail watch-for: the team may be moving toward student-level explanations before examining Tier 1, adult practice, or system conditions — ${lowerFirst(clean)}.`;
+      return `MTSS access guardrail watch-for: the team may be moving toward student-level explanations before examining Tier 1, adult practice, or system conditions: ${lowerFirst(clean)}.`;
     case "schoolwide_environment":
-      return `Schoolwide environment watch-for: shared spaces, routines, signage, displays, or adult interactions may suggest this pattern — ${lowerFirst(clean)}.`;
+      return `Schoolwide environment watch-for: shared spaces, routines, signage, displays, or adult interactions may suggest this pattern: ${lowerFirst(clean)}.`;
     case "artifact_review":
-      return `Artifact review watch-for: plans, materials, assessments, student work, or documentation may suggest this pattern — ${lowerFirst(clean)}.`;
+      return `Artifact review watch-for: plans, materials, assessments, student work, or documentation may suggest this pattern: ${lowerFirst(clean)}.`;
     default:
       return label;
   }
@@ -956,10 +956,10 @@ function adaptExamplesForObservationType(
         examples: [
           "The team asks what Tier 1 instruction, relationship, environment, language access, and disability access have already been provided.",
           "Adults examine whether the concern may reflect a system, instruction, assessment, access, or belonging issue before naming an intervention.",
-          "The team checks whether patterns by race, language, disability, gender, attendance, or program status are present before making decisions.",
+          "The team checks whether patterns across groups of students, such as language, disability, attendance, or program status, are present before making decisions.",
         ],
         equityQuestion:
-          "Is the team examining Tier 1 access and adult/system conditions first, or moving too quickly to student deficit explanations?",
+          "Is the team examining Tier 1 access and adult and school conditions first, or moving too quickly to student deficit explanations?",
       };
     case "schoolwide_environment":
       return {
@@ -1044,10 +1044,10 @@ function adaptWatchForExamplesForObservationType(
         examples: [
           "The team recommends intervention, referral, removal, or behavior response before examining Tier 1 instruction, relationship, environment, language access, disability access, or assessment conditions.",
           "The concern is framed as a student problem without examining whether the core task, classroom conditions, adult moves, or school systems created barriers.",
-          "Patterns by race, language, disability, gender, attendance, or program status are not examined before decisions are made.",
+          "Patterns across groups of students, such as language, disability, attendance, or program status, are not examined before decisions are made.",
         ],
         equityQuestion:
-          "Is the team protecting the Tier 1 equity guardrail, or moving too quickly into student deficit explanations and student-level interventions?",
+          "Is the team protecting the access guardrail for core instruction, or moving too quickly into student deficit explanations and student-level interventions?",
       };
     case "schoolwide_environment":
       return {
@@ -1673,8 +1673,8 @@ export default function WalkthroughCapture() {
         )}
 
         {/* ══════════════════════════════════════════════════════════════════════
-            DOMAIN 5: Equity-Explicit Look-Fors
-            Indicators grouped by the five equity dimensions; no quick/full split.
+            Areas with named dimensions (optional; none of the six areas use this)
+            Indicators grouped by dimension; no quick/full split.
         ══════════════════════════════════════════════════════════════════════ */}
         {isDomain5 && (
           <CollapsibleSection

@@ -1,4 +1,4 @@
-import { getPriorityLens, FRAMEWORK_AREAS, type PriorityLens } from "@workspace/walkthrough-lenses";
+import { getPriorityLens, FRAMEWORK_AREAS, SIX_AREAS, type PriorityLens } from "@workspace/walkthrough-lenses";
 
 /** Finds the district priority lens saved on a walkthrough, if any. */
 export function resolvePriorityLens(value: string | null | undefined): PriorityLens | undefined {
@@ -57,10 +57,10 @@ export function formatFrameworkContext(args: { frameworkDomain?: string | null; 
   ].filter(Boolean).join("\n");
 }
 
-/** One line per framework area, listing its look-for codes, for AI prompts. */
+/** One entry per area of the six-area framework, with its look-for codes, for AI prompts. */
 export function describeFrameworkCodes(): string {
-  return FRAMEWORK_AREAS.map((area) => {
-    const codes = area.lookFors.map((l) => l.code);
-    return `${codes[0]}–${codes[codes.length - 1]} ${area.label}`;
-  }).join(", ");
+  return SIX_AREAS.map((area) => {
+    const codes = [...area.quickWalk, ...area.fullObservation].map((lf) => lf.code);
+    return `${codes[0]}–${codes[codes.length - 1]} ${area.title}`;
+  }).join("; ");
 }

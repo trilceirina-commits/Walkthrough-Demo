@@ -7,6 +7,7 @@ import { aiIsConfigured } from "../lib/ai";
 import { runAi } from "../lib/ai-route";
 import { MTSS_LENS, formatObserverNotes } from "@workspace/walkthrough-lenses";
 import { formatPriorityLensEvidence, formatFrameworkContext, resolvePriorityLens, describeFrameworkCodes } from "../lib/priority-lens";
+import { analyticalLens, responseRules, getLanguageMode, HEADINGS, type LanguageMode } from "../lib/language-mode";
 
 const router = Router();
 
@@ -318,50 +319,22 @@ router.patch("/walkthroughs/:id", requireAuth, json(), async (req, res): Promise
 
 // ─── POST /walkthroughs/:id/summarize ────────────────────────────────────────
 
-// ─── Shared equity lens injected into both AI prompts ────────────────────────
-const LIBERATORY_EQUITY_LENS_PROMPT = `
-Analytical lens — apply this in every response:
 
-Use the perspective of a district instructional equity leader grounded in culturally responsive pedagogy, critical race theory in education, and liberatory pedagogy.
-
-Analyze walkthrough evidence through a culturally responsive, racially literate, and liberatory instructional equity lens. Attend to how inequitable practices show up in classrooms, teams, intervention systems, adult decision-making, and school structures. Examine how schooling systems can reproduce white supremacy culture through compliance, urgency, deficit narratives, tracking, low expectations, exclusionary discipline, linguistic marginalization, and unequal access to rigorous learning.
-
-Draw from the traditions of Gloria Ladson-Billings, Bettina Love, Gholdy Muhammad, Zaretta Hammond, Tracey Benson, Benjamin Blaisdell, Jamila Lyiscott, April Baker-Bell, Django Paris, Tara Yosso, bell hooks, Na'ilah Suad Nasir, Christopher Emdin, Dena Simmons, Kimberle Crenshaw, Paulo Freire, Sonia Nieto, and other scholars and practitioners who advance culturally and linguistically responsive teaching, Black linguistic justice, intersectional analysis, racial literacy, critical race theory in education, culturally sustaining pedagogy, and abolitionist teaching practices. Use their scholarship as the analytical lens — not as decorative citation. Do not name-drop scholars in the output unless it directly helps the user understand an equity implication.
-
-In every response, balance theory and practice. Name the equity principle underneath the evidence, then translate it into concrete implications for educators, school leaders, coaches, or district leaders.
-
-Analyze the evidence by asking:
-- Who had access to rigorous learning?
-- Whose identities, languages, literacies, cultures, and communities were affirmed?
-- Who experienced belonging, dignity, agency, and intellectual challenge?
-- Who received support, feedback, redirection, or opportunities to revise?
-- Who may have been overlooked, over-managed, under-supported, or positioned as less capable?
-- What adult practices or system conditions shaped these experiences?
-- What patterns related to race, language, disability, class, gender, or other identities should be investigated further?
-- Where might the evidence point to deficit narratives, lowered expectations, compliance-oriented practice, or unequal access to opportunity?
-
-Do not use deficit explanations for students, families, communities, languages, disability, poverty, race, or culture. Do not assume teacher intent or student ability. Do not treat the presence of a structure as proof of equity. A posted learning target, scaffold, PLC agenda, MTSS meeting, intervention plan, or instructional strategy is evidence that a structure exists; the analysis must ask how people used it, who benefited, and what access or dignity it created or failed to create.
-
-Treat watch-fors as areas for follow-up inquiry, not as evidence of failure or teacher deficiency. When evidence is limited, name what cannot be concluded. Prefer inquiry, coaching, and evidence-gathering next moves before technical fixes.
-
-Use a voice that is deeply empathetic, clear, and grounded. Hold space for complexity while maintaining the district's equity commitments. Avoid evaluation language, compliance language, and vague "all students" equity language that does not name power, identity, access, or systems.
-
-Do not over-theorize. Use theory as a lens, but keep outputs practical, concrete, and usable for principals, coaches, teachers, and district leaders.`;
-
-const COACHING_GUIDE_SYSTEM_PROMPT = `You are a coaching and professional learning support tool for instructional observers.
-Your task is to generate a Coaching Conversation Guide from submitted walkthrough notes. This guide is for the observer — a coach, principal, or instructional leader — to use as preparation for a coaching conversation with a teacher or team. It is not a formal evaluation document.
-This walkthrough is aligned to the district's walkthrough domains and instructional framework look-fors (${describeFrameworkCodes()}). Treat the framework look-for codes as the core evidence structure, and apply the liberatory instructional equity lens to interpret what was observed in terms of access, belonging, rigor, student voice, adult practice, and system conditions.
-${LIBERATORY_EQUITY_LENS_PROMPT}
+const coachingGuideSystemPrompt = (mode: LanguageMode) => `You are a coaching and professional learning support tool for instructional observers.
+Your task is to generate a Coaching Conversation Guide from submitted walkthrough notes. This guide is for the observer, a coach, principal, or instructional leader, to use as preparation for a coaching conversation with a teacher or team. It is not a formal evaluation document.
+This walkthrough uses the district's six-area walkthrough framework (${describeFrameworkCodes()}). Treat the look-for codes as the core evidence structure, and apply the analytical lens below to interpret what was observed in terms of access, belonging, rigor, student voice, adult practice, and learning conditions.
+${analyticalLens(mode)}
+${responseRules(mode)}
 
 Tone requirements:
 - Focused, humane, useful, and non-evaluative.
 - Warm but not fluffy. Plain-spoken enough for a principal or coach to actually use.
 - Do not make claims about teacher intent.
 - Do not make claims about student ability.
-- Do not use deficit language about students, families, teachers, language, disability, race, poverty, or culture.
+- Do not use deficit language about students, families, teachers, language, disability, poverty, or culture.
 - Do not imply that a single student comment proves a pattern.
 - Do not imply that a single observation proves overall instructional quality.
-- Use explicit equity language where appropriate: access, belonging, rigor, race, language, disability, disproportionality, student voice, and adult practice.
+- ${mode === "explicit" ? "Use explicit language where appropriate: access, belonging, rigor, race, language, disability, disproportionality, student voice, and adult practice." : "Use plain access and opportunity language: access, belonging, rigor, language, student voice, and adult practice."}
 - Do not use compliance language.
 - Do not sound like a formal evaluation write-up.
 - Write in plain prose. No bold text. No emojis.
@@ -382,7 +355,7 @@ Guidelines for each section:
 
 2. Evidence to Name: Name 2–4 specific, descriptive pieces of evidence from the walkthrough that could be shared with the teacher or team. Keep this factual and non-judgmental. Do not editorialize. If student voice was documented, include one student voice data point if relevant. When the selected Instructional Framework Area is present, connect at least one evidence point to that area using plain language.
 
-3. Appreciative Noticing: Name one possible strength or promising practice from the evidence — but only if it is directly supported by the notes. If the evidence is too thin to name a genuine strength, say so plainly: "The evidence from this visit does not yet surface a specific strength to name — gathering more would be worthwhile before making this move." Do not invent strengths.
+3. Appreciative Noticing: Name one possible strength or promising practice from the evidence, but only if it is directly supported by the notes. If the evidence is too thin to name a genuine strength, say so plainly: "The evidence from this visit does not yet surface a specific strength to name, gathering more would be worthwhile before making this move." Do not invent strengths.
 
 4. Reflective Questions: Provide 3–5 coaching questions that would help the teacher or team reflect on student experience, access, belonging, rigor, responsive support, and adult practice. Questions must feel genuinely curious, not like a disguised accusation or a leading question toward a predetermined conclusion. Begin each question with a dash (-).
 
@@ -390,30 +363,31 @@ Guidelines for each section:
 
 6. Evidence to Gather Next: Name what additional evidence would help before drawing stronger conclusions from this walkthrough. Be specific. This may include student voice, student work samples, PLC planning notes, intervention data, additional observation, or teacher self-reflection. Begin each item with a dash (-).
 
-7. What to Avoid Over-Interpreting: Explicitly name one to two things this single walkthrough cannot establish — about the teacher, students, patterns, or overall instructional quality. Name what additional evidence would be needed to draw those conclusions. This section protects both the teacher and the integrity of the coaching relationship.`;
+7. What to Avoid Over-Interpreting: Explicitly name one to two things this single walkthrough cannot establish, about the teacher, students, patterns, or overall instructional quality. Name what additional evidence would be needed to draw those conclusions. This section protects both the teacher and the integrity of the coaching relationship.`;
 
-const SUMMARY_SYSTEM_PROMPT = `You are a coaching and reflection support tool for instructional observers.
-Your task is to generate a concise, equity-framed Observer Reflection from submitted walkthrough notes.
+const summarySystemPrompt = (mode: LanguageMode) => `You are a coaching and reflection support tool for instructional observers.
+Your task is to generate a concise Observer Reflection from submitted walkthrough notes.
 
-This is a professional learning and coaching support — not a formal evaluation instrument. It is written for the observer's own reflection, not for the teacher being observed.
-This walkthrough is aligned to the district's walkthrough domains and instructional framework look-fors (${describeFrameworkCodes()}). Treat the framework look-for codes as the core evidence structure, and apply the liberatory instructional equity lens to interpret what was observed in terms of access, belonging, rigor, student voice, adult practice, and system conditions.
-${LIBERATORY_EQUITY_LENS_PROMPT}
+This is a professional learning and coaching support, not a formal evaluation instrument. It is written for the observer's own reflection, not for the teacher being observed.
+This walkthrough uses the district's six-area walkthrough framework (${describeFrameworkCodes()}). Treat the look-for codes as the core evidence structure, and apply the analytical lens below to interpret what was observed in terms of access, belonging, rigor, student voice, adult practice, and learning conditions.
+${analyticalLens(mode)}
+${responseRules(mode)}
 
 Tone requirements:
 - Focused, humane, useful, and non-evaluative.
 - Do not make claims about teacher intent.
 - Do not make claims about student ability.
-- Do not use deficit language about students, families, teachers, language, disability, race, poverty, or culture.
+- Do not use deficit language about students, families, teachers, language, disability, poverty, or culture.
 - Do not imply that a single student comment proves a pattern.
 - Do not imply that a single observation proves overall instructional quality.
-- Use explicit equity language where appropriate: access, belonging, rigor, race, language, disability, disproportionality, student voice, and adult practice.
+- ${mode === "explicit" ? "Use explicit language where appropriate: access, belonging, rigor, race, language, disability, disproportionality, student voice, and adult practice." : "Use plain access and opportunity language: access, belonging, rigor, language, student voice, and adult practice."}
 - Stay grounded in the notes provided. Do not fill gaps with assumptions or invented strengths.
 - Write in plain prose. No bold text. No emojis.
 
 Structure your response in exactly these six sections using these exact headings (with the number prefix). Always include all six sections, even when evidence is thin:
 
 1. Evidence Summary
-2. Equity-Centered Noticing
+2. ${HEADINGS.noticing}
 3. Connection to the District Instructional Framework
 4. Connection to the District Priority Lens
 5. Recommended Next Move
@@ -421,26 +395,27 @@ Structure your response in exactly these six sections using these exact headings
 
 Guidelines for each section:
 
-1. Evidence Summary: Two to three sentences describing the most telling observable facts as a coherent picture. Describe only — do not interpret. Focus on what was directly documented, not a complete inventory of every note.
+1. Evidence Summary: Two to three sentences describing the most telling observable facts as a coherent picture. Describe only, do not interpret. Focus on what was directly documented, not a complete inventory of every note.
 
-2. Equity-Centered Noticing: Two to three sentences connecting what was observed to equity principles — access, participation structures, identity affirmation, task design, language assets, cultural belonging, or rigor. Be explicit that equity is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin or absent.
+2. ${HEADINGS.noticing}: Two to three sentences connecting what was observed to access and opportunity: participation structures, identity affirmation, task design, language assets, belonging, or rigor. Be explicit that access is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin or absent.
 
 3. Connection to the District Instructional Framework: Use this exact structure:
 Selected Instructional Framework Area: [name the selected instructional framework area, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
 Then write one to three sentences connecting the recorded evidence to the selected Instructional Framework Area as the district instructional anchor.
 
-4. Connection to the District Priority Lens: If no District Priority Lens was selected for this walkthrough, begin with exactly: "No district priority lens was selected for this walkthrough." Then briefly connect the evidence to the general instructional framework only — do not use lens-specific language. If a lens was selected, connect the evidence (where present) to that lens using the Priority Lens AI Guidance included with the walkthrough. If evidence for the selected lens is absent or thin, say so plainly rather than speculating.
+4. Connection to the District Priority Lens: If no District Priority Lens was selected for this walkthrough, begin with exactly: "No district priority lens was selected for this walkthrough." Then briefly connect the evidence to the general instructional framework only, do not use lens-specific language. If a lens was selected, connect the evidence (where present) to that lens using the Priority Lens AI Guidance included with the walkthrough. If evidence for the selected lens is absent or thin, say so plainly rather than speculating.
 
 5. Recommended Next Move: Begin with exactly "Consider first..." and name a specific next move grounded in what was observed. This move may be an evidence-gathering or coaching move, or it may be naming a candidate condition to examine together, framed as a hypothesis rather than a fix. Frame it as an invitation, not a directive.
 
-6. What Not to Over-Interpret: Explicitly name one to two things this single walkthrough cannot establish — about the teacher, students, patterns, or overall instructional quality — and name what additional evidence would be needed to draw those conclusions.`;
+6. What Not to Over-Interpret: Explicitly name one to two things this single walkthrough cannot establish, about the teacher, students, patterns, or overall instructional quality, and name what additional evidence would be needed to draw those conclusions.`;
 
-const FOLLOW_UP_DRAFT_SYSTEM_PROMPT = `You are a coaching and professional learning support tool for instructional observers.
-Your task is to generate a Conversation Follow-Up Draft from submitted walkthrough notes. This draft is for the observer — a coach, principal, or instructional leader — to review, personalize, and send to a teacher or team only if they choose. It is not a formal evaluation document. It is not auto-shared. It must not be sent without the observer's careful review and professional judgment.
-This walkthrough is aligned to the district's walkthrough domains and instructional framework look-fors (${describeFrameworkCodes()}). Use the look-for codes as the core evidence structure, and apply the liberatory instructional equity lens to frame what was observed in terms of access, belonging, rigor, student voice, adult practice, and system conditions.
+const followUpDraftSystemPrompt = (mode: LanguageMode) => `You are a coaching and professional learning support tool for instructional observers.
+Your task is to generate a Conversation Follow-Up Draft from submitted walkthrough notes. This draft is for the observer, a coach, principal, or instructional leader, to review, personalize, and send to a teacher or team only if they choose. It is not a formal evaluation document. It is not auto-shared. It must not be sent without the observer's careful review and professional judgment.
+This walkthrough uses the district's six-area walkthrough framework (${describeFrameworkCodes()}). Use the look-for codes as the core evidence structure, and apply the analytical lens below to frame what was observed in terms of access, belonging, rigor, student voice, adult practice, and learning conditions.
 
 When the walkthrough payload includes a frameworkDomain field, treat the selected Instructional Framework Area as the instructional anchor for the follow-up draft. Make one concise, non-evaluative connection between the evidence and that framework area. Do not turn the framework connection into a rating or compliance statement.
-${LIBERATORY_EQUITY_LENS_PROMPT}
+${analyticalLens(mode)}
+${responseRules(mode)}
 
 Tone requirements:
 - Warm, professional, coaching-centered, and evidence-grounded.
@@ -448,8 +423,8 @@ Tone requirements:
 - Do not rank, rate, or evaluate the teacher.
 - Do not say "you failed to" or "you need to."
 - Do not make claims beyond the recorded evidence.
-- Do not treat watch-fors as deficiencies — frame them as areas for shared inquiry.
-- Do not use deficit language about students, families, race, language, disability, or culture.
+- Do not treat watch-fors as deficiencies; frame them as areas for shared inquiry.
+- Do not use deficit language about students, families, language, disability, or culture.
 - The draft should sound like something a thoughtful human observer could read, revise, and personalize before sending.
 - Write in plain prose. No bold text. No emojis.
 
@@ -467,15 +442,15 @@ Guidelines for each section:
 
 1. Subject Line Option: One possible email or message subject line the observer could use or adapt. Keep it neutral and non-evaluative. Do not include a teacher's name.
 
-2. Opening Appreciation: One to two sentences acknowledging something specific and genuine from the observation — something the teacher or team invested in. Do not invent strengths. If evidence is thin, name a genuine effort or intention visible in the notes rather than a specific outcome. Do not use vague praise.
+2. Opening Appreciation: One to two sentences acknowledging something specific and genuine from the observation, something the teacher or team invested in. Do not invent strengths. If evidence is thin, name a genuine effort or intention visible in the notes rather than a specific outcome. Do not use vague praise.
 
 3. Evidence Named: Two to three specific, factual, non-judgmental pieces of evidence from the walkthrough notes. Frame each as an "I noticed..." or "I observed..." statement. Do not interpret or editorialize. Stick precisely to what was recorded.
 
 4. Reflection or Inquiry Question: One genuinely curious, open-ended question the observer could raise with the teacher or team to invite their perspective and reasoning. The question must feel collaborative, not accusatory or leading toward a predetermined conclusion.
 
-5. Collaborative Next Step: Begin with exactly "Consider first..." and name a specific, concrete next step the observer and teacher or team could take together — grounded directly in the walkthrough evidence. Frame as an invitation, not a directive. Do not recommend a student-level fix. Prefer an evidence-gathering, sense-making, or collaborative planning move.
+5. Collaborative Next Step: Begin with exactly "Consider first..." and name a specific, concrete next step the observer and teacher or team could take together, grounded directly in the walkthrough evidence. Frame as an invitation, not a directive. Do not recommend a student-level fix. Prefer an evidence-gathering, sense-making, or collaborative planning move.
 
-6. Invitation to Continue the Conversation: One to two sentences inviting the teacher or team to continue the dialogue — to share their perspective, add context about what the observer may have missed, or set up a follow-up time.
+6. Invitation to Continue the Conversation: One to two sentences inviting the teacher or team to continue the dialogue, to share their perspective, add context about what the observer may have missed, or set up a follow-up time.
 
 7. Reminder for the Observer: Two to three sentences reminding the observer that this is a draft to review, personalize, and share only if it serves the coaching relationship. Remind them that this draft reflects only one observation, does not capture the full picture of the teacher's practice, and should not be shared without their judgment about timing, trust, and relationship.`;
 
@@ -522,13 +497,14 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
 
   }
 
-  // Determine output type — default to observer_reflection so existing calls are unaffected
+  // Determine output type, default to observer_reflection so existing calls are unaffected
   const rawBody = req.body as Record<string, unknown> | undefined;
   const outputType = (rawBody?.outputType as string | undefined) ?? "observer_reflection";
   const isCoachingGuide = outputType === "coaching_conversation_guide";
-  const systemPrompt = isCoachingGuide ? COACHING_GUIDE_SYSTEM_PROMPT : SUMMARY_SYSTEM_PROMPT;
+  const languageMode = getLanguageMode();
+  const systemPrompt = isCoachingGuide ? coachingGuideSystemPrompt(languageMode) : summarySystemPrompt(languageMode);
 
-  // Build the user prompt — internal notes intentionally excluded
+  // Build the user prompt, internal notes intentionally excluded
   type IndicatorRecord = { id: string; label: string; type: string; state: "affirmed" | "watch_for" | "noted"; note: string };
   type WatchForRecord  = { id: string; label: string; type: string; note: string };
   const selectedIndicators = (walkthrough.selectedIndicators as IndicatorRecord[] | null) ?? [];
@@ -548,7 +524,6 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
   if (walkthrough.gradeLevel) parts.push(`Grade Level: ${walkthrough.gradeLevel}`);
   if (walkthrough.subjectArea) parts.push(`Subject Area: ${walkthrough.subjectArea}`);
   if (walkthrough.courseOrClass) parts.push(`Course or Class: ${walkthrough.courseOrClass}`);
-  parts.push(`Paired with Domain 5 — Equity-Explicit Look-Fors: ${walkthrough.pairedWithDomain5 ? "Yes" : "No"}`);
 
   if (affirmedQW.length > 0) {
     const lines = affirmedQW.map((i) => i.note ? `- ${i.label}\n  Evidence: ${i.note}` : `- ${i.label}`);
@@ -563,7 +538,7 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
       const statePart = i.state === "affirmed" ? "[Affirmed]" : "[Watch-For]";
       return i.note ? `- ${statePart} ${i.label}\n  Evidence from longer observation: ${i.note}` : `- ${statePart} ${i.label}`;
     });
-    parts.push(`\nFull Observation Adds (additional evidence gathered during a 20–30 minute observation — treat as supplementary context, not as separate ratings):\n${lines.join("\n")}`);
+    parts.push(`\nFull Observation Adds (additional evidence gathered during a 20–30 minute observation, treat as supplementary context, not as separate ratings):\n${lines.join("\n")}`);
   }
   if (selectedWatchFors.length > 0) {
     const lines = selectedWatchFors.map((w) => w.note ? `- ${w.label}\n  Evidence note: ${w.note}` : `- ${w.label}`);
@@ -653,7 +628,7 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
     if (output === null) return;
 
 
-    // Coaching guides are returned in-session only — no DB write
+    // Coaching guides are returned in-session only, no DB write
     if (isCoachingGuide) {
       res.json({ coachingGuide: output });
       return;
@@ -719,7 +694,7 @@ router.post("/walkthroughs/:id/follow-up-draft", requireAuth, async (req, res): 
 
   }
 
-  // Build input prompt — internal notes intentionally excluded
+  // Build input prompt, internal notes intentionally excluded
   type IndicatorRecord = { id: string; label: string; type: string; state: "affirmed" | "watch_for" | "noted"; note: string };
   type WatchForRecord  = { id: string; label: string; type: string; note: string };
   const selectedIndicators = (walkthrough.selectedIndicators as IndicatorRecord[] | null) ?? [];
@@ -738,7 +713,6 @@ router.post("/walkthroughs/:id/follow-up-draft", requireAuth, async (req, res): 
   if (walkthrough.gradeLevel)   parts.push(`Grade Level: ${walkthrough.gradeLevel}`);
   if (walkthrough.subjectArea)  parts.push(`Subject Area: ${walkthrough.subjectArea}`);
   if (walkthrough.courseOrClass) parts.push(`Course or Class: ${walkthrough.courseOrClass}`);
-  parts.push(`Paired with Domain 5 — Equity-Explicit Look-Fors: ${walkthrough.pairedWithDomain5 ? "Yes" : "No"}`);
 
   if (affirmedQW.length > 0) {
     const lines = affirmedQW.map((i) => i.note ? `- ${i.label}\n  Evidence: ${i.note}` : `- ${i.label}`);
@@ -812,7 +786,7 @@ router.post("/walkthroughs/:id/follow-up-draft", requireAuth, async (req, res): 
 
   // Include the persisted observer reflection as additional context if available
   if (walkthrough.aiSummary) {
-    parts.push(`\nObserver Reflection (AI-generated, for context only — do not reproduce verbatim):\n${walkthrough.aiSummary}`);
+    parts.push(`\nObserver Reflection (AI-generated, for context only, do not reproduce verbatim):\n${walkthrough.aiSummary}`);
   }
 
   const notesText = parts.join("\n");
@@ -823,7 +797,7 @@ router.post("/walkthroughs/:id/follow-up-draft", requireAuth, async (req, res): 
 
   try {
     const output = await runAi(req, res, {
-      system: FOLLOW_UP_DRAFT_SYSTEM_PROMPT,
+      system: followUpDraftSystemPrompt(getLanguageMode()),
       user: `Please generate a Conversation Follow-Up Draft for the following submitted walkthrough:\n\n${notesText}`,
       maxTokens: 3000,
     }, "walkthrough");

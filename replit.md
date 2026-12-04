@@ -6,7 +6,7 @@ A demo of a classroom walkthrough tool for school and district leaders. Observer
 
 Access is by access code. Each code opens its own private workspace, expires on a set date, and has a limit on AI drafts. Codes are created on the admin page at `/admin`.
 
-The framework, domains, indicators, lenses, and school list in this demo are placeholder content. They are kept apart from the app code so a district's own framework can be loaded in without changing the engine.
+The demo uses the six-area walkthrough framework (The Pichona Method) for a fictional North Carolina district, Dogwood County Schools. Framework content is kept apart from the app code so it can be updated, or a district's own framework loaded, without changing the engine.
 
 pnpm workspace monorepo using TypeScript, React + Vite frontend, Express API backend.
 
@@ -21,9 +21,11 @@ pnpm workspace monorepo using TypeScript, React + Vite frontend, Express API bac
 
 ## Where the content lives
 
-- `lib/walkthrough-lenses/src/*-indicators.ts`: framework look-fors for Environment, Planning, Instruction, Assessment
-- `lib/walkthrough-lenses/src/index.ts`: framework areas, district priority lenses (`PRIORITY_LENSES`), analytic frameworks
-- `artifacts/walkthrough-app/src/data/walkthrough-content.ts`: focus domains, indicators, watch-fors, prompts, examples
+- `lib/walkthrough-lenses/src/six-area-framework.ts`: the six areas, every look-for (with its code, category tags, examples, and observer question), watch-fors, and reflections. Edit framework content here.
+- `lib/walkthrough-lenses/src/*-indicators.ts`: Planning, Instruction, Assessment, and Environment views, derived from the look-fors tagged to each category (do not edit by hand)
+- `lib/walkthrough-lenses/src/index.ts`: category descriptions, district priority lenses (`PRIORITY_LENSES`), analytic frameworks
+- `artifacts/walkthrough-app/src/data/walkthrough-content.ts`: builds the six focus areas, examples, and crosswalk from the framework file
+- `artifacts/api-server/src/lib/language-mode.ts`: plain and explicit AI guidance, response rules, and output cleanup
 - `artifacts/walkthrough-app/src/lib/schools.ts`: school list
 - `artifacts/walkthrough-app/src/lib/product.ts`: product name
 
@@ -31,7 +33,8 @@ pnpm workspace monorepo using TypeScript, React + Vite frontend, Express API bac
 
 - `DATABASE_URL`: Postgres connection (provided by Replit's database)
 - `SESSION_SECRET`: long random string used to sign access cookies (required in production)
-- `ADMIN_PASSWORD`: password for the `/admin` access code page
+- `ADMIN_PASSWORD`: password for the `/admin` access code page (the page lives at `/admin`, not under `/walkthrough-tool`)
+- `LANGUAGE_MODE`: `plain` (default, access-and-opportunity language for states like North Carolina) or `explicit` (names race and racism directly). Anything other than `explicit` is treated as plain.
 - AI, either Replit's OpenAI integration (`AI_INTEGRATIONS_OPENAI_BASE_URL`, `AI_INTEGRATIONS_OPENAI_API_KEY`) or a district's own provider:
   - `AI_BASE_URL`: the provider's OpenAI-compatible base URL
   - `AI_API_KEY`: the provider key

@@ -11,6 +11,7 @@ import {
   Search,
 } from "lucide-react";
 import { GuidanceCardRow } from "@/components/visual-supports";
+import { FRAMEWORK_AREAS, SIX_AREAS, lookForsForCategory, type FrameworkCategory } from "@workspace/walkthrough-lenses";
 
 const BLUE_NAV = "#1a3869";
 const BLUE_HERO = "#1d5296";
@@ -25,142 +26,26 @@ const AMBER_BG = "#fffbeb";
 const PURPLE = "#5c35a0";
 const PURPLE_BG = "#f5f1fc";
 
-const frameworkAreas = [
-  {
-    title: "Planning",
-    description:
-      "Evidence connected to how learning is designed before students enter the room: goals, tasks, materials, scaffolds, assessment plans, and opportunities for identity, language, and critical thinking to matter.",
-    examples: [
-      "Learning tasks are aligned to grade-level standards and invite students to explain, justify, create, or critique.",
-      "Materials include meaningful representation and avoid treating culture as an add-on.",
-      "Scaffolds support access to rigor rather than replacing rigor.",
-      "Plans anticipate language demands, student discourse, and multiple ways for students to show understanding.",
-    ],
-  },
-  {
-    title: "Instruction",
-    description:
-      "Evidence connected to what adults and students do during learning: questioning, modeling, discussion, feedback, productive struggle, and who is positioned to do the intellectual work.",
-    examples: [
-      "Students are asked to reason, analyze, defend, revise, or apply ideas rather than only recall information.",
-      "Teacher moves press student thinking while maintaining dignity and belonging.",
-      "Students have opportunities to use academic language, home language, and peer talk as learning resources.",
-      "Feedback helps students understand what to improve and how to move forward.",
-    ],
-  },
-  {
-    title: "Environment",
-    description:
-      "Evidence connected to the conditions that make learning possible: belonging, trust, cultural affirmation, routines, relationships, and how students experience shared space.",
-    examples: [
-      "Students are welcomed by name, known as people, and treated as capable contributors.",
-      "Classroom materials and displays affirm varied identities, languages, histories, and forms of brilliance.",
-      "Redirection protects dignity and returns students to community rather than isolating or shaming them.",
-      "Routines support student independence, collaboration, and psychological safety.",
-    ],
-  },
-  {
-    title: "Assessment",
-    description:
-      "Evidence connected to how adults and students understand learning: checks for understanding, student work, success criteria, feedback loops, and how evidence informs next steps.",
-    examples: [
-      "Success criteria are visible, understandable, and used by students during learning.",
-      "Assessment evidence is used to adjust instruction, not simply sort students.",
-      "Students can explain what they are learning, how they are doing, and what quality looks like.",
-      "Patterns in evidence are examined across student groups to address unequal access and opportunity.",
-    ],
-  },
-];
+const frameworkAreas = FRAMEWORK_AREAS.map((area) => ({
+  title: area.label,
+  description: area.description,
+  examples: lookForsForCategory(area.key as FrameworkCategory).map((lf) => `${lf.code} ${lf.text}`),
+}));
 
-const equityDomains = [
-  {
-    title: "Domain 1: Classroom Culture and Belonging",
-    description:
-      "This domain attends to the relational and cultural conditions that make rigorous learning possible. Observers look for trust, identity affirmation, linguistic respect, humanizing routines, and whether students experience the space as one where they are known and valued.",
-    evidence: [
-      "Students are greeted, named, and responded to as full people.",
-      "Classroom routines create safety, predictability, and shared responsibility.",
-      "Student identities, cultures, languages, and communities are visible and treated as assets.",
-      "Adults repair harm and redirect students in ways that preserve dignity.",
-    ],
-    watchFors: [
-      "Belonging appears conditional on compliance with dominant cultural norms.",
-      "Some students are corrected, ignored, or watched more closely than others.",
-      "Classroom culture is warm but not connected to rigorous learning.",
-    ],
-  },
-  {
-    title: "Domain 2: Rigorous and Responsive Instruction",
-    description:
-      "This domain focuses on the intellectual core of the lesson or learning process. Observers look for cognitive demand, productive struggle, clarity, meaningful tasks, and whether rigorous thinking is available to every student.",
-    evidence: [
-      "Students analyze, justify, explain, create, evaluate, or revise.",
-      "Questions require thinking beyond recall or task completion.",
-      "The teacher uses student thinking as a resource for the whole group.",
-      "Scaffolds help students access complexity instead of lowering expectations.",
-    ],
-    watchFors: [
-      "The adult does most of the thinking while students copy, wait, or comply.",
-      "Rigor is offered to some students while others receive mostly remediation or management.",
-      "The task looks busy but does not require meaningful intellectual work.",
-    ],
-  },
-  {
-    title: "Domain 3: Student Cognitive Ownership and Voice",
-    description:
-      "This domain asks whose voices, ideas, languages, and questions shape the learning. Observers look for student agency, discourse, collaboration, inquiry, and opportunities for students to be knowledge producers.",
-    evidence: [
-      "Students ask questions, build on one another's ideas, and explain their reasoning.",
-      "Discussion structures support broad participation rather than relying on a few students.",
-      "Students use multiple forms of language and expression to make meaning.",
-      "Students have meaningful roles in making sense of content, problems, or evidence.",
-    ],
-    watchFors: [
-      "Only a small group of students carries the discussion.",
-      "Student talk is limited to short answers rather than reasoning or dialogue.",
-      "Language difference is treated as a deficit instead of a resource.",
-    ],
-  },
-  {
-    title: "Domain 4: Differentiation, Access, and Responsive Supports",
-    description:
-      "This domain focuses on who gets access to grade-level rigor and how support is designed. Observers look for scaffolds, flexible grouping, multilingual supports, disability access, and whether intervention systems widen opportunity rather than reproduce sorting.",
-    evidence: [
-      "Supports are connected to the learning goal and preserve access to rigorous content.",
-      "Students have multiple pathways to enter the task and demonstrate understanding.",
-      "Grouping is flexible, purposeful, and not predictably stratified by race, language, disability, or perceived ability.",
-      "Adults use evidence to adjust support without lowering expectations.",
-    ],
-    watchFors: [
-      "Support becomes a substitute for rigor.",
-      "The same students are consistently separated, remediated, or given less complex work.",
-      "Adult explanations locate the problem in students or families rather than in access, instruction, or systems.",
-    ],
-  },
-  {
-    title: "Domain 5: Equity-Explicit Look-Fors",
-    description:
-      "This domain names access and opportunity directly. Observers look for representation, criticality, linguistic justice, identity affirmation, restorative responses, and whether adults examine patterns across student groups rather than treating unequal access or opportunity as invisible or accidental.",
-    evidence: [
-      "Curriculum and discussion invite students to examine identity, power, fairness, and lived experience.",
-      "Students' languages and cultural knowledge are used as intellectual resources.",
-      "Adults notice and respond to patterns in participation, feedback, discipline, and access.",
-      "Restorative and relational responses are used instead of exclusion, shame, or removal as the default.",
-    ],
-    watchFors: [
-      "Access and opportunity are implied but never named.",
-      "Representation is present but shallow, stereotypical, or disconnected from the core learning.",
-      "Patterns across race, language, disability, gender, or program status are avoided or explained away.",
-    ],
-  },
-];
+const sixAreaGuides = SIX_AREAS.map((area) => ({
+  title: `Area ${area.number}: ${area.title}`,
+  description: area.description,
+  evidence: [...area.quickWalk, ...area.fullObservation].map((lf) => `${lf.code} ${lf.text}`),
+  watchFors: area.watchFors.map((wf) => wf.text),
+  reflection: area.reflection,
+}));
 
 const observationTypes = [
   {
     title: "Classroom Walkthrough",
     icon: Eye,
     description:
-      "Look for patterns in learning conditions, student voice, access to rigor, identity affirmation, and adult moves that shape participation.",
+      "Look for who has access to the grade-level thinking, whose voices and questions shape the learning, and the adult moves that open or narrow participation.",
     evidence:
       "Short evidence notes should name what students and adults said or did, who had access to the thinking, and what learning conditions were visible.",
   },
@@ -168,7 +53,7 @@ const observationTypes = [
     title: "PLC / Team Meeting",
     icon: Users,
     description:
-      "Look for how adults examine student learning, use evidence, interrupt deficit explanations, and connect planning decisions to shared commitments.",
+      "Look for how adults examine student learning, use evidence, look at their own practice before explaining results by pointing to students, and connect planning decisions to shared commitments.",
     evidence:
       "Evidence notes should capture the questions adults asked, what data or student work they used, how they explained patterns, and what instructional decisions followed.",
   },
@@ -176,25 +61,25 @@ const observationTypes = [
     title: "MTSS / Problem-Solving Meeting",
     icon: ShieldCheck,
     description:
-      "Look for whether support decisions protect access to Tier 1 rigor, examine patterns across identity groups, and avoid locating the problem inside students or families.",
+      "Look for whether support decisions protect access to strong core instruction, examine patterns across groups of students, and avoid locating the problem inside students or families.",
     evidence:
-      "Evidence notes should capture how needs were framed, what patterns were examined, what interventions were chosen, and whether race, language, disability, and belonging were considered.",
+      "Evidence notes should capture how needs were framed, what patterns were examined, what supports were chosen, and whether language, disability, and belonging were considered.",
   },
   {
     title: "Schoolwide Environment Walk",
     icon: School,
     description:
-      "Look for how the physical and relational environment communicates belonging, safety, cultural affirmation, linguistic inclusion, and access to learning.",
+      "Look for how shared spaces tell students they belong, whose languages and communities are visible, and how students experience hallways, cafeterias, and common areas.",
     evidence:
-      "Evidence notes should describe what is visible, whose identities and languages are centered, how students experience shared spaces, and what patterns appear across locations.",
+      "Evidence notes should describe what is visible, whose identities and languages show up, how students experience shared spaces, and what patterns appear across locations.",
   },
   {
     title: "Artifact Review",
     icon: FileText,
     description:
-      "Look for how plans, assessments, student work, protocols, intervention records, or resources reflect rigor, representation, access, and access-and-opportunity-conscious decision-making.",
+      "Look at how plans, assessments, student work, protocols, or resources give every student the grade-level task, real choices, and work connected to their lives.",
     evidence:
-      "Evidence notes should describe what the artifact asks students or adults to do, what assumptions it carries, and whether it expands or narrows access to rigorous learning.",
+      "Evidence notes should describe what the artifact asks students or adults to do, what assumptions it carries, and whether it opens or narrows access to challenging learning.",
   },
 ];
 
@@ -202,31 +87,31 @@ const guidePrinciples = [
   {
     title: "Evidence before interpretation",
     text:
-      "Observers should capture what was seen, heard, read, or documented before naming conclusions. This protects the process from bias and keeps feedback grounded.",
+      "Observers capture what was seen, heard, read, or documented before naming conclusions. This keeps feedback grounded and checks the observer's own assumptions.",
   },
   {
-    title: "Adult practice and system conditions",
+    title: "Adult practice and learning conditions",
     text:
       "The guide is not designed to rate students, families, or individual teachers. It asks what adult-designed conditions are making learning, belonging, and access more or less possible.",
   },
   {
     title: "Developmental, not evaluative",
     text:
-      "The purpose is shared learning, coaching, reflection, and improvement. These guides should not be used as a scoring tool or formal evaluation instrument.",
+      "The purpose is shared learning, coaching, reflection, and improvement. These guides are not a scoring tool or a formal evaluation instrument.",
   },
   {
-    title: "Access and opportunity must be named",
+    title: "Patterns across students",
     text:
-      "Patterns connected to race, language, disability, gender, class, and other identities should be examined directly and carefully rather than treated as neutral variation.",
+      "Observers look at who had access, who was heard, and who was noticed across the room, including multilingual learners and students with disabilities, before drawing conclusions about any one student.",
   },
 ];
 
 const reflectionQuestions = [
-  "Who had access to the most rigorous thinking, talk, feedback, and support?",
-  "Whose identities, languages, experiences, and intellectual traditions were affirmed?",
-  "Where did adult moves expand student agency, and where might they have narrowed it?",
-  "What patterns should we examine across race, language, disability, gender, and program status?",
-  "What is one adult practice or system condition we could adjust next?",
+  "Who had access to the most challenging thinking, talk, feedback, and support?",
+  "Whose languages, experiences, and knowledge were treated as assets?",
+  "Where did adult moves open up student agency, and where might they have narrowed it?",
+  "What patterns across students should we look at more closely before deciding anything?",
+  "What is one adult practice or learning condition we could adjust next?",
 ];
 
 function ObservationTypeCard({
@@ -295,6 +180,7 @@ function DomainGuideCard({
     description: string;
     evidence: string[];
     watchFors: string[];
+    reflection: string;
   };
 }) {
   return (
@@ -302,7 +188,7 @@ function DomainGuideCard({
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "18px", flexWrap: "wrap", marginBottom: "18px" }}>
         <div>
           <p style={{ margin: "0 0 6px", color: GREEN, fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            Access and Opportunity Focus Domain
+            Focus Area
           </p>
           <h2 style={{ margin: 0, color: BLUE_NAV, fontSize: "1.15rem", fontWeight: 800, lineHeight: 1.3 }}>
             {domain.title}
@@ -347,7 +233,7 @@ function DomainGuideCard({
           Reflection stance
         </h3>
         <p style={{ margin: 0, color: TEXT_MID, fontSize: "0.84rem", lineHeight: 1.65 }}>
-          Use this domain to ask what learning conditions adults and systems are creating, whose brilliance is being recognized, and what next move would make instruction more humanizing, rigorous, and responsive.
+          {domain.reflection}
         </p>
       </div>
     </section>
@@ -369,7 +255,7 @@ export default function WalkthroughEvidenceGuides() {
             Walkthrough Evidence Guides
           </h1>
           <p style={{ color: TEXT_MID, margin: "12px 0 0", maxWidth: "760px", lineHeight: 1.7, fontSize: "0.94rem" }}>
-            These guides make the walkthrough process transparent. They name the kinds of evidence observers may look for across instructional framework areas, access and opportunity focus domains, and observation settings. They are designed for coaching, reflection, shared language, and system learning — not teacher rating.
+            These guides make the walkthrough process transparent. They name the evidence observers look for in each of the six focus areas, in the familiar categories of Planning, Instruction, Assessment, and Environment, and across observation settings. They're built for coaching, reflection, and shared language, not for rating teachers.
           </p>
         </div>
       </div>
@@ -385,7 +271,7 @@ export default function WalkthroughEvidenceGuides() {
                 How to use these guides
               </h2>
               <p style={{ margin: 0, color: TEXT_MID, fontSize: "0.9rem", lineHeight: 1.7 }}>
-                Use these guides before, during, or after walkthroughs to clarify what observers are attending to. The goal is to make the process transparent enough that staff can reflect on practice, ask better questions, and connect observation evidence to shared access and opportunity commitments.
+                Use these guides before, during, or after walkthroughs so everyone knows what observers are paying attention to. The goal is a process open enough that staff can reflect on their own practice, ask better questions, and connect what observers saw to shared commitments.
               </p>
             </div>
           </div>
@@ -394,7 +280,7 @@ export default function WalkthroughEvidenceGuides() {
         <section style={{ marginBottom: "28px" }}>
           <GuidanceCardRow
             cards={guidePrinciples.map((principle, index) => ({
-              cue: ["Evidence", "Conditions", "Stance", "Access and Opportunity"][index] ?? "Guide",
+              cue: ["Evidence", "Conditions", "Stance", "Patterns"][index] ?? "Guide",
               title: principle.title,
               body: principle.text,
             }))}
@@ -423,7 +309,7 @@ export default function WalkthroughEvidenceGuides() {
             Instructional Framework
           </p>
           <h2 style={{ margin: "0 0 14px", color: BLUE_NAV, fontSize: "1.2rem", fontWeight: 800 }}>
-            Framework areas connected to walkthrough evidence
+            Familiar categories, with the look-fors tagged to each
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
             {frameworkAreas.map((area) => (
@@ -433,7 +319,7 @@ export default function WalkthroughEvidenceGuides() {
         </section>
 
         <section style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
-          {equityDomains.map((domain) => (
+          {sixAreaGuides.map((domain) => (
             <DomainGuideCard key={domain.title} domain={domain} />
           ))}
         </section>

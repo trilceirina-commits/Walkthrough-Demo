@@ -1,8 +1,8 @@
 // ─── Walkthrough lenses and framework areas ─────────────────────────────────
-// PLACEHOLDER CONTENT for the Walkthrough Demo. The lens items and framework
-// area descriptions below are a short starter set written for the demo. They
-// will be replaced with the full demo content, and a district deployment
-// replaces them with that district's own framework and initiatives.
+// The demo's framework is the six-area framework in six-area-framework.ts.
+// FRAMEWORK_AREAS below are the traditional categories (Planning, Instruction,
+// Assessment, Environment); each one shows the six-area look-fors tagged to it.
+// A district deployment can add its own priority lenses and category names.
 
 import {
   ENVIRONMENT_INDICATORS,
@@ -12,6 +12,7 @@ import {
 } from "./framework-indicators";
 export * from "./framework-indicators";
 export * from "./capture-indicator-notes";
+export * from "./six-area-framework";
 
 export type WalkthroughLensItem = {
   key: string;
@@ -140,18 +141,19 @@ export type FrameworkDomain = {
 const toLookFors = (items: { code: string; label: string }[]) =>
   items.map(({ code, label }) => ({ code, label }));
 
-// The district's instructional framework areas.
+// Traditional categories. Each one is a view of the six areas: the look-fors
+// tagged to that category, so leaders can see the evidence in familiar terms.
 export const FRAMEWORK_AREAS: FrameworkDomain[] = [
   {
     key: "environment",
     label: "Environment",
-    description: "The physical, relational, and cultural conditions that tell students they belong and can take risks.",
+    description: "How the room, routines, and relationships keep every student inside the learning.",
     lookFors: toLookFors(ENVIRONMENT_INDICATORS),
   },
   {
     key: "planning",
     label: "Planning",
-    description: "How the lesson design reflects knowledge of students, grade-level goals, and planned access.",
+    description: "How the lesson design gives every student the grade-level task, real choices, and work that connects to their lives.",
     lookFors: toLookFors(PLANNING_INDICATORS),
   },
   {
@@ -163,7 +165,7 @@ export const FRAMEWORK_AREAS: FrameworkDomain[] = [
   {
     key: "assessment",
     label: "Assessment",
-    description: "How evidence of student understanding is gathered and used during and after learning.",
+    description: "How the teacher and students find out what students understand, and use it during the lesson.",
     lookFors: toLookFors(ASSESSMENT_INDICATORS),
   },
 ];
@@ -176,43 +178,37 @@ export type AnalyticFramework = {
 
 export const ANALYTIC_FRAMEWORKS: AnalyticFramework[] = [
   {
-    key: "hammond",
-    label: "Hammond",
-    description:
-      "Examines whether students were sense-makers or recipients, and whether supports built capacity or dependence",
-  },
-  {
-    key: "blaisdell",
-    label: "Blaisdell",
-    description:
-      "Examines whether the room was internally segregated and who occupied the center of instruction",
-  },
-  {
     key: "muhammad",
     label: "Muhammad",
     description:
-      "Examines identity, skills, intellect, criticality, and joy, and who was invited into each",
+      "Looks at identity, skills, intellect, criticality, and joy (Muhammad's five pursuits), and which students were invited into each",
+  },
+  {
+    key: "hammond",
+    label: "Hammond",
+    description:
+      "Looks at whether students did the thinking, met productive struggle with support, and were building independence",
   },
   {
     key: "ladson-billings",
     label: "Ladson-Billings",
-    description: "Examines academic success, cultural competence, and critical consciousness",
+    description: "Looks at academic success, cultural competence, and students' chances to examine real questions with evidence",
   },
   {
     key: "love",
     label: "Love",
-    description: "Examines whether the room moved beyond management toward liberation",
+    description: "Looks at joy, student agency, and high expectations in the learning",
   },
   {
     key: "mll",
     label: "Multilingual learners",
     description:
-      "Examines whose linguistic repertoire was usable and what counted as correct language",
+      "Looks at whether students could use their full language resources and whether language supports kept the thinking challenging",
   },
   {
     key: "ec",
     label: "Students with disabilities",
     description:
-      "Examines how race and disability intersected in who was flagged, separated, or supported",
+      "Looks at whether students with IEPs or 504 plans were inside the main learning, with supports that kept the same goal",
   },
 ];

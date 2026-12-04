@@ -558,10 +558,10 @@ export default function WalkthroughBlankPacketPrint() {
 
           {domain5IndicatorItems.length > 0 && (
             <section className="section">
-              <h3 className="section-title">Paired Domain 5: Equity-Explicit Look-Fors</h3>
+              <h3 className="section-title">Paired Section: Patterns Across Students</h3>
               <p className="section-text">
-                Use this paired section to explicitly foreground identity, power, race, language, disability,
-                belonging, student agency, critical consciousness, and system conditions.
+                Use this paired section to look at patterns across students: who had access, who was heard,
+                and who was noticed.
               </p>
               {domain5IndicatorItems.map((indicator) => (
                 <LookForBlock

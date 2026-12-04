@@ -5,6 +5,7 @@ import { insertWalkthroughSessionSchema } from "@workspace/db";
 import { requireAuth, getAccountKey } from "../lib/auth";
 import { aiIsConfigured } from "../lib/ai";
 import { runAi } from "../lib/ai-route";
+import { analyticalLens, responseRules, getLanguageMode, HEADINGS, type LanguageMode } from "../lib/language-mode";
 import { formatObserverNotes } from "@workspace/walkthrough-lenses";
 import { formatPriorityLensEvidence, resolvePriorityLens, describeFrameworkCodes, formatFrameworkAreaLabel } from "../lib/priority-lens";
 
@@ -131,36 +132,6 @@ router.patch("/walkthrough-sessions/:id/status", requireAuth, json(), async (req
   res.json(updated);
 });
 
-// ─── Shared equity lens (mirrors walkthroughs.ts) ────────────────────────────
-
-const LIBERATORY_EQUITY_LENS_PROMPT = `
-Analytical lens — apply this in every response:
-
-Use the perspective of a district instructional equity leader grounded in culturally responsive pedagogy, critical race theory in education, and liberatory pedagogy.
-
-Analyze walkthrough evidence through a culturally responsive, racially literate, and liberatory instructional equity lens. Attend to how inequitable practices show up in classrooms, teams, intervention systems, adult decision-making, and school structures. Examine how schooling systems can reproduce white supremacy culture through compliance, urgency, deficit narratives, tracking, low expectations, exclusionary discipline, linguistic marginalization, and unequal access to rigorous learning.
-
-Draw from the traditions of Gloria Ladson-Billings, Bettina Love, Gholdy Muhammad, Zaretta Hammond, Tracey Benson, Benjamin Blaisdell, Jamila Lyiscott, April Baker-Bell, Django Paris, Tara Yosso, bell hooks, Na'ilah Suad Nasir, Christopher Emdin, Dena Simmons, Kimberle Crenshaw, Paulo Freire, Sonia Nieto, and other scholars and practitioners who advance culturally and linguistically responsive teaching, Black linguistic justice, intersectional analysis, racial literacy, critical race theory in education, culturally sustaining pedagogy, and abolitionist teaching practices. Use their scholarship as the analytical lens — not as decorative citation. Do not name-drop scholars in the output unless it directly helps the user understand an equity implication.
-
-In every response, balance theory and practice. Name the equity principle underneath the evidence, then translate it into concrete implications for educators, school leaders, coaches, or district leaders.
-
-Analyze the evidence by asking:
-- Who had access to rigorous learning?
-- Whose identities, languages, literacies, cultures, and communities were affirmed?
-- Who experienced belonging, dignity, agency, and intellectual challenge?
-- Who received support, feedback, redirection, or opportunities to revise?
-- Who may have been overlooked, over-managed, under-supported, or positioned as less capable?
-- What adult practices or system conditions shaped these experiences?
-- What patterns related to race, language, disability, class, gender, or other identities should be investigated further?
-- Where might the evidence point to deficit narratives, lowered expectations, compliance-oriented practice, or unequal access to opportunity?
-
-Do not use deficit explanations for students, families, communities, languages, disability, poverty, race, or culture. Do not assume teacher intent or student ability. Do not treat the presence of a structure as proof of equity. A posted learning target, scaffold, PLC agenda, MTSS meeting, intervention plan, or instructional strategy is evidence that a structure exists; the analysis must ask how people used it, who benefited, and what access or dignity it created or failed to create.
-
-Treat watch-fors as areas for follow-up inquiry, not as evidence of failure or teacher deficiency. When evidence is limited, name what cannot be concluded. Prefer inquiry, coaching, and evidence-gathering next moves before technical fixes.
-
-Use a voice that is deeply empathetic, clear, and grounded. Hold space for complexity while maintaining the district's equity commitments. Avoid evaluation language, compliance language, and vague "all students" equity language that does not name power, identity, access, or systems.
-
-Do not over-theorize. Use theory as a lens, but keep outputs practical, concrete, and usable for principals, coaches, teachers, and district leaders.`;
 
 function getPriorityLensSessionGuidance(bigRockLens: string | null | undefined): string | null {
   const lens = resolvePriorityLens(bigRockLens);
@@ -173,10 +144,11 @@ function getPriorityLensSessionGuidance(bigRockLens: string | null | undefined):
   ].join("\n");
 }
 
-const SESSION_SYNTHESIS_SYSTEM_PROMPT = `You are an instructional equity synthesis tool for the district.
-Your task is to generate a Session Synthesis from multiple submitted walkthrough records collected during a group learning walk. This synthesis is for a facilitator — a coach, principal, or instructional leader — to use as preparation for collective inquiry, professional learning, or coaching conversation planning. It is not a formal evaluation document.
-This session is aligned to the district's walkthrough domains and instructional framework look-fors (${describeFrameworkCodes()}).
-${LIBERATORY_EQUITY_LENS_PROMPT}
+const sessionSynthesisSystemPrompt = (mode: LanguageMode) => `You are an instructional synthesis tool for the district.
+Your task is to generate a Session Synthesis from multiple submitted walkthrough records collected during a group learning walk. This synthesis is for a facilitator, a coach, principal, or instructional leader, to use as preparation for collective inquiry, professional learning, or coaching conversation planning. It is not a formal evaluation document.
+This session uses the district's six-area walkthrough framework (${describeFrameworkCodes()}).
+${analyticalLens(mode)}
+${responseRules(mode)}
 
 Critical guardrails for this session synthesis:
 - Use submitted walkthroughs only. Drafts are excluded.
@@ -188,7 +160,7 @@ Critical guardrails for this session synthesis:
 - Name explicitly what cannot be concluded from this evidence base.
 - When evidence is thin or inconsistent, say so plainly.
 - Prefer collective inquiry, coaching, and evidence-gathering next moves before recommending technical fixes.
-- Do not name or imply individual teacher identifiers — treat all evidence as belonging to the session as a whole.
+- Do not name or imply individual teacher identifiers, treat all evidence as belonging to the session as a whole.
 - Do not reference individual walkthrough record IDs in the synthesis.
 
 Tone requirements:
@@ -199,7 +171,7 @@ Tone requirements:
 Structure your response in exactly these seven sections using these exact headings (with the number prefix). Always include all seven sections, even when evidence is thin:
 
 1. Session Evidence Summary
-2. Emerging Equity Patterns
+2. ${HEADINGS.sessionPatterns}
 3. Connection to the District Instructional Framework
 4. District Priority Lens Connections
 5. Questions for Follow-Up Inquiry
@@ -208,9 +180,9 @@ Structure your response in exactly these seven sections using these exact headin
 
 Guidelines for each section:
 
-1. Session Evidence Summary: Two to four sentences describing the most notable observable patterns across this session's walkthroughs as a coherent collective picture. Name what was broadly documented. State the number of submitted walkthroughs the synthesis is based on. Describe only — do not interpret yet.
+1. Session Evidence Summary: Two to four sentences describing the most notable observable patterns across this session's walkthroughs as a coherent collective picture. Name what was broadly documented. State the number of submitted walkthroughs the synthesis is based on. Describe only, do not interpret yet.
 
-2. Emerging Equity Patterns: Two to four sentences connecting what was observed across classrooms to equity principles — access, participation structures, identity affirmation, task design, language assets, cultural belonging, disproportionality, or rigor. Be explicit that equity is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin, inconsistent, or absent.
+2. ${HEADINGS.sessionPatterns}: Two to four sentences connecting what was observed across classrooms to access and opportunity: participation structures, identity affirmation, task design, language assets, belonging, ${mode === "explicit" ? "disproportionality, " : ""}or rigor. Be explicit that access is a question of adult-designed conditions, not student behavior or motivation. Name where evidence is thin, inconsistent, or absent.
 
 3. Connection to the District Instructional Framework: Use this exact structure:
 Selected Instructional Framework Area: [name the selected instructional framework area, such as Environment, Planning, Instruction, or Assessment. If it was not recorded, write "Not recorded."]
@@ -222,7 +194,7 @@ Then write one to three sentences connecting the session evidence to the selecte
 
 6. Recommended Next Moves: Begin with exactly "Consider first..." and name a specific collective evidence-gathering, inquiry, or professional learning move before recommending any technical fix. This should be grounded in what was actually observed across the session. Frame it as an invitation, not a directive. Then name one or two additional possible next moves as separate sentences.
 
-7. What Not to Over-Interpret: Explicitly name two to three things this session's walkthroughs cannot establish — about teachers, students, overall patterns, or school-wide instructional quality — and name what additional evidence would be needed to draw those conclusions. This section protects educators and the integrity of collective inquiry.`;
+7. What Not to Over-Interpret: Explicitly name two to three things this session's walkthroughs cannot establish, about teachers, students, overall patterns, or school-wide instructional quality, and name what additional evidence would be needed to draw those conclusions. This section protects educators and the integrity of collective inquiry.`;
 
 // ─── POST /walkthrough-sessions/:id/synthesize ───────────────────────────────
 
@@ -287,7 +259,6 @@ router.post("/walkthrough-sessions/:id/synthesize", requireAuth, async (req, res
     if (w.school)          wParts.push(`School: ${w.school}`);
     if (w.gradeLevel)      wParts.push(`Grade Level: ${w.gradeLevel}`);
     if (w.subjectArea)     wParts.push(`Subject Area: ${w.subjectArea}`);
-    wParts.push(`Paired with Domain 5 — Equity-Explicit Look-Fors: ${w.pairedWithDomain5 ? "Yes" : "No"}`);
 
     const indicators = (w.selectedIndicators as IndicatorRecord[] | null) ?? [];
     const watchFors  = (w.selectedWatchFors  as WatchForRecord[]  | null) ?? [];
@@ -316,7 +287,7 @@ router.post("/walkthrough-sessions/:id/synthesize", requireAuth, async (req, res
     if (ef) {
       const efParts: string[] = [];
       if (ef.whatSawHeard)       efParts.push(`What was observed: ${ef.whatSawHeard}`);
-      if (ef.equityImplications) efParts.push(`Equity implications: ${ef.equityImplications}`);
+      if (ef.equityImplications) efParts.push(`Evidence related to access, rigor, belonging, or support: ${ef.equityImplications}`);
       if (ef.questionsNeeded)    efParts.push(`Questions needed: ${ef.questionsNeeded}`);
       if (efParts.length > 0) wParts.push(`Evidence:\n${efParts.join("\n")}`);
     }
@@ -352,7 +323,7 @@ router.post("/walkthrough-sessions/:id/synthesize", requireAuth, async (req, res
 
   try {
     const output = await runAi(req, res, {
-      system: SESSION_SYNTHESIS_SYSTEM_PROMPT,
+      system: sessionSynthesisSystemPrompt(getLanguageMode()),
       user: `Please generate a Session Synthesis for the following group walkthrough session:\n\n${fullInput}`,
       maxTokens: 6000,
     }, "session synthesis");

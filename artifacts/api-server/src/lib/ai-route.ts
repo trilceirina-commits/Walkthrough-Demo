@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { consumeAiCall, refundAiCall, AiLimitReachedError } from "./auth";
 import { chatComplete, AiNotConfiguredError, AiProviderError, type ChatArgs } from "./ai";
+import { cleanAiOutput, getLanguageMode } from "./language-mode";
 
 /**
  * Runs one AI call for a route: counts it against the access code, calls the
@@ -18,7 +19,8 @@ export async function runAi(req: Request, res: Response, args: ChatArgs, label: 
     throw err;
   }
   try {
-    const output = await chatComplete(args);
+    const raw = await chatComplete(args);
+    const output = raw ? cleanAiOutput(raw, getLanguageMode()) : raw;
     if (!output) {
       await refundAiCall(req).catch(() => undefined);
       res.status(502).json({ error: "AI returned an empty response. Please try again." });

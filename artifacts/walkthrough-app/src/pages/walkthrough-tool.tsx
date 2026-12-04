@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { SIX_AREAS } from "@workspace/walkthrough-lenses";
 import { Plus, ClipboardList, BookOpen, Eye, Sparkles, Users, Printer, Upload } from "lucide-react";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
@@ -17,19 +18,13 @@ const AMBER       = "#b45309";
 const AMBER_BG    = "#fffbeb";
 
 // ─── Domain overview list ─────────────────────────────────────────────────────
-const DOMAINS = [
-  { n: 1, label: "Classroom Culture and Belonging" },
-  { n: 2, label: "Rigorous and Responsive Instruction" },
-  { n: 3, label: "Student Cognitive Ownership and Voice" },
-  { n: 4, label: "Differentiation, Access, and Responsive Supports" },
-  { n: 5, label: "Equity-Explicit Look-Fors" },
-];
+const DOMAINS = SIX_AREAS.map((area) => ({ n: area.number, label: area.title }));
 
 const SECONDARY_PATHS = [
   {
     title: "Start a Walkthrough",
     description:
-      "Begin a classroom, team, MTSS, schoolwide, or artifact-based walkthrough using the Instructional Framework and an optional district priority lens.",
+      "Begin a classroom, team, MTSS, schoolwide, or artifact-based walkthrough using the six-area framework and an optional district priority lens.",
     href: "/walkthrough-tool/new",
     cta: "Start New Walkthrough",
     icon: Plus,
@@ -62,7 +57,7 @@ const SECONDARY_PATHS = [
   {
     title: "Walkthrough Evidence Guides",
     description:
-      "Preview the non-evaluative look-fors, evidence examples, and inquiry flags connected to each walkthrough domain and observation setting.",
+      "Preview the non-evaluative look-fors, evidence examples, and watch-fors for each of the six areas and each observation setting.",
     href: "/walkthrough-evidence-guides",
     cta: "Open Evidence Guides",
     icon: BookOpen,
@@ -73,13 +68,13 @@ const SECONDARY_PATHS = [
   {
     title: "Walkthrough Developmental Rubrics",
     description:
-      "Use non-evaluative developmental rubrics to understand the adult practices and learning conditions connected to each access and opportunity focus domain.",
+      "Coming soon: developmental rubrics for each of the six areas, for observers and for teachers planning their own next steps.",
     href: "/walkthrough-rubrics",
-    cta: "View Rubrics",
+    cta: "Coming Soon",
     icon: BookOpen,
     accent: PURPLE,
     bg: PURPLE_BG,
-    disabled: false,
+    disabled: true,
   },
   {
     title: "Upload Paper Packet",
@@ -498,7 +493,7 @@ export default function WalkthroughTool() {
           >
             <BookOpen size={14} style={{ color: BLUE_HERO }} />
             <span style={{ fontWeight: 800, fontSize: "0.76rem", color: BLUE_NAV, textTransform: "uppercase", letterSpacing: "0.07em" }}>
-              Five Access and Opportunity Domains
+              The Six Focus Areas
             </span>
           </div>
           <div style={{ padding: "4px 0" }}>
@@ -546,7 +541,7 @@ export default function WalkthroughTool() {
               lineHeight: 1.6,
             }}
           >
-            Domain 5 remains a named part of the framework. Consider access and opportunity patterns across priority areas — distribution of rigor, voice, language access, and identity affirmation.
+            Each area has quick-walk and full-observation look-fors, and every look-for is also tagged to Planning, Instruction, Assessment, or Environment.
           </div>
         </div>
 

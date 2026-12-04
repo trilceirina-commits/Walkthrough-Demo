@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAccess, ACCESS_QUERY_KEY } from "../lib/access";
-import { PRODUCT_NAME } from "../lib/product";
+import { PRODUCT_NAME, DISTRICT_NAME } from "../lib/product";
 
 const NAVY = "#1a3869";
 
@@ -58,7 +58,7 @@ function AccessCodeForm() {
       <div style={{ maxWidth: 460, margin: "0 auto", background: "#fff", borderRadius: 14, padding: "36px 32px", border: "1px solid #e2e8f0" }}>
         <h1 style={{ color: NAVY, fontSize: "1.6rem", fontWeight: 700, marginBottom: 12 }}>{PRODUCT_NAME}</h1>
         <p style={{ color: "#475569", lineHeight: 1.65, marginBottom: 24 }}>
-          Enter the access code you were given to try the walkthrough tool. Everything you create stays in your own workspace, and this demo is for practice only, so please don't enter student names or other identifying information.
+          Enter the access code you were given to try the walkthrough tool. The demo is set up for {DISTRICT_NAME}, a fictional North Carolina district. Everything you create stays in your own workspace, and this demo is for practice only, so please don't enter student names or other identifying information.
         </p>
         <form onSubmit={submit}>
           <label htmlFor="access-code" style={{ display: "block", fontWeight: 600, color: NAVY, marginBottom: 8 }}>Access code</label>

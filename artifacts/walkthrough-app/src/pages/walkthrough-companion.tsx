@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLanguageMode, type LanguageMode } from "@/lib/language-mode";
 import { createPortal } from "react-dom";
 import { WorkspacePage } from "../components/page-layouts/WorkspacePage";
 import { Loader2, AlertTriangle, RotateCcw, ClipboardList, Copy, Check } from "lucide-react";
@@ -7,7 +8,7 @@ import { ANALYTIC_FRAMEWORKS, FRAMEWORK_AREAS, FRAMEWORK_INDICATOR_SETS, type Ma
 import { CompanionIndicatorPicker } from "../components/walkthrough/companion-indicator-picker";
 
 // ─────────────────────────────────────────────
-// Brand palette (cool equity-blue tone)
+// Brand palette (cool blue tone)
 // ─────────────────────────────────────────────
 const BLUE_NAV   = "#1a3869";
 const BLUE_HERO  = "#1d5296";
@@ -34,36 +35,36 @@ const BORDER     = "#e2e8f0";
 const SECTION_KEYS = [
   "Evidence Summary",
   "Observations vs. Interpretations",
-  "Equity Indicators Present",
-  "Equity Indicators Not Yet Evidenced",
-  "Equity-Centered Noticing",
+  "Access and Opportunity Indicators Present",
+  "Access and Opportunity Indicators Not Yet Evidenced",
+  "Access and Opportunity Noticing",
   "Instructional Framework Alignment",
   "Confidence Level",
   "Coaching Questions",
   "Recommended Next Moves",
   "Cautions Before Sharing",
-  "Growing Your Equity Lens",
+  "Growing Your Lens",
 ] as const;
 
 const FULL_SECTION_KEYS = [
   "Evidence Summary",
   "Observations vs. Interpretations",
-  "Equity Indicators Present",
-  "Equity Indicators Not Yet Evidenced",
+  "Access and Opportunity Indicators Present",
+  "Access and Opportunity Indicators Not Yet Evidenced",
   "Instructional Framework Alignment",
   "Confidence Level",
   "Coaching Questions",
   "Recommended Next Moves",
   "Cautions Before Sharing",
-  "Growing Your Equity Lens",
+  "Growing Your Lens",
 ] as const;
 
 const BRIEF_SECTION_KEYS = [
   "Evidence Summary",
-  "Equity-Centered Noticing",
+  "Access and Opportunity Noticing",
   "Coaching Questions",
   "Recommended Next Moves",
-  "Growing Your Equity Lens",
+  "Growing Your Lens",
 ] as const;
 
 type SectionKey = typeof SECTION_KEYS[number];
@@ -71,6 +72,10 @@ type ParsedSections = Partial<Record<SectionKey, string>>;
 
 const LEGACY_KEY_MAP: Record<string, SectionKey> = {
   "Possible Rubric Alignment": "Instructional Framework Alignment",
+  "Equity Indicators Present": "Access and Opportunity Indicators Present",
+  "Equity Indicators Not Yet Evidenced": "Access and Opportunity Indicators Not Yet Evidenced",
+  "Equity-Centered Noticing": "Access and Opportunity Noticing",
+  "Growing Your Equity Lens": "Growing Your Lens",
 };
 
 // ─────────────────────────────────────────────
@@ -280,15 +285,15 @@ type CardConfig = {
 const CARD_CONFIG: Record<SectionKey, CardConfig> = {
   "Evidence Summary":                   { bg: "#f0f5ff", border: "#c7d7f5", accent: BLUE_HERO,  headerColor: BLUE_NAV  },
   "Observations vs. Interpretations":   { bg: SLATE_LIGHT, border: BORDER,  accent: SLATE,      headerColor: "#1e293b" },
-  "Equity Indicators Present":          { bg: GREEN_LIGHT, border: "#c8e6c9", accent: GREEN,     headerColor: "#1b5e20" },
-  "Equity Indicators Not Yet Evidenced":{ bg: GOLD_LIGHT,  border: GOLD_BORDER, accent: GOLD,   headerColor: GOLD      },
-  "Equity-Centered Noticing":           { bg: "#f0f4ff", border: "#c4cfee", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
+  "Access and Opportunity Indicators Present":          { bg: GREEN_LIGHT, border: "#c8e6c9", accent: GREEN,     headerColor: "#1b5e20" },
+  "Access and Opportunity Indicators Not Yet Evidenced":{ bg: GOLD_LIGHT,  border: GOLD_BORDER, accent: GOLD,   headerColor: GOLD      },
+  "Access and Opportunity Noticing":           { bg: "#f0f4ff", border: "#c4cfee", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
   "Instructional Framework Alignment": { bg: "#f0f4ff", border: "#c4cfee", accent: BLUE_NAV,   headerColor: BLUE_NAV  },
   "Confidence Level":                   { bg: SLATE_LIGHT, border: BORDER,  accent: "#94a3b8",  headerColor: SLATE     },
   "Coaching Questions":                 { bg: INDIGO_LIGHT, border: "#c7d2fe", accent: INDIGO,  headerColor: INDIGO    },
   "Recommended Next Moves":             { bg: TEAL_LIGHT,  border: "#b2dfdb", accent: TEAL,     headerColor: TEAL      },
   "Cautions Before Sharing":            { bg: AMBER_LIGHT, border: AMBER_BORDER, accent: AMBER, headerColor: AMBER     },
-  "Growing Your Equity Lens":           { bg: "#f0fdf4",   border: "#bbf7d0",    accent: "#16a34a", headerColor: "#14532d" },
+  "Growing Your Lens":           { bg: "#f0fdf4",   border: "#bbf7d0",    accent: "#16a34a", headerColor: "#14532d" },
 };
 
 function SectionCard({ sectionKey, content }: { sectionKey: SectionKey; content: string }) {
@@ -296,15 +301,15 @@ function SectionCard({ sectionKey, content }: { sectionKey: SectionKey; content:
   const displaySectionTitle: Record<SectionKey, string> = {
     "Evidence Summary": "Evidence Summary",
     "Observations vs. Interpretations": "Observations vs. Interpretations",
-    "Equity Indicators Present": "Access and Opportunity Indicators Present",
-    "Equity Indicators Not Yet Evidenced": "Access and Opportunity Indicators Not Yet Evidenced",
-    "Equity-Centered Noticing": "Access- and Opportunity-Centered Noticing",
+    "Access and Opportunity Indicators Present": "Access and Opportunity Indicators Present",
+    "Access and Opportunity Indicators Not Yet Evidenced": "Access and Opportunity Indicators Not Yet Evidenced",
+    "Access and Opportunity Noticing": "Access and Opportunity Noticing",
     "Instructional Framework Alignment": "Instructional Framework Alignment",
     "Confidence Level": "Confidence Level",
     "Coaching Questions": "Coaching Questions",
     "Recommended Next Moves": "Recommended Next Moves",
     "Cautions Before Sharing": "Cautions Before Sharing",
-    "Growing Your Equity Lens": "Growing Your Access and Opportunity Lens",
+    "Growing Your Lens": "Growing Your Lens",
   };
   return (
     <div
@@ -551,15 +556,17 @@ function GuidancePanel({ length }: { length: "brief" | "full" }) {
 // ─────────────────────────────────────────────
 // Identity and pattern questions (step 2)
 // ─────────────────────────────────────────────
-const IDENTITY_QUESTIONS = [
+const identityQuestions = (mode: LanguageMode) => [
   "Who did the teacher call on, and did any student volunteer without being called on?",
   "Who received extended wait time, follow-up questions, or a chance to revise, and who did not?",
   "Who was redirected, corrected, or managed, and for what?",
   "Whose language was taken up as contribution, and whose was corrected as error?",
   "Which students were physically positioned at the center of the instruction, and which at the margins?",
-  "What patterns did you notice by race, and what are you unsure about?",
+  mode === "explicit"
+    ? "What patterns did you notice by race, and what are you unsure about?"
+    : "What patterns did you notice across students, such as multilingual learners or students with disabilities, and what are you unsure about?",
   "What would you need to know about this classroom that you could not see in this visit?",
-] as const;
+];
 
 const NOT_TRACKED = "I did not track this";
 
@@ -582,6 +589,8 @@ function IdentityQuestionsForm({
   onResult: (sections: ParsedSections | null, raw: string | null, walkthroughId: number | null) => void;
   onBack: () => void;
 }) {
+  const languageMode = useLanguageMode();
+  const IDENTITY_QUESTIONS = identityQuestions(languageMode);
   const [responses, setResponses] = useState<string[]>(() => IDENTITY_QUESTIONS.map(() => ""));
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -656,7 +665,7 @@ function IdentityQuestionsForm({
           Before the analysis
         </h2>
         <p style={{ fontSize: "0.86rem", lineHeight: 1.7, color: "#374151", margin: 0 }}>
-          These questions are part of every walkthrough. They ask about what you observed, not about students' designated status. If you did not track something, say so — that is useful information about the observation, not a failure.
+          These questions are part of every walkthrough. They ask about what you observed, not about students' designated status. If you did not track something, say so. That's useful information about the observation, not a failure.
         </p>
       </div>
 

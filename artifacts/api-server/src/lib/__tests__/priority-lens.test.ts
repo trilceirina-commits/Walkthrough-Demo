@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRIORITY_LENSES, FRAMEWORK_AREAS } from "@workspace/walkthrough-lenses";
+import { SIX_AREAS } from "@workspace/walkthrough-lenses";
 import { formatPriorityLensEvidence, resolvePriorityLens, formatFrameworkContext, describeFrameworkCodes } from "../priority-lens";
 
 describe("priority lenses", () => {
@@ -33,6 +34,7 @@ describe("framework context", () => {
     expect(formatFrameworkContext({ frameworkDomain: "planning" })).toContain("Selected Instructional Framework Area: Planning");
     expect(formatFrameworkContext({})).toContain("Not recorded");
     const codes = describeFrameworkCodes();
-    for (const area of FRAMEWORK_AREAS) expect(codes).toContain(area.label);
+    for (const area of SIX_AREAS) expect(codes).toContain(area.title);
+    expect(codes).toContain("1.1–1.5 Identity, Language, and Community Knowledge");
   });
 });

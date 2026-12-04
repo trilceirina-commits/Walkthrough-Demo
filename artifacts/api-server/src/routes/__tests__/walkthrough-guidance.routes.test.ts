@@ -120,7 +120,8 @@ describe("saved walkthrough and session AI inputs", () => {
     const input = JSON.parse(mocks.fetch.mock.calls[0][1].body) as { messages: { role: string; content: string }[] };
     const system = input.messages.find((message) => message.role === "system")!.content;
     const evidence = input.messages.find((message) => message.role === "user")!.content;
-    expect(system).toContain("P1–P3 Planning");
+    expect(system).toContain("1.1–1.5 Identity, Language, and Community Knowledge");
+    expect(system).not.toMatch(/equity (lens|leader)|equity-framed|Equity-Centered|critical race|liberatory/i);
     expect(system).not.toContain("Equity Focus Domain");
     expect(evidence).not.toContain("Equity Focus Domain:");
     expect(evidence).not.toContain("Focus Domain:");
