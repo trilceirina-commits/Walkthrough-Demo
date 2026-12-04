@@ -286,7 +286,7 @@ export const STUDENT_VOICE_QUESTIONS: Record<string, string[]> = {
   ],
   instruction: [
     "When you get stuck, what do you do?",
-    "Whose ideas do you hear most in this class?",
+    "How do you get to share your thinking in this class?",
   ],
   assessment: [
     "How do you know if you're understanding the work?",
