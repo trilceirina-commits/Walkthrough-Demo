@@ -7,7 +7,7 @@ export const SCHOOLS: SchoolOption[] = [
   { name: "Dogwood Hollow Elementary School", level: "elementary" },
   { name: "Cardinal Creek Elementary School", level: "elementary" },
   { name: "Honeybee Hill Elementary School", level: "elementary" },
-  { name: "Piedmont Crossing Middle School", level: "middle" },
+  { name: "Longleaf Crossing Middle School", level: "middle" },
   { name: "Emerald Branch Middle School", level: "middle" },
   { name: "Dogwood County High School", level: "high" },
   { name: "District / Central Office", level: "district_or_other" },
