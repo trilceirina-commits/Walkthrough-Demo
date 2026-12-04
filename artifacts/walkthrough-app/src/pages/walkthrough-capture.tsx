@@ -1169,7 +1169,7 @@ export default function WalkthroughCapture() {
   const [studentVoiceNotes, setStudentVoiceNotes] = useState("");
   const [developmentalReflection, setDevelopmentalReflection] = useState("");
   const [patternTally, setPatternTally] = useState<PatternTally>({});
-  const [patternTallyOpen, setPatternTallyOpen] = useState(true);
+  const [patternTallyOpen, setPatternTallyOpen] = useState(false);
   const [developmentalReflectionNote, setDevelopmentalReflectionNote] = useState("");
 
   // Action state
