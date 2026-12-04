@@ -933,10 +933,10 @@ export default function WalkthroughDetail() {
               {!summaryLoading && !summaryError && (
                 detail.aiSummary ? (
                   <>
-                    <FormattedAiOutput text={detail.aiSummary} />
-                    <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
+                    <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
                       <CopyTextButton text={detail.aiSummary} label="Copy" />
                     </div>
+                    <FormattedAiOutput text={detail.aiSummary} />
                   </>
                 ) : (
                   <div style={{ color: TEXT_LIGHT, fontSize: "0.85rem", fontStyle: "italic" }}>
@@ -966,10 +966,10 @@ export default function WalkthroughDetail() {
                   )}
                   {!coachingLoading && !coachingError && coachingGuide && (
                     <>
-                      <FormattedAiOutput text={coachingGuide} />
-                      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
+                      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
                         <CopyTextButton text={coachingGuide} label="Copy" />
                       </div>
+                      <FormattedAiOutput text={coachingGuide} />
                     </>
                   )}
                 </div>
@@ -996,10 +996,10 @@ export default function WalkthroughDetail() {
                   )}
                   {!followUpLoading && !followUpError && followUpDraft && (
                     <>
-                      <FormattedAiOutput text={followUpDraft} />
-                      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
+                      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
                         <CopyTextButton text={followUpDraft} label="Copy" />
                       </div>
+                      <FormattedAiOutput text={followUpDraft} />
                     </>
                   )}
                 </div>

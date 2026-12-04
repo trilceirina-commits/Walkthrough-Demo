@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { CopyTextButton } from "../components/CopyTextButton";
 import { focusAreasLabel, parseFocusAreas, walkthroughFocusTitle } from "../data/walkthrough-content";
 import { Link } from "wouter";
 import {
@@ -624,9 +625,14 @@ function WalkthroughDetailPanel({
               {/* Observer Reflection content */}
               {!summaryLoading && !summaryError && (
                 detail.aiSummary ? (
+                  <>
+                  <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
+                    <CopyTextButton text={detail.aiSummary} label="Copy" />
+                  </div>
                   <div style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "18px 20px", fontSize: "0.85rem", color: TEXT_DARK, lineHeight: 1.85, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                     {detail.aiSummary}
                   </div>
+                  </>
                 ) : (
                   <div style={{ color: "#a39b8f", fontSize: "0.85rem", fontStyle: "italic" }}>
                     No observer reflection yet. Click "Observer Reflection" above to generate one.
@@ -654,7 +660,12 @@ function WalkthroughDetailPanel({
                     </div>
                   )}
                   {!coachingLoading && !coachingError && coachingGuide && (
-                    <FormattedAiOutput text={coachingGuide} />
+                    <>
+                      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
+                        <CopyTextButton text={coachingGuide} label="Copy" />
+                      </div>
+                      <FormattedAiOutput text={coachingGuide} />
+                    </>
                   )}
                 </div>
               )}
