@@ -6,7 +6,7 @@ import { requireAuth, getAccountKey } from "../lib/auth";
 import { aiIsConfigured } from "../lib/ai";
 import { runAi } from "../lib/ai-route";
 import { analyticalLens, responseRules, getLanguageMode, HEADINGS, type LanguageMode } from "../lib/language-mode";
-import { formatObserverNotes } from "@workspace/walkthrough-lenses";
+import { formatObserverNotes, formatPatternTally } from "@workspace/walkthrough-lenses";
 import { formatPriorityLensEvidence, resolvePriorityLens, describeFrameworkCodes, formatFrameworkAreaLabel } from "../lib/priority-lens";
 
 const router = Router();
@@ -283,6 +283,10 @@ router.post("/walkthrough-sessions/:id/synthesize", requireAuth, async (req, res
     if (w.domainNotes)   wParts.push(`Domain Notes: ${w.domainNotes}`);
 
     const payload = (w.walkthroughPayload ?? {}) as Record<string, unknown>;
+    if (getLanguageMode() === "explicit") {
+      const tallyText = formatPatternTally(payload.patternTally);
+      if (tallyText) wParts.push(tallyText);
+    }
     const ef = payload.evidenceFields as Record<string, string> | undefined;
     if (ef) {
       const efParts: string[] = [];

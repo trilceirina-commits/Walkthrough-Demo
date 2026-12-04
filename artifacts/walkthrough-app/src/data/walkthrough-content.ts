@@ -7,7 +7,7 @@
 // saved walkthroughs and examples refer to them.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { type FrameworkDomain, FRAMEWORK_AREAS, PRIORITY_LENSES, SIX_AREAS, ALL_SIX_AREA_LOOK_FORS } from "@workspace/walkthrough-lenses";
+import { type FrameworkDomain, FRAMEWORK_AREAS, PRIORITY_LENSES, SIX_AREAS, ALL_SIX_AREA_LOOK_FORS, FRAMEWORK_LANGUAGE_MODE, EXPLICIT_OBSERVER_REFLECTION } from "@workspace/walkthrough-lenses";
 export type { FrameworkDomain };
 export { FRAMEWORK_AREAS };
 
@@ -86,7 +86,7 @@ const SIX_AREA_DOMAINS: DomainContent[] = SIX_AREAS.map((area) => ({
   quickWalkIndicators: area.quickWalk.map((lf) => lf.text),
   fullObservationAdds: area.fullObservation.map((lf) => lf.text),
   watchFors: area.watchFors.map((wf) => wf.text),
-  embeddedEquityQuestions: [area.reflection],
+  embeddedEquityQuestions: FRAMEWORK_LANGUAGE_MODE === "explicit" ? [area.reflection, EXPLICIT_OBSERVER_REFLECTION] : [area.reflection],
   debriefPrompts: debriefFor(area.reflection),
   stemLanguage: {
     strengths: ["I noticed students were able to...", "One strength I saw was..."],

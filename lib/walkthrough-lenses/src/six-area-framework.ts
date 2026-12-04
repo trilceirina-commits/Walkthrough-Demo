@@ -37,7 +37,7 @@ export const OBSERVER_STANCE_QUESTIONS: string[] = [
   "What would surprise me in this room, and am I ready to write it down if I see it?",
 ];
 
-export const SIX_AREAS: SixArea[] = [
+const PLAIN_SIX_AREAS: SixArea[] = [
   {
     key: "area_1_identity_language",
     number: 1,
@@ -525,6 +525,235 @@ export const SIX_AREAS: SixArea[] = [
     reflection: "Who belonged in this room without conditions today, and whose place felt conditional?",
   },
 ];
+
+// ─── Explicit mode ───────────────────────────────────────────────────────────
+// Districts and schools that choose explicit mode (LANGUAGE_MODE=explicit) get
+// race-conscious wording layered onto the plain framework. Look-fors not listed
+// here stay exactly as they are in plain mode.
+
+declare const process: { env: Record<string, string | undefined> };
+
+export type FrameworkLanguageMode = "plain" | "explicit";
+
+/**
+ * Read once at load. On the server this is the LANGUAGE_MODE secret; in the
+ * browser, Vite replaces the expression with the same secret at build time.
+ */
+export const FRAMEWORK_LANGUAGE_MODE: FrameworkLanguageMode =
+  String(process.env.LANGUAGE_MODE ?? "").trim().toLowerCase() === "explicit" ? "explicit" : "plain";
+
+type LookForOverride = { text?: string; examples?: string[]; question?: string };
+
+const EXPLICIT_OVERRIDES: Record<string, LookForOverride> = {
+  "1.1": {
+    text: "Students use their home languages, including Black Language, Spanish, and other languages and dialects, to make sense of the work, and adults respond to the idea before correcting the form.",
+    examples: [
+      "A Black student explains a character's motive in Black Language, and the teacher builds on the point instead of restating it in \"proper\" English.",
+      "In a 2nd grade math group, two students argue about a strategy in Spanish, then explain it to the teacher in English, and the teacher asks them to show it again.",
+      "A bilingual word wall or a student-made glossary is up, and students add to it themselves.",
+    ],
+  },
+  "1.2": {
+    text: "The task gives students a chance to draw on what they know from family, community, or their own interests, including the knowledge of Black, Latine, Indigenous, Asian, and immigrant communities, and students choose what they share.",
+  },
+  "1.3": {
+    text: "Names, texts, images, and examples show students of color as full people, in stories of joy, science, and everyday life, not only in stories of struggle.",
+    examples: [
+      "The class library and anchor texts include Black and Indigenous authors writing about more than racism.",
+      "Word problems use a range of names and everyday settings, not the same ones every time.",
+      "Student work on the walls comes from many students, not just a few.",
+    ],
+    question: "Who could see themselves in today's materials, and in what kinds of stories?",
+  },
+  "1.4": {
+    text: "Knowledge that students of color bring from outside school is treated as real knowledge the class learns from, not only as a bridge to the lesson.",
+    question: "Whose community knowledge became part of the lesson, and did that follow race?",
+  },
+  "1.5": {
+    text: "Students study how language works and who decides what counts as \"proper,\" including how that judgment has fallen hardest on Black Language and other racialized ways of speaking.",
+  },
+  "2.1": {
+    text: "Every student, including Black, Latine, and Indigenous students, is working on the grade-level task, and supports help them reach that same task instead of replacing it with an easier one.",
+    examples: [
+      "The students at the support table are working on the same anchor problem, and the group isn't made up mostly of students of color.",
+      "In 6th grade science, multilingual learners use a sentence frame to write the same claim, evidence, and reasoning paragraph as everyone else.",
+      "A student uses the accommodation in their plan without it being called out, and works the same problem set as the class.",
+    ],
+  },
+  "2.2": {
+    text: "The task asks students to explain, justify, compare, or create, and the most demanding thinking goes to students across racial groups.",
+    question: "Who got to do the hardest thinking today, and did that follow race?",
+  },
+  "2.3": {
+    text: "When a student is stuck, the adult asks a question or offers a tool before giving the answer, and shows the same confidence in students of color that they show in white students.",
+  },
+  "2.5": {
+    text: "Feedback is specific and reaches every student, and Black and brown students are held to the same high bar without it being softened.",
+    question: "Whose work was accepted as good enough, and did that follow race?",
+  },
+  "3.1": {
+    text: "Students talk with each other about the content, with talk moving from student to student while the teacher listens in and adjusts, and students of color get real airtime, not only the same few voices.",
+  },
+  "3.2": {
+    text: "Students ask real questions, and questions from students of color shape the lesson as often as anyone's.",
+  },
+  "3.4": {
+    text: "Students teach each other or lead part of the lesson, and students of color are positioned as intellectual leaders and experts, not only as students who receive support.",
+    examples: [
+      "A Black student's solution is the one the whole class analyzes.",
+      "Latine multilingual students lead a group's thinking, in English, Spanish, or both.",
+      "The extension group includes students of color in real numbers.",
+    ],
+    question: "Who was positioned as smart today?",
+  },
+  "4.1": {
+    text: "Students work on a question that matters beyond the classroom, including questions about race and fairness in their own school and community when students raise them.",
+  },
+  "4.3": {
+    text: "Students look at whose perspective a source represents, including how race shapes whose stories get told and whose are missing.",
+    examples: [
+      "Students compare a textbook account of an event with firsthand accounts from Black or Indigenous people who lived it.",
+      "\"Who wrote this, and who might tell it differently?\"",
+      "In science, students ask who collected the data, how, and what might have been left out.",
+    ],
+  },
+  "5.1": {
+    text: "Students show signs of enjoying the learning itself, and the joy of Black and brown students is welcomed, not policed as too loud.",
+  },
+  "5.2": {
+    text: "Adults show they know students as people, and that warmth reaches every student, including the students of color adults may know least.",
+    question: "Who got warmth from adults today, who got mostly directions, and did that follow race?",
+  },
+  "5.4": {
+    text: "Care shows up as attention to who students are, including how racism shows up in their lives, not only to whether the work gets done.",
+  },
+  "6.1": {
+    text: "When a student is redirected, it's calm, private, and brief, the student is back in the learning within a few minutes, and who gets redirected doesn't follow race.",
+  },
+  "6.2": {
+    text: "Every student is physically and socially inside the learning, and the students seated apart, in the hall, or left out of a group aren't mostly students of color.",
+  },
+  "6.3": {
+    text: "The same behavior gets the same response, whatever the student's race.",
+    examples: [
+      "Talking during work time gets the same quiet reminder for a Black student and a white student.",
+      "A Black girl's direct question is treated as engagement, not as attitude.",
+      "Movement and energy from Black boys is read the same way as from white boys.",
+    ],
+    question: "Whose behavior was read as defiance, and whose as personality?",
+  },
+  "6.5": {
+    text: "Supports and labels don't decide where students sit or what they get to do, and labels don't stack up by race in who is referred for special education, put on a behavior plan, or placed in the advanced group.",
+    question: "Did any label decide where a student sat or what they could do, and did those labels follow race?",
+  },
+};
+
+const EXPLICIT_EXTRA_LOOK_FORS: Record<string, SixAreaLookFor[]> = {
+  area_4_critical_thinking: [
+    {
+      code: "4.6",
+      text: "Race and racism can be named in the content when they're relevant, and adults handle it accurately and with care.",
+      categories: ["instruction"],
+      examples: [
+        "In history, the lesson says \"enslaved people\" and names the people who resisted, not only the people in power.",
+        "When a student raises race, the teacher takes it up instead of steering away.",
+        "The lesson treats racism as something students can study with evidence, not as a topic to avoid or a single right opinion.",
+      ],
+      question: "When race came up, did adults lean in or move on?",
+    },
+  ],
+  area_5_joy_relationships: [
+    {
+      code: "5.6",
+      text: "Classroom norms make room for many cultural ways of participating, instead of treating one way (quiet, still, individual, fast) as the only right way to be a student.",
+      categories: ["environment"],
+      examples: [
+        "During discussion, overlapping talk and call-and-response are welcome, not shushed.",
+        "Working together counts as much as working alone.",
+        "Students can move, stand, or use their hands while they think.",
+      ],
+      question: "Whose way of being a student was treated as the norm?",
+    },
+  ],
+};
+
+const EXPLICIT_EXTRA_WATCH_FORS: Record<string, SixAreaWatchFor[]> = {
+  area_1_identity_language: [
+    { text: "Black Language corrected as wrong or slang while the student's idea goes unanswered.", example: "\"We say 'he is,' not 'he be,'\" and the student's point about the text is dropped." },
+  ],
+  area_2_rigor_struggle: [
+    { text: "Students of color are concentrated in the simplified version of the task.", example: "The packet group is mostly Black and Latine students while the main task group is mostly white." },
+  ],
+  area_3_voice_coconstruction: [
+    { text: "A student of color is asked to speak for their whole race.", example: "\"What do Black people think about this?\"" },
+  ],
+  area_4_critical_thinking: [
+    { text: "Colorblind silence.", example: "A student raises race, and the teacher says, \"We don't need to talk about that here.\"" },
+  ],
+  area_5_joy_relationships: [
+    { text: "Laughter or volume from Black students is treated as a disruption.", example: "The same energy from white students is treated as engagement." },
+  ],
+  area_6_rightful_presence: [
+    { text: "A racial pattern in who gets sent out.", example: "Black boys are sent to the hall or the office for things other students do without consequence." },
+    { text: "Black girls corrected for tone.", example: "\"Watch your tone\" goes to a Black girl who asked a fair question, while a white classmate's similar question gets an answer." },
+    { text: "Sorting by race inside the room.", example: "Most of the students of color are at the support table, and most of the white students are at the extension table." },
+  ],
+};
+
+export const EXPLICIT_OBSERVER_REFLECTION =
+  "What role did race play today in who got access, voice, and the benefit of the doubt, and what part of that is mine to notice or change?";
+
+function applyOverride(lf: SixAreaLookFor): SixAreaLookFor {
+  const override = EXPLICIT_OVERRIDES[lf.code];
+  return override ? { ...lf, ...override } : lf;
+}
+
+export function buildSixAreas(mode: FrameworkLanguageMode): SixArea[] {
+  if (mode === "plain") return PLAIN_SIX_AREAS;
+  return PLAIN_SIX_AREAS.map((area) => ({
+    ...area,
+    quickWalk: area.quickWalk.map(applyOverride),
+    fullObservation: [...area.fullObservation.map(applyOverride), ...(EXPLICIT_EXTRA_LOOK_FORS[area.key] ?? [])],
+    watchFors: [...area.watchFors, ...(EXPLICIT_EXTRA_WATCH_FORS[area.key] ?? [])],
+  }));
+}
+
+/** The framework this deployment uses, in its language mode. */
+export const SIX_AREAS: SixArea[] = buildSixAreas(FRAMEWORK_LANGUAGE_MODE);
+
+// ─── Pattern tally (explicit mode) ───────────────────────────────────────────
+
+export const PATTERN_TALLY_ROWS = [
+  { key: "called_on", label: "Called on" },
+  { key: "praised_thinking", label: "Praised for thinking" },
+  { key: "redirected", label: "Redirected" },
+  { key: "hardest_work", label: "Given the hardest work" },
+] as const;
+
+export const PATTERN_TALLY_COLUMNS = [
+  { key: "black", label: "Black" },
+  { key: "latine", label: "Latine" },
+  { key: "asian", label: "Asian" },
+  { key: "indigenous", label: "Indigenous" },
+  { key: "white", label: "White" },
+  { key: "multiracial_unsure", label: "Multiracial or not sure" },
+] as const;
+
+export type PatternTally = Record<string, Record<string, number>>;
+
+/** Plain-text version of a tally for AI prompts. Empty string when nothing was counted. */
+export function formatPatternTally(tally: unknown): string {
+  if (!tally || typeof tally !== "object") return "";
+  const t = tally as PatternTally;
+  const lines = PATTERN_TALLY_ROWS.flatMap((row) => {
+    const counts = PATTERN_TALLY_COLUMNS
+      .map((col) => ({ label: col.label, n: Number(t[row.key]?.[col.key] ?? 0) }))
+      .filter((c) => Number.isFinite(c.n) && c.n > 0);
+    return counts.length ? [`- ${row.label}: ${counts.map((c) => `${c.label} ${c.n}`).join(", ")}`] : [];
+  });
+  if (!lines.length) return "";
+  return `Pattern tally (counts by the observer's perception of students' race; no names recorded; one visit is a snapshot, so read it next to the room's makeup and treat it as a question, not a finding):\n${lines.join("\n")}`;
+}
 
 export const ALL_SIX_AREA_LOOK_FORS: (SixAreaLookFor & { areaKey: string; indicatorType: "quick_walk" | "full_observation_add" })[] =
   SIX_AREAS.flatMap((area) => [

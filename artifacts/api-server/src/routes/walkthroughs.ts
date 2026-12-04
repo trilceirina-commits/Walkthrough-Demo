@@ -7,6 +7,7 @@ import { aiIsConfigured } from "../lib/ai";
 import { runAi } from "../lib/ai-route";
 import { MTSS_LENS, formatObserverNotes } from "@workspace/walkthrough-lenses";
 import { formatPriorityLensEvidence, formatFrameworkContext, resolvePriorityLens, describeFrameworkCodes } from "../lib/priority-lens";
+import { formatPatternTally } from "@workspace/walkthrough-lenses";
 import { analyticalLens, responseRules, getLanguageMode, HEADINGS, type LanguageMode } from "../lib/language-mode";
 
 const router = Router();
@@ -562,6 +563,10 @@ router.post("/walkthroughs/:id/summarize", requireAuth, async (req, res): Promis
   if (walkthrough.bigRockLens && walkthrough.bigRockLens !== "none") {
     parts.push(`\nDistrict Priority Lens: ${walkthrough.bigRockLens.toUpperCase()}`);
   }
+  if (getLanguageMode() === "explicit") {
+    const tallyText = formatPatternTally(payload.patternTally);
+    if (tallyText) parts.push(`\n${tallyText}`);
+  }
   const efPayload = payload.evidenceFields as Record<string, string> | undefined;
   if (efPayload) {
     const efParts: string[] = [];
@@ -751,6 +756,10 @@ router.post("/walkthroughs/:id/follow-up-draft", requireAuth, async (req, res): 
     frameworkDomain: selectedFrameworkArea,
     mode: walkthrough.mode,
   }));
+  if (getLanguageMode() === "explicit") {
+    const tallyText = formatPatternTally(payload.patternTally);
+    if (tallyText) parts.push(`\n${tallyText}`);
+  }
   const efPayload = payload.evidenceFields as Record<string, string> | undefined;
   if (efPayload) {
     const efParts: string[] = [];

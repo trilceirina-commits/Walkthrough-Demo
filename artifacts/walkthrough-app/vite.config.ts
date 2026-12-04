@@ -28,6 +28,11 @@ if (!basePath) {
 
 export default defineConfig({
   base: basePath,
+  // One secret drives both halves of the app: the browser reads the same
+  // LANGUAGE_MODE the API server does (plain unless set to "explicit").
+  define: {
+    "process.env.LANGUAGE_MODE": JSON.stringify(process.env.LANGUAGE_MODE ?? ""),
+  },
   plugins: [
     react(),
     tailwindcss(),

@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
+import { FRAMEWORK_LANGUAGE_MODE, type PatternTally } from "@workspace/walkthrough-lenses";
+import { PatternTallyCard } from "@/components/walkthrough/pattern-tally";
 import { Link, useParams, useLocation } from "wouter";
 import { VoiceDictationButton } from "../components/VoiceDictationButton";
 import { serializeIndicatorSelections, restoreCaptureIndicatorState } from "@workspace/walkthrough-lenses";
@@ -1138,6 +1140,8 @@ export default function WalkthroughCapture() {
   const [studentVoiceIncluded, setStudentVoiceIncluded] = useState(false);
   const [studentVoiceNotes, setStudentVoiceNotes] = useState("");
   const [developmentalReflection, setDevelopmentalReflection] = useState("");
+  const [patternTally, setPatternTally] = useState<PatternTally>({});
+  const [patternTallyOpen, setPatternTallyOpen] = useState(true);
   const [developmentalReflectionNote, setDevelopmentalReflectionNote] = useState("");
 
   // Action state
@@ -1210,6 +1214,8 @@ export default function WalkthroughCapture() {
       if (mn) setMtssNotes(mn);
       const sv = wp.studentVoice as { included: boolean; notes?: string } | undefined;
       if (sv) { setStudentVoiceIncluded(sv.included ?? false); setStudentVoiceNotes(sv.notes ?? ""); }
+      const pt = wp.patternTally as PatternTally | undefined;
+      if (pt && typeof pt === "object") setPatternTally(pt);
       const dr = wp.developmentalReflection as string | undefined;
       if (dr) setDevelopmentalReflection(dr);
       const drn = wp.developmentalReflectionNote as string | undefined;
@@ -1294,6 +1300,9 @@ export default function WalkthroughCapture() {
       developmentalReflection,
       developmentalReflectionNote,
     };
+    if (FRAMEWORK_LANGUAGE_MODE === "explicit") {
+      walkthroughPayload.patternTally = patternTally;
+    }
     if (wt.bigRockLens === "mtss") {
       walkthroughPayload.mtssSelected = mtssSelected;
       walkthroughPayload.mtssEvidenceNotes = mtssEvidenceNotes;
@@ -1800,6 +1809,22 @@ export default function WalkthroughCapture() {
             />
           ))}
         </CollapsibleSection>
+
+        {/* ── Pattern Tally (explicit mode only) ─────────────────────────────── */}
+        {FRAMEWORK_LANGUAGE_MODE === "explicit" && (
+          <CollapsibleSection
+            title="Pattern Tally"
+            sub="Who got called on, praised for thinking, redirected, and the hardest work."
+            open={patternTallyOpen}
+            onToggle={() => setPatternTallyOpen((v) => !v)}
+            marginBottom="24px"
+          >
+            <PatternTallyCard
+              tally={patternTally}
+              onChange={(next) => { setPatternTally(next); setSaveSuccess(false); setSaveError(null); }}
+            />
+          </CollapsibleSection>
+        )}
 
         {/* ── Domain Notes ───────────────────────────────────────────────────── */}
         <CollapsibleSection
