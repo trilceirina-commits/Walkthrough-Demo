@@ -373,7 +373,13 @@ h1, h2 {
 .wt-card-grid { gap: 4px 16px; }
 .wt-span-all,
 .wt-field-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.wt-option-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+
+/* Helper text above a field reserves two lines so side-by-side inputs line up */
+.wt-field-grid .wt-help { min-height: calc(0.76rem * 1.5 * 2); }
 @media (max-width: 760px) {
+  .wt-field-grid .wt-help { min-height: 0; }
+  .wt-option-row { grid-template-columns: minmax(0, 1fr); }
   .wt-field-grid,
   .wt-card-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -285,6 +285,9 @@ export default function WalkthroughSetup() {
           <SectionCard label="Observation Context">
             <div>
               <FieldLabel required>Visit Length</FieldLabel>
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                A quick walk is 10 to 15 minutes. A full observation stays longer and adds look-fors.
+              </p>
               <select value={form.length} onChange={(e) => setField("length", e.target.value)} style={selectStyle()}>
                 <option value="">Select a length…</option>
                 {LENGTH_OPTIONS.map((o) => (
@@ -305,6 +308,9 @@ export default function WalkthroughSetup() {
 
             <div>
               <FieldLabel required>School</FieldLabel>
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                The school or setting you're visiting. School level fills in on its own.
+              </p>
               <select value={form.school} onChange={(e) => handleSchoolChange(e.target.value)} style={selectStyle()}>
                 <option value="">Select a school or context…</option>
                 {SCHOOLS.map((school) => (
@@ -315,6 +321,9 @@ export default function WalkthroughSetup() {
 
             <div>
               <FieldLabel required>Teacher Identifier</FieldLabel>
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                Initials, a teacher code, or another local identifier. No student names or identifying details.
+              </p>
               <input
                 type="text"
                 value={form.teacherIdentifier}
@@ -323,25 +332,19 @@ export default function WalkthroughSetup() {
                 style={inputStyle()}
                 autoComplete="off"
               />
-              <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
-                Use initials, a teacher code, or another local identifier. Do not include student names or other identifying information.
-              </p>
             </div>
 
             <div>
               <FieldLabel required>Focus Area</FieldLabel>
-              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
-                Choose the one area you'll look closely at during this visit. The look-fors, watch-fors, and reflection on the capture screen come from this area.
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                {form.focusArea
+                  ? FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description
+                  : "The one area you'll look closely at. The capture screen's look-fors and reflection come from it."}
               </p>
               <select value={form.focusArea} onChange={(e) => setField("focusArea", e.target.value)} style={selectStyle(!form.focusArea && !!error)}>
                 <option value="">Select a focus area…</option>
                 {FOCUS_AREA_OPTIONS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
               </select>
-              {form.focusArea && (
-                <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
-                  {FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description}
-                </p>
-              )}
             </div>
           </SectionCard>
 
@@ -387,7 +390,7 @@ export default function WalkthroughSetup() {
           <SectionCard label="Instructional Framework Focus">
 
             {/* ── How to choose your focus (collapsible) ───────────────────── */}
-            <div style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", overflow: "hidden" }}>
+            <div className="wt-span-all" style={{ backgroundColor: "#eef5ee", border: "1px solid #c4d9c4", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", overflow: "hidden" }}>
               <button
                 type="button"
                 onClick={() => setShowFocusGuide((v) => !v)}
@@ -508,7 +511,7 @@ export default function WalkthroughSetup() {
               <p style={{ fontSize: "0.8rem", color: TEXT_MID, margin: "0 0 12px", lineHeight: 1.6 }}>
                 Select one optional lens to deepen the walkthrough. The lens adds focused prompts; it does not replace the district's full implementation tools for that initiative.
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <div className="wt-option-row">
                 {(BIG_ROCK_LENS_OPTIONS as BigRockLensOption[]).map((opt) => {
                   const isNowAvailable = true;
                   const isDisabled = !!opt.disabled;
@@ -583,7 +586,7 @@ export default function WalkthroughSetup() {
             </button>
 
             {showOptional && (
-              <div style={{ padding: "0 18px 20px", borderTop: `1px solid ${BORDER}`, paddingTop: "16px", display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div className="wt-field-grid" style={{ padding: "0 18px 20px", borderTop: `1px solid ${BORDER}`, paddingTop: "16px" }}>
                 <div>
                   <FieldLabel>School Level</FieldLabel>
                   <select value={form.schoolLevel} onChange={(e) => setField("schoolLevel", e.target.value)} style={selectStyle()}>

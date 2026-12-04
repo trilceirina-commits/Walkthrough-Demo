@@ -159,21 +159,24 @@ export default function WalkthroughSessionNew() {
           <SectionCard label="Session Context">
             <div>
               <FieldLabel required>Session Title</FieldLabel>
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                A name that tells observers the purpose and context.
+              </p>
               <input
                 type="text"
                 value={form.title}
                 onChange={(e) => setField("title", e.target.value)}
-                placeholder="e.g. Spring Learning Walk — Environment Focus"
+                placeholder="e.g. Spring Learning Walk, Environment Focus"
                 style={inputStyle()}
                 autoComplete="off"
               />
-              <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
-                Use a name that helps observers understand the purpose and context.
-              </p>
             </div>
 
             <div>
               <FieldLabel>School</FieldLabel>
+              <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                Optional. Leave blank for a walk across schools.
+              </p>
               <select value={form.school} onChange={(e) => setField("school", e.target.value)} style={selectStyle()}>
                 <option value="">Select a school or context…</option>
                 {SCHOOLS.map(({ name: s }) => <option key={s} value={s}>{s}</option>)}
@@ -193,8 +196,8 @@ export default function WalkthroughSessionNew() {
           <SectionCard label="Instructional Framework Focus">
             <div>
               <FieldLabel required>Framework Area</FieldLabel>
-              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
-                Choose the Instructional Framework area that anchors this session.
+<p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                The Instructional Framework area that anchors this session.
               </p>
               <select value={form.frameworkDomain} onChange={(e) => setField("frameworkDomain", e.target.value)} style={selectStyle(!form.frameworkDomain && !!error)}>
                 <option value="">Select a framework area…</option>
@@ -204,18 +207,15 @@ export default function WalkthroughSessionNew() {
 
             <div>
               <FieldLabel required>Focus Area</FieldLabel>
-              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
-                Choose the one area you'll look closely at across this session's visits. The look-fors, watch-fors, and reflection on the capture screen come from this area.
+<p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                {form.focusArea
+                  ? FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description
+                  : "The one area every observer looks closely at during this session."}
               </p>
               <select value={form.focusArea} onChange={(e) => setField("focusArea", e.target.value)} style={selectStyle(!form.focusArea && !!error)}>
                 <option value="">Select a focus area…</option>
                 {FOCUS_AREA_OPTIONS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
               </select>
-              {form.focusArea && (
-                <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
-                  {FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description}
-                </p>
-              )}
             </div>
 
             {/* District Priority Lens */}
@@ -224,7 +224,7 @@ export default function WalkthroughSessionNew() {
               <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 10px", lineHeight: 1.5 }}>
                 Select one optional lens to add focused prompts to each observer's capture screen.
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <div className="wt-option-row">
                 {(BIG_ROCK_LENS_OPTIONS as BigRockLensOption[]).map((opt) => (
                   <label
                     key={opt.value}
