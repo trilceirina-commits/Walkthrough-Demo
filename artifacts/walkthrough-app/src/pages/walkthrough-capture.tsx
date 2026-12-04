@@ -1673,7 +1673,7 @@ export default function WalkthroughCapture() {
           )}
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
-              label="Instructional Framework Area"
+              label="Framework Category"
               value={selectedFrameworkArea?.label ?? "Not selected"}
             />
           </div>
