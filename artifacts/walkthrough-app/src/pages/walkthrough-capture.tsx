@@ -1663,12 +1663,14 @@ export default function WalkthroughCapture() {
 
           <div style={{ gridColumn: "1 / -1", height: "1px", backgroundColor: BORDER }} />
 
-          <div style={{ gridColumn: "1 / -1" }}>
-            <LensSummaryItem
-              label={frameworkMode && organizeBy === "framework" ? "Look-fors drawn from" : multiArea ? "Focus Areas" : "Focus Area"}
-              value={focusTitle}
-            />
-          </div>
+          {organizeBy !== "framework" && (
+            <div style={{ gridColumn: "1 / -1" }}>
+              <LensSummaryItem
+                label={multiArea ? "Focus Areas" : "Focus Area"}
+                value={focusTitle}
+              />
+            </div>
+          )}
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
               label="Instructional Framework Area"
