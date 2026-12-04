@@ -1,566 +1,159 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { SIX_AREAS } from "@workspace/walkthrough-lenses";
-import { Plus, ClipboardList, BookOpen, Eye, Sparkles, Users, Printer, Upload } from "lucide-react";
+import { Plus, ArrowRight } from "lucide-react";
+import { LENGTH_LABEL, walkthroughFocusTitle } from "../data/walkthrough-content";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
-const BLUE_NAV    = "#2f4f2f";
-const BLUE_HERO   = "#3a6e3a";
-const BORDER      = "#ddd8ce";
-const TEXT_DARK   = "#1a1a1a";
-const TEXT_MID    = "#5a4e3a";
-const TEXT_LIGHT  = "#a39b8f";
-const GREEN       = "#3a6e3a";
-const GREEN_BG    = "#eef5ee";
-const GREEN_BORDER = "#c4d9c4";
-const PURPLE      = "#b85c38";
-const PURPLE_BG   = "#faf3ef";
-const AMBER       = "#b45309";
-const AMBER_BG    = "#fdf8ec";
+const NAVY      = "#2f4f2f";
+const SAGE      = "#3a6e3a";
+const SAGE_BG   = "#eef5ee";
+const BORDER    = "#ddd8ce";
+const TEXT_DARK = "#1a1a1a";
+const TEXT_MID  = "#5a4e3a";
 
-// ─── Domain overview list ─────────────────────────────────────────────────────
-const DOMAINS = SIX_AREAS.map((area) => ({ n: area.number, label: area.title }));
+type RecentRow = {
+  id: number;
+  status: string;
+  length: string;
+  focusDomain: string;
+  school: string | null;
+  teacherIdentifier: string | null;
+  createdAt: string;
+  walkthroughPayload?: Record<string, unknown> | null;
+};
 
-const SECONDARY_PATHS = [
+// Everything else on the old landing page now lives where people look for it:
+// My walkthroughs and Group sessions are in the top menu, How This Works is on
+// the capture page, and the six focus areas are in the evidence guides.
+const MORE_TOOLS: { title: string; description: string; links: { label: string; href: string }[] }[] = [
   {
-    title: "Quick Walkthrough Analysis",
-    description:
-      "Enter what you saw and heard, and get an access-and-opportunity-centered analysis back. No setup required.",
-    href: "/walkthrough-companion",
-    cta: "Open Quick Analysis",
-    icon: Sparkles,
-    accent: BLUE_HERO,
-    bg: "#eef5ee",
-    disabled: false,
+    title: "Quick analysis",
+    description: "Paste what you saw and heard and get an analysis back, with no setup.",
+    links: [{ label: "Open", href: "/walkthrough-companion" }],
   },
   {
-    title: "My Walkthroughs",
-    description:
-      "Review saved walkthroughs, open details in a dedicated page, generate observer reflections, and prepare coaching conversations.",
-    href: "/walkthrough-reflections",
-    cta: "View My Walkthroughs",
-    icon: ClipboardList,
-    accent: PURPLE,
-    bg: PURPLE_BG,
-    disabled: false,
+    title: "Paper packets",
+    description: "Print a blank packet for a walk without a device, then upload it when you're back.",
+    links: [
+      { label: "Print", href: "/walkthrough-print-packet-preview" },
+      { label: "Upload", href: "/walkthrough-packet-upload" },
+    ],
   },
   {
-    title: "Group Walkthrough Sessions",
-    description:
-      "Create a shared learning walk, invite multiple observers to collect aligned evidence, and review patterns across submitted walkthroughs.",
-    href: "/walkthrough-sessions",
-    cta: "View Sessions",
-    icon: Users,
-    accent: "#5a4e3a",
-    bg: "#ede8df",
-    disabled: false,
-  },
-  {
-    title: "Walkthrough Evidence Guides",
-    description:
-      "Preview the non-evaluative look-fors, evidence examples, and watch-fors for each of the six areas and each observation setting.",
-    href: "/walkthrough-evidence-guides",
-    cta: "Open Evidence Guides",
-    icon: BookOpen,
-    accent: GREEN,
-    bg: GREEN_BG,
-    disabled: false,
-  },
-  {
-    title: "Walkthrough Developmental Rubrics",
-    description:
-      "Coming soon: developmental rubrics for each of the six areas, for observers and for teachers planning their own next steps.",
-    href: "/walkthrough-rubrics",
-    cta: "Coming Soon",
-    icon: BookOpen,
-    accent: PURPLE,
-    bg: PURPLE_BG,
-    disabled: true,
-  },
-  {
-    title: "Upload Paper Packet",
-    description:
-      "Upload a completed paper walkthrough packet or paste transcribed notes. AI will organize the packet into reviewable sections before you copy anything into a walkthrough record.",
-    href: "/walkthrough-packet-upload",
-    cta: "Upload Packet",
-    icon: Upload,
-    accent: BLUE_HERO,
-    bg: "#eef5ee",
-    disabled: false,
-  },
-  {
-    title: "Printable Walkthrough Packets",
-    description:
-      "Preview the paper packet format here, or open a saved walkthrough and select Print Packet to generate a packet from that record.",
-    href: "/walkthrough-print-packet-preview",
-    cta: "Preview Packet Format",
-    icon: Printer,
-    accent: TEXT_LIGHT,
-    bg: "#ede8df",
-    disabled: false,
+    title: "Evidence guides",
+    description: "The six focus areas, their look-fors, and examples of what each can look like.",
+    links: [{ label: "Open", href: "/walkthrough-evidence-guides" }],
   },
 ];
 
-const STEPS = [
-  {
-    title: "Set the focus",
-    text: "Choose the walkthrough mode, visit length, school context, framework area, and optional district priority lens to anchor your observation.",
-  },
-  {
-    title: "Capture evidence",
-    text: "Mark indicators as affirmed or watch-for, add brief evidence notes, and name patterns connected to adult-designed learning conditions.",
-  },
-  {
-    title: "Reflect and prepare",
-    text: "Submit the walkthrough when ready, then generate an observer reflection or coaching guide grounded in the evidence you captured.",
-  },
-];
-
-function SecondaryCard({
-  path,
-}: {
-  path: {
-    title: string;
-    description: string;
-    href: string;
-    cta: string;
-    icon: typeof Plus;
-    accent: string;
-    bg: string;
-    disabled: boolean;
-  };
-}) {
-  const Icon = path.icon;
-
-  return (
-    <div
-      style={{
-        backgroundColor: path.disabled ? "#fafbfc" : "#fff",
-        border: `1px solid ${BORDER}`,
-        borderTop: `4px solid ${path.accent}`,
-        borderRadius: "12px",
-        padding: "24px 26px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        minHeight: "240px",
-        opacity: path.disabled ? 0.75 : 1,
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-        <div
-          style={{
-            width: "42px",
-            height: "42px",
-            borderRadius: "10px",
-            backgroundColor: path.bg,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
-        >
-          <Icon size={19} style={{ color: path.accent }} />
-        </div>
-        <div>
-          <h2 style={{ fontSize: "1rem", fontWeight: 700, color: path.disabled ? TEXT_MID : BLUE_NAV, margin: "0 0 7px", lineHeight: 1.35 }}>
-            {path.title}
-          </h2>
-          <p style={{ fontSize: "0.84rem", color: TEXT_MID, margin: 0, lineHeight: 1.65 }}>
-            {path.description}
-          </p>
-        </div>
-      </div>
-
-      <div style={{ marginTop: "auto", paddingLeft: "54px" }}>
-        {path.disabled ? (
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              backgroundColor: "#ede8df",
-              color: TEXT_LIGHT,
-              fontWeight: 700,
-              fontSize: "0.86rem",
-              padding: "10px 18px",
-              borderRadius: "7px",
-              border: `2px solid ${BORDER}`,
-              letterSpacing: "0.01em",
-              cursor: "not-allowed",
-            }}
-          >
-            {path.cta}
-          </span>
-        ) : (
-          <Link
-            href={path.href}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              backgroundColor: "#fff",
-              color: path.accent,
-              fontWeight: 700,
-              fontSize: "0.86rem",
-              padding: "10px 18px",
-              borderRadius: "7px",
-              textDecoration: "none",
-              border: `2px solid ${path.accent}`,
-              letterSpacing: "0.01em",
-            }}
-          >
-            {path.cta}
-          </Link>
-        )}
-      </div>
-    </div>
-  );
+function formatDate(value: string): string {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
 export default function WalkthroughTool() {
+  const [recent, setRecent] = useState<RecentRow[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/walkthroughs")
+      .then((res) => (res.ok ? res.json() : []))
+      .then((rows: RecentRow[]) => {
+        if (cancelled) return;
+        const sorted = [...(Array.isArray(rows) ? rows : [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        setRecent(sorted.slice(0, 3));
+      })
+      .catch(() => { if (!cancelled) setRecent([]); });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
-    <div
-      style={{
-        background: "#fdfaf5",
-        minHeight: "100%",
-        fontFamily: "'DM Sans', Arial, sans-serif",
-        overflowX: "hidden",
-      }}
-    >
-      {/* ── Page header ───────────────────────────────────────────────────── */}
-      <div
-        style={{
-          backgroundColor: "#fff",
-          borderBottom: `3px solid ${BLUE_HERO}`,
-          padding: "24px clamp(16px, 5vw, 48px)",
-        }}
-      >
-        <div style={{ maxWidth: "980px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
-            Instructional Framework Walkthroughs
-          </p>
-          <h1
-            style={{
-              fontFamily: "'DM Serif Display', serif",
-              color: BLUE_NAV,
-              fontSize: "clamp(1.45rem, 3vw, 2rem)",
-              fontWeight: 400,
-              margin: 0,
-              lineHeight: 1.2,
-            }}
-          >
-            Instructional Framework Walkthroughs
-          </h1>
-          <p style={{ color: "#6b6560", fontSize: "0.9rem", marginTop: "8px", marginBottom: 0, lineHeight: 1.7, maxWidth: "720px" }}>
-            Gather evidence and reflect on student experience within the Instructional Framework, with access and opportunity at the center, and identify next moves aligned to district priorities.
-          </p>
-        </div>
-      </div>
+    <div style={{ minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif", overflowX: "hidden" }}>
+      <div style={{ maxWidth: "880px", margin: "0 auto", padding: "40px clamp(16px, 5vw, 48px) 56px", boxSizing: "border-box" }}>
 
-      {/* ── Main content ──────────────────────────────────────────────────── */}
-      <div
-        style={{
-          maxWidth: "980px",
-          margin: "0 auto",
-          padding: "32px clamp(16px, 5vw, 48px)",
-          boxSizing: "border-box",
-        }}
-      >
-        {/* Non-evaluative framing */}
-        <div
+        {/* ── Header ─────────────────────────────────────────────────────── */}
+        <h1 style={{ fontFamily: "'DM Serif Display', serif", color: NAVY, fontSize: "clamp(1.6rem, 3.4vw, 2.2rem)", fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
+          Classroom Walkthroughs
+        </h1>
+        <p style={{ color: TEXT_MID, fontSize: "0.95rem", margin: "10px 0 28px", lineHeight: 1.65, maxWidth: "640px" }}>
+          A coaching tool, not an evaluation. Notice what students are getting access to, write down what you see and hear, and bring questions to the conversation.
+        </p>
+
+        {/* ── Start ──────────────────────────────────────────────────────── */}
+        <Link
+          href="/walkthrough-tool/new"
           style={{
-            backgroundColor: GREEN_BG,
-            border: `1px solid ${GREEN_BORDER}`,
-            borderLeft: `4px solid ${GREEN}`,
-            borderRadius: "10px",
-            padding: "15px 18px",
-            marginBottom: "24px",
-            fontSize: "0.84rem",
-            color: GREEN,
-            lineHeight: 1.7,
+            display: "flex", alignItems: "center", gap: 18, textDecoration: "none",
+            background: "#fff", border: `1px solid #c4d9c4`, borderLeft: `6px solid ${SAGE}`,
+            borderRadius: 14, padding: "24px 28px", marginBottom: 32,
           }}
         >
-          <strong>This is a learning and coaching tool, not an evaluation tool.</strong>{" "}
-          Use it to notice patterns in task design, student talk, participation, belonging, access, and rigor. Evidence should be grounded in what you directly observed or heard, and framed around adult-designed learning conditions.
-        </div>
-
-        {/* ── Primary action: Start a Walkthrough ──────────────────────────── */}
-        <div
-          style={{
-            backgroundColor: "#fff",
-            border: `1px solid #c4d9c4`,
-            borderLeft: `6px solid ${BLUE_HERO}`,
-            borderRadius: "14px",
-            padding: "28px 32px",
-            marginBottom: "36px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "18px", flexWrap: "wrap" }}>
-            <div
-              style={{
-                width: "52px",
-                height: "52px",
-                borderRadius: "12px",
-                backgroundColor: "#eef5ee",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <Plus size={24} style={{ color: BLUE_HERO }} />
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ margin: "0 0 3px", color: BLUE_HERO, fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.09em", textTransform: "uppercase" }}>
-                Start here
-              </p>
-              <h2 style={{ margin: "0 0 10px", color: BLUE_NAV, fontSize: "1.2rem", fontWeight: 800, lineHeight: 1.3 }}>
-                Start a Walkthrough
-              </h2>
-              <p style={{ margin: "0 0 20px", color: TEXT_MID, fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "580px" }}>
-                Pick a framework category and go. A quick walk gives you six look-fors, one from each focus area, and a full observation gives you the whole set.
-              </p>
-              <Link
-                href="/walkthrough-tool/new"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  backgroundColor: BLUE_HERO,
-                  color: "#fff",
-                  fontWeight: 700,
-                  fontSize: "0.92rem",
-                  padding: "12px 24px",
-                  borderRadius: "8px",
-                  textDecoration: "none",
-                  letterSpacing: "0.01em",
-                }}
-              >
-                Start New Walkthrough
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Secondary paths ────────────────────────────────────────────── */}
-        <div style={{ marginBottom: "28px" }}>
-          <div style={{ marginBottom: "14px" }}>
-            <p style={{ margin: "0 0 5px", color: TEXT_MID, fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Other tools
-            </p>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
-            {SECONDARY_PATHS.map((path) => (
-              <SecondaryCard key={path.href + path.title} path={path} />
-            ))}
-          </div>
-        </div>
-
-        {/* How this works */}
-        <div
-          style={{
-            backgroundColor: "#fff",
-            border: `1px solid ${BORDER}`,
-            borderRadius: "12px",
-            overflow: "hidden",
-            marginBottom: "28px",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "#f5f2ec",
-              borderBottom: `1px solid ${BORDER}`,
-              padding: "14px 22px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            <BookOpen size={14} style={{ color: BLUE_HERO }} />
-            <span style={{ fontWeight: 800, fontSize: "0.76rem", color: BLUE_NAV, textTransform: "uppercase", letterSpacing: "0.07em" }}>
-              How the walkthrough flow works
+          <span style={{ width: 52, height: 52, borderRadius: 12, background: SAGE_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Plus size={26} style={{ color: SAGE }} />
+          </span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: "block", fontFamily: "'DM Serif Display', serif", fontSize: "1.35rem", color: NAVY }}>Start a walkthrough</span>
+            <span style={{ display: "block", color: TEXT_MID, fontSize: "0.88rem", lineHeight: 1.6, marginTop: 4 }}>
+              Pick a framework category and go. A quick walk gives you six look-fors, one from each focus area.
             </span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0", borderBottom: `1px solid ${BORDER}` }}>
-            {STEPS.map((step, index) => (
-              <div
-                key={step.title}
-                style={{
-                  padding: "20px 22px",
-                  borderRight: index < STEPS.length - 1 ? `1px solid ${BORDER}` : "none",
-                }}
-              >
-                <div
-                  style={{
-                    width: "30px",
-                    height: "30px",
-                    borderRadius: "50%",
-                    backgroundColor: BLUE_HERO,
-                    color: "#fff",
-                    fontSize: "0.78rem",
-                    fontWeight: 800,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: "10px",
-                  }}
-                >
-                  {index + 1}
+          </span>
+          <ArrowRight size={22} style={{ color: SAGE, flexShrink: 0 }} />
+        </Link>
+
+        {/* ── Pick up where you left off ─────────────────────────────────── */}
+        {recent && recent.length > 0 && (
+          <section style={{ marginBottom: 36 }}>
+            <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10 }}>
+              <h2 style={{ margin: 0, fontSize: "1.1rem", color: NAVY }}>Pick up where you left off</h2>
+              <Link href="/walkthrough-reflections" style={{ color: SAGE, fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>See all</Link>
+            </div>
+            <div style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: 12, overflow: "hidden" }}>
+              {recent.map((row, i) => {
+                const isDraft = row.status === "draft";
+                const meta = [LENGTH_LABEL[row.length]?.replace(/\s*\(.*\)$/, ""), row.school, row.teacherIdentifier ? `Teacher: ${row.teacherIdentifier}` : null, formatDate(row.createdAt)].filter(Boolean).join(" · ");
+                return (
+                  <div key={row.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", borderTop: i ? `1px solid ${BORDER}` : "none", flexWrap: "wrap" }}>
+                    <div style={{ flex: 1, minWidth: 200 }}>
+                      <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.92rem" }}>
+                        {walkthroughFocusTitle(row.focusDomain, row.walkthroughPayload)}
+                        <span style={{ marginLeft: 8, fontSize: "0.7rem", fontWeight: 700, color: isDraft ? "#8a6e20" : SAGE, background: isDraft ? "#fdf8ec" : SAGE_BG, borderRadius: 999, padding: "2px 8px", verticalAlign: "middle" }}>
+                          {isDraft ? "Draft" : "Submitted"}
+                        </span>
+                      </div>
+                      <div style={{ color: TEXT_MID, fontSize: "0.8rem", marginTop: 3 }}>{meta}</div>
+                    </div>
+                    <Link
+                      href={isDraft ? `/walkthrough-tool/${row.id}/capture` : `/walkthroughs/${row.id}/reflection`}
+                      style={{ color: isDraft ? "#fff" : SAGE, background: isDraft ? SAGE : "transparent", border: `1px solid ${isDraft ? SAGE : BORDER}`, borderRadius: 8, padding: "8px 14px", fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}
+                    >
+                      {isDraft ? "Continue" : "View"}
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* ── More tools ─────────────────────────────────────────────────── */}
+        <section>
+          <h2 style={{ margin: "0 0 10px", fontSize: "1.1rem", color: NAVY }}>More tools</h2>
+          <div className="wt-option-row">
+            {MORE_TOOLS.map((tool) => (
+              <div key={tool.title} style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: 12, padding: "16px 18px" }}>
+                <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.92rem" }}>{tool.title}</div>
+                <p style={{ color: TEXT_MID, fontSize: "0.8rem", lineHeight: 1.55, margin: "4px 0 10px" }}>{tool.description}</p>
+                <div style={{ display: "flex", gap: 14 }}>
+                  {tool.links.map((link) => (
+                    <Link key={link.href} href={link.href} style={{ color: SAGE, fontSize: "0.84rem", fontWeight: 700, textDecoration: "none" }}>
+                      {link.label} →
+                    </Link>
+                  ))}
                 </div>
-                <h3 style={{ margin: "0 0 7px", color: TEXT_DARK, fontSize: "0.92rem", fontWeight: 800 }}>
-                  {step.title}
-                </h3>
-                <p style={{ margin: 0, color: TEXT_MID, fontSize: "0.8rem", lineHeight: 1.65 }}>
-                  {step.text}
-                </p>
               </div>
             ))}
           </div>
-          <div style={{ padding: "12px 22px", fontSize: "0.78rem", color: TEXT_MID, lineHeight: 1.6 }}>
-            Observer reflections and coaching guides are available after a walkthrough is submitted. Internal notes are excluded from AI output.
-          </div>
-        </div>
-
-        {/* Offline and print-ready workflow */}
-        <div
-          style={{
-            backgroundColor: "#fff",
-            border: `1px solid ${BORDER}`,
-            borderLeft: `4px solid ${AMBER}`,
-            borderRadius: "12px",
-            padding: "18px 22px",
-            marginBottom: "28px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-            <div
-              style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "10px",
-                backgroundColor: AMBER_BG,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <Printer size={17} style={{ color: AMBER }} />
-            </div>
-            <div>
-              <p
-                style={{
-                  margin: "0 0 5px",
-                  color: AMBER,
-                  fontSize: "0.72rem",
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                }}
-              >
-                Offline and print-ready workflow
-              </p>
-              <h2 style={{ margin: "0 0 8px", color: BLUE_NAV, fontSize: "1rem", fontWeight: 800 }}>
-                Use paper packets when wifi is weak or paper is easier in the moment
-              </h2>
-              <p style={{ margin: 0, color: TEXT_MID, fontSize: "0.84rem", lineHeight: 1.7 }}>
-                Preview the packet format from this page, or open a saved walkthrough and select <strong>Print Packet</strong> to generate a packet from that record. Group walkthrough sessions also include a <strong>Print Group Packet</strong> option for facilitator preparation and collective inquiry.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Domain overview */}
-        <div
-          style={{
-            backgroundColor: "#fff",
-            border: `1px solid ${BORDER}`,
-            borderRadius: "12px",
-            overflow: "hidden",
-            marginBottom: "24px",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "#f5f2ec",
-              borderBottom: `1px solid ${BORDER}`,
-              padding: "14px 24px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            <BookOpen size={14} style={{ color: BLUE_HERO }} />
-            <span style={{ fontWeight: 800, fontSize: "0.76rem", color: BLUE_NAV, textTransform: "uppercase", letterSpacing: "0.07em" }}>
-              The Six Focus Areas
-            </span>
-          </div>
-          <div style={{ padding: "4px 0" }}>
-            {DOMAINS.map((d, i) => (
-              <div
-                key={d.n}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "12px 24px",
-                  borderBottom: i < DOMAINS.length - 1 ? `1px solid ${BORDER}` : "none",
-                }}
-              >
-                <div
-                  style={{
-                    flexShrink: 0,
-                    width: "28px",
-                    height: "28px",
-                    borderRadius: "50%",
-                    backgroundColor: BLUE_HERO,
-                    color: "#fff",
-                    fontSize: "0.76rem",
-                    fontWeight: 800,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {d.n}
-                </div>
-                <span style={{ fontSize: "0.85rem", color: TEXT_DARK, lineHeight: 1.4 }}>
-                  {d.label}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div
-            style={{
-              backgroundColor: "#f5f2ec",
-              borderTop: `1px solid ${BORDER}`,
-              padding: "12px 24px",
-              fontSize: "0.76rem",
-              color: TEXT_MID,
-              lineHeight: 1.6,
-            }}
-          >
-            Each area has quick-walk and full-observation look-fors, and every look-for is also tagged to Planning, Instruction, Assessment, or Environment.
-          </div>
-        </div>
-
-        {/* Privacy notice */}
-        <div
-          style={{
-            backgroundColor: "#eef5ee",
-            border: "1px solid #c4d9c4",
-            borderLeft: `4px solid ${BLUE_HERO}`,
-            borderRadius: "8px",
-            padding: "12px 18px",
-            fontSize: "0.8rem",
-            color: BLUE_NAV,
-            lineHeight: 1.65,
-          }}
-        >
-          <Eye size={12} style={{ display: "inline", verticalAlign: "middle", marginRight: "5px" }} />
-          Submitted walkthroughs are stored and associated with your account. Internal notes are saved separately from the main walkthrough record. Do not enter student names, IEP details, discipline history, or other personally identifying student information.
-        </div>
+        </section>
       </div>
     </div>
   );
