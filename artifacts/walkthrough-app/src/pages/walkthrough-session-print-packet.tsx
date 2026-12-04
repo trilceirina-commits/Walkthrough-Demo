@@ -598,7 +598,7 @@ export default function WalkthroughSessionPrintPacket() {
                   <Field label="Created" value={formatDate(session.createdAt)} />
                   <Field label="Observation Type" value={labelFor(OBSERVATION_TYPE_OPTIONS, session.observationType)} />
                   <Field label="Instructional Framework Area" value={frameworkLabel(session.frameworkDomain)} />
-                  <Field label="Access and Opportunity Focus Domain" value={labelFor(DOMAIN_OPTIONS, session.equityFocusDomain)} />
+                  <Field label="Focus Area" value={labelFor(DOMAIN_OPTIONS, session.equityFocusDomain)} />
                   <Field label="Domain 5" value={session.pairedWithDomain5 ? "Paired" : "Not paired"} />
                   <Field label="District Priority Lens" value={labelFor(BIG_ROCK_LENS_OPTIONS, session.bigRockLens)} />
                   <Field label="Total Linked Walkthroughs" value={total} />

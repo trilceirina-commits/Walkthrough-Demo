@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { FOCUS_AREA_OPTIONS, focusAreaOrDefault } from "../data/walkthrough-focus";
 import { Link, useRoute } from "wouter";
 import { ArrowLeft, Printer } from "lucide-react";
 import { ObserverNotesSection } from "../components/walkthrough/observer-notes-section";
@@ -72,13 +73,9 @@ const LENGTH_LABELS: Record<string, string> = {
   long: "Long",
 };
 
-const DOMAIN_LABELS: Record<string, string> = {
-  domain_1_culture_belonging: "Domain 1: Classroom Culture and Belonging",
-  domain_2_rigorous_instruction: "Domain 2: Rigorous and Responsive Instruction",
-  domain_3_cognitive_ownership: "Domain 3: Student Cognitive Ownership and Voice",
-  domain_4_differentiation_access: "Domain 4: Differentiation, Access, and Responsive Supports",
-  domain_5_equity_explicit: "Domain 5: Equity-Explicit Look-Fors",
-};
+const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(
+  FOCUS_AREA_OPTIONS.map((a) => [a.key, `Focus Area ${a.label}`]),
+);
 
 const FRAMEWORK_LABELS: Record<string, string> = {
   planning: "Planning",
@@ -635,7 +632,7 @@ export default function WalkthroughPrintPacket() {
                   <Field label="Observation Type" value={labelFromMap(MODE_LABELS, detail.mode)} />
                   <Field label="Length" value={labelFromMap(LENGTH_LABELS, detail.length)} />
                   <Field label="Instructional Framework Area" value={labelFromMap(FRAMEWORK_LABELS, frameworkDomain)} />
-                  <Field label="Access and Opportunity Focus Domain" value={labelFromMap(DOMAIN_LABELS, detail.focusDomain)} />
+                  <Field label="Focus Area" value={labelFromMap(DOMAIN_LABELS, focusAreaOrDefault(detail.focusDomain))} />
                   <Field label="District Priority Lens" value={labelFromMap(BIG_ROCK_LABELS, detail.bigRockLens)} />
                   <Field label="Specific Focus" value={specificFocus || "—"} />
                 </div>

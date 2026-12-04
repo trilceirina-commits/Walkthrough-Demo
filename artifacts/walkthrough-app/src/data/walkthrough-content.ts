@@ -108,12 +108,12 @@ export const WATCH_FOR_EXAMPLES: Record<string, IndicatorExamples[]> = Object.fr
 
 export const DOMAIN_OPTIONS: OptionItem[] = SIX_AREA_DOMAINS.map((d) => ({
   value: d.key,
-  label: `Domain ${d.number}: ${d.title}`,
+  label: `Focus Area ${d.number}: ${d.title}`,
 }));
 
 export const MODE_LABEL: Record<string, string> = makeMap(MODE_OPTIONS);
 export const LENGTH_LABEL: Record<string, string> = makeMap(LENGTH_OPTIONS);
-export const DOMAIN_LABEL: Record<string, string> = makeMap(DOMAIN_OPTIONS);
+
 
 // ─── Registry ─────────────────────────────────────────────────────────────────
 
@@ -121,8 +121,31 @@ export const WALKTHROUGH_DOMAINS: Record<string, DomainContent> = Object.fromEnt
   SIX_AREA_DOMAINS.map((d) => [d.key, d]),
 );
 
+// Walkthroughs saved before the six focus areas used these keys. They map to
+// the closest area so older drafts still open.
+const LEGACY_FOCUS_KEYS: Record<string, string> = {
+  domain_1_culture_belonging: "area_5_joy_relationships",
+  domain_2_rigorous_instruction: "area_2_rigor_struggle",
+  domain_3_cognitive_ownership: "area_3_voice_coconstruction",
+  domain_4_differentiation_access: "area_2_rigor_struggle",
+  domain_5_equity_explicit: "area_6_rightful_presence",
+};
+
+export function resolveFocusAreaKey(key: string): string | undefined {
+  if (WALKTHROUGH_DOMAINS[key]) return key;
+  return LEGACY_FOCUS_KEYS[key];
+}
+
+export const DOMAIN_LABEL: Record<string, string> = {
+  ...makeMap(DOMAIN_OPTIONS),
+  ...Object.fromEntries(
+    Object.entries(LEGACY_FOCUS_KEYS).map(([oldKey, newKey]) => [oldKey, makeMap(DOMAIN_OPTIONS)[newKey]]),
+  ),
+};
+
 export function getDomainContent(key: string): DomainContent | undefined {
-  return WALKTHROUGH_DOMAINS[key];
+  const resolved = resolveFocusAreaKey(key);
+  return resolved ? WALKTHROUGH_DOMAINS[resolved] : undefined;
 }
 
 // ─── Indicator / watch-for item types ────────────────────────────────────────

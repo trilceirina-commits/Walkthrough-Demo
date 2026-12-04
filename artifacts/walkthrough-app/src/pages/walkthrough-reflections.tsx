@@ -412,7 +412,7 @@ function WalkthroughDetailPanel({
               <DetailRow label="Submitted"    value={detail.submittedAt ? formatDate(detail.submittedAt) : "—"} />
               <DetailRow label="Mode"         value={labelFor(MODE_LABEL, detail.mode)} />
               <DetailRow label="Length"       value={labelFor(LENGTH_LABEL, detail.length)} />
-              <DetailRow label="Access and Opportunity Focus Domain" value={labelFor(DOMAIN_LABEL, detail.focusDomain)} />
+              <DetailRow label="Focus Area" value={labelFor(DOMAIN_LABEL, detail.focusDomain)} />
               <DetailRow label="Domain 5 Paired" value={detail.pairedWithDomain5 ? "Yes — paired with Domain 5" : "No"} />
               {detail.bigRockLens && detail.bigRockLens !== "none" && (
                 <DetailRow label="Big Rock Lens" value={detail.bigRockLens.toUpperCase()} />

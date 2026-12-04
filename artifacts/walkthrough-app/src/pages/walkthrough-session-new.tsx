@@ -7,7 +7,7 @@ import {
   FRAMEWORK_AREAS,
   type BigRockLensOption,
 } from "../data/walkthrough-content";
-import { focusForFramework } from "../data/walkthrough-focus";
+import { FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
 import { SCHOOLS } from "../lib/schools";
 
 const BLUE_NAV    = "#1a3869";
@@ -75,13 +75,14 @@ type SessionForm = {
   title: string;
   school: string;
   observationType: string;
+  focusArea: string;
   frameworkDomain: string;
   bigRockLens: string;
   purposeNotes: string;
 };
 
 const EMPTY: SessionForm = {
-  title: "", school: "", observationType: "", frameworkDomain: "",
+  title: "", school: "", observationType: "", focusArea: "", frameworkDomain: "",
   bigRockLens: "none", purposeNotes: "",
 };
 
@@ -96,7 +97,7 @@ export default function WalkthroughSessionNew() {
     setError(null);
   }
 
-  const requiredMissing = !form.title.trim() || !form.frameworkDomain;
+  const requiredMissing = !form.title.trim() || !form.focusArea || !form.frameworkDomain;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -109,7 +110,7 @@ export default function WalkthroughSessionNew() {
         school: form.school || null,
         observationType: form.observationType || null,
         frameworkDomain: form.frameworkDomain,
-        equityFocusDomain: focusForFramework(form.frameworkDomain),
+        equityFocusDomain: form.focusArea,
         pairedWithDomain5: false,
         bigRockLens: form.bigRockLens,
         purposeNotes: form.purposeNotes.trim() || null,
@@ -199,6 +200,22 @@ export default function WalkthroughSessionNew() {
                 <option value="">Select a framework area…</option>
                 {FRAMEWORK_AREAS.map((d) => <option key={d.key} value={d.key}>{d.label}</option>)}
               </select>
+            </div>
+
+            <div>
+              <FieldLabel required>Focus Area</FieldLabel>
+              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                Choose the one area you'll look closely at across this session's visits. The look-fors, watch-fors, and reflection on the capture screen come from this area.
+              </p>
+              <select value={form.focusArea} onChange={(e) => setField("focusArea", e.target.value)} style={selectStyle(!form.focusArea && !!error)}>
+                <option value="">Select a focus area…</option>
+                {FOCUS_AREA_OPTIONS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
+              </select>
+              {form.focusArea && (
+                <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
+                  {FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description}
+                </p>
+              )}
             </div>
 
             {/* District Priority Lens */}

@@ -8,7 +8,7 @@ import {
   FRAMEWORK_AREAS,
   type BigRockLensOption,
 } from "../data/walkthrough-content";
-import { focusForFramework } from "../data/walkthrough-focus";
+import { FOCUS_AREA_OPTIONS, focusAreaOrDefault } from "../data/walkthrough-focus";
 import { SCHOOLS } from "../lib/schools";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
@@ -78,6 +78,7 @@ function SectionCard({ label, children }: { label: string; children: React.React
 type SetupForm = {
   mode: string;
   length: string;
+  focusArea: string;
   frameworkDomain: string;
   bigRockLens: string;
   school: string;
@@ -94,6 +95,7 @@ type SetupForm = {
 const INSTRUCTIONAL_WALK_DEFAULTS: SetupForm = {
   mode: "classroom_instruction",
   length: "",
+  focusArea: "",
   frameworkDomain: "instruction",
   bigRockLens: "none",
   school: "",
@@ -126,7 +128,7 @@ export default function WalkthroughSetup() {
     if (!sessionId) return;
     fetch(`/api/walkthrough-sessions/${sessionId}`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((session: { school?: string | null; observationType?: string | null; frameworkDomain?: string; bigRockLens?: string; status?: string; title?: string } | null) => {
+      .then((session: { school?: string | null; observationType?: string | null; frameworkDomain?: string; equityFocusDomain?: string | null; bigRockLens?: string; status?: string; title?: string } | null) => {
         if (!session) return;
         if (session.status === "closed") { setSessionClosed(true); setSessionTitle(session.title ?? null); return; }
         setSessionTitle(session.title ?? null);
@@ -135,6 +137,7 @@ export default function WalkthroughSetup() {
           school: session.school ?? prev.school,
           mode: session.observationType ?? prev.mode,
           frameworkDomain: session.frameworkDomain ?? prev.frameworkDomain,
+          focusArea: session.equityFocusDomain ? focusAreaOrDefault(session.equityFocusDomain) : prev.focusArea,
           bigRockLens: session.bigRockLens ?? prev.bigRockLens,
         }));
       })
@@ -173,7 +176,7 @@ export default function WalkthroughSetup() {
     form.mode !== INSTRUCTIONAL_WALK_DEFAULTS.mode &&
     form.frameworkDomain === INSTRUCTIONAL_WALK_DEFAULTS.frameworkDomain;
 
-  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || !form.frameworkDomain;
+  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || !form.focusArea || !form.frameworkDomain;
 
   async function handleBegin(e: React.FormEvent) {
     e.preventDefault();
@@ -193,7 +196,7 @@ export default function WalkthroughSetup() {
       const body = {
         mode:              form.mode,
         length:            form.length,
-        focusDomain:       focusForFramework(form.frameworkDomain),
+        focusDomain:       form.focusArea,
         pairedWithDomain5: false,
         school:            form.school,
         teacherIdentifier: form.teacherIdentifier,
@@ -271,7 +274,7 @@ export default function WalkthroughSetup() {
             <strong style={{ display: "block", marginBottom: "4px", fontSize: "0.85rem" }}>
               This is a learning and coaching tool, not an evaluation tool.
             </strong>
-            This walkthrough is set up for a classroom instructional walk. Add your visit length, school, and teacher identifier, then begin. Need a different focus, a non-classroom observation, or a district priority lens? Use Change setup.
+            This walkthrough is set up for a classroom instructional walk. Add your visit length, school, teacher identifier, and focus area, then begin. Need a different focus, a non-classroom observation, or a district priority lens? Use Change setup.
           </div>
           <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderLeft: `4px solid ${BLUE_HERO}`, borderRadius: "8px", padding: "11px 16px", marginBottom: "20px", fontSize: "0.8rem", color: BLUE_NAV, lineHeight: 1.6, display: "flex", gap: "10px", alignItems: "flex-start" }}>
             <Info size={13} style={{ flexShrink: 0, marginTop: "2px" }} />
@@ -323,6 +326,22 @@ export default function WalkthroughSetup() {
               <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
                 Use initials, a teacher code, or another local identifier. Do not include student names or other identifying information.
               </p>
+            </div>
+
+            <div>
+              <FieldLabel required>Focus Area</FieldLabel>
+              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
+                Choose the one area you'll look closely at during this visit. The look-fors, watch-fors, and reflection on the capture screen come from this area.
+              </p>
+              <select value={form.focusArea} onChange={(e) => setField("focusArea", e.target.value)} style={selectStyle(!form.focusArea && !!error)}>
+                <option value="">Select a focus area…</option>
+                {FOCUS_AREA_OPTIONS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
+              </select>
+              {form.focusArea && (
+                <p style={{ fontSize: "0.74rem", color: TEXT_MID, marginTop: "5px", lineHeight: 1.5 }}>
+                  {FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description}
+                </p>
+              )}
             </div>
           </SectionCard>
 

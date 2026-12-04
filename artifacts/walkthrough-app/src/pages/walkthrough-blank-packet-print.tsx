@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { focusAreaOrDefault } from "../data/walkthrough-focus";
 import { ArrowLeft, Printer } from "lucide-react";
 import {
   BIG_ROCK_LENS_OPTIONS,
@@ -84,14 +85,14 @@ function LookForBlock({
 export default function WalkthroughBlankPacketPrint() {
   const mode = getParam("mode", "classroom_instruction");
   const length = getParam("length", "quick_walk");
-  const focusDomain = getParam("focusDomain", "domain_2_rigorous_instruction");
+  const focusDomain = focusAreaOrDefault(getParam("focusDomain", ""));
   const frameworkDomain = getParam("frameworkDomain", "instruction");
   const schoolLevel = getParam("schoolLevel", "");
   const bigRockLens = getParam("bigRockLens", "none");
   const pairedWithDomain5 = getBoolParam("pairedWithDomain5");
 
-  const domain = WALKTHROUGH_DOMAINS[focusDomain] ?? WALKTHROUGH_DOMAINS.domain_2_rigorous_instruction;
-  const domain5 = WALKTHROUGH_DOMAINS.domain_5_equity_explicit;
+  const domain = WALKTHROUGH_DOMAINS[focusDomain];
+  const domain5 = WALKTHROUGH_DOMAINS.area_6_rightful_presence;
   const indicatorSetKey = getSelectableIndicatorSetKey(domain, frameworkDomain);
   const isInstructionSet = indicatorSetKey === INSTRUCTION_INDICATOR_SET_KEY;
   const isEnvironmentSet = indicatorSetKey === ENVIRONMENT_INDICATOR_SET_KEY;
@@ -134,7 +135,7 @@ export default function WalkthroughBlankPacketPrint() {
   }));
 
   const domain5IndicatorItems =
-    pairedWithDomain5 && focusDomain !== "domain_5_equity_explicit" && domain5
+    pairedWithDomain5 && focusDomain !== "area_6_rightful_presence" && domain5
       ? domain5.quickWalkIndicators.map((label, index) => ({
           label,
           microExample: INDICATOR_EXAMPLES[domain5.key]?.[index]?.examples?.[0],

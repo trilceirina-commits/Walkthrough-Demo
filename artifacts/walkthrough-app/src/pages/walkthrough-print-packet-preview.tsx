@@ -7,7 +7,7 @@ import {
   LENGTH_OPTIONS,
   OBSERVATION_TYPE_OPTIONS,
 } from "../data/walkthrough-content";
-import { focusForFramework } from "../data/walkthrough-focus";
+import { DEFAULT_FOCUS_AREA, FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
 
 const BLUE_NAV = "#1a3869";
 const BLUE_HERO = "#1d5296";
@@ -26,6 +26,7 @@ type BlankPacketSetup = {
   mode: string;
   length: string;
   schoolLevel: string;
+  focusArea: string;
   frameworkDomain: string;
   bigRockLens: string;
 };
@@ -34,6 +35,7 @@ const initialSetup: BlankPacketSetup = {
   mode: "classroom_instruction",
   length: "quick_walk",
   schoolLevel: "",
+  focusArea: DEFAULT_FOCUS_AREA,
   frameworkDomain: "instruction",
   bigRockLens: "none",
 };
@@ -116,7 +118,7 @@ export default function WalkthroughPrintPacketPreview() {
     params.set("mode", setup.mode);
     params.set("length", setup.length);
     params.set("frameworkDomain", setup.frameworkDomain);
-    params.set("focusDomain", focusForFramework(setup.frameworkDomain));
+    params.set("focusDomain", setup.focusArea);
     params.set("pairedWithDomain5", "false");
     params.set("bigRockLens", setup.bigRockLens);
     if (setup.schoolLevel) params.set("schoolLevel", setup.schoolLevel);
@@ -298,6 +300,21 @@ export default function WalkthroughPrintPacketPreview() {
                 <select value={setup.schoolLevel} onChange={(event) => setField("schoolLevel", event.target.value)} style={selectStyle()}>
                   {SCHOOL_LEVEL_OPTIONS.map((option) => (
                     <option key={option.value || "blank"} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <FieldLabel>Focus area</FieldLabel>
+                <select
+                  value={setup.focusArea}
+                  onChange={(event) => setField("focusArea", event.target.value)}
+                  style={selectStyle()}
+                >
+                  {FOCUS_AREA_OPTIONS.map((option) => (
+                    <option key={option.key} value={option.key}>
                       {option.label}
                     </option>
                   ))}

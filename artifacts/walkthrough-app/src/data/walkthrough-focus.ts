@@ -1,13 +1,17 @@
-// Stored equity-focus keys remain unchanged; observers select the framework area.
-const FOCUS_BY_FRAMEWORK: Record<string, string> = {
-  environment: "domain_1_culture_belonging",
-  planning: "domain_2_rigorous_instruction",
-  instruction: "domain_2_rigorous_instruction",
-  assessment: "domain_3_cognitive_ownership",
-};
+import { SIX_AREAS } from "@workspace/walkthrough-lenses";
+import { resolveFocusAreaKey } from "./walkthrough-content";
 
-export function focusForFramework(frameworkArea: string): string {
-  const focus = FOCUS_BY_FRAMEWORK[frameworkArea];
-  if (!focus) throw new Error(`No focus domain for framework area: ${frameworkArea}`);
-  return focus;
+/** The six focus areas, as options for setup forms. */
+export const FOCUS_AREA_OPTIONS = SIX_AREAS.map((area) => ({
+  key: area.key,
+  label: `${area.number}. ${area.title}`,
+  description: area.description,
+}));
+
+/** Used only when an older record or link has no usable focus area. */
+export const DEFAULT_FOCUS_AREA = "area_2_rigor_struggle";
+
+/** A stored or linked focus key, mapped to one of the six areas. */
+export function focusAreaOrDefault(key: string | null | undefined): string {
+  return resolveFocusAreaKey(key ?? "") ?? DEFAULT_FOCUS_AREA;
 }
