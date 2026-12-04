@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { focusAreaOrDefault } from "../data/walkthrough-focus";
+import { getFocusDomains } from "../data/walkthrough-content";
 import { ArrowLeft, Printer } from "lucide-react";
 import {
   BIG_ROCK_LENS_OPTIONS,
@@ -91,18 +92,11 @@ export default function WalkthroughBlankPacketPrint() {
   const bigRockLens = getParam("bigRockLens", "none");
   const pairedWithDomain5 = getBoolParam("pairedWithDomain5");
 
-  const domain = WALKTHROUGH_DOMAINS[focusDomain];
-  const domain5 = WALKTHROUGH_DOMAINS.area_6_rightful_presence;
-  const indicatorSetKey = getSelectableIndicatorSetKey(domain, frameworkDomain);
-  const isInstructionSet = indicatorSetKey === INSTRUCTION_INDICATOR_SET_KEY;
-  const isEnvironmentSet = indicatorSetKey === ENVIRONMENT_INDICATOR_SET_KEY;
-  const isAssessmentSet = indicatorSetKey === ASSESSMENT_INDICATOR_SET_KEY;
-  const isPlanningSet = indicatorSetKey === PLANNING_INDICATOR_SET_KEY;
-  const dedicatedIndicators = isInstructionSet
-    ? INSTRUCTION_INDICATORS
-    : isEnvironmentSet ? ENVIRONMENT_INDICATORS
-    : isAssessmentSet ? ASSESSMENT_INDICATORS
-    : isPlanningSet ? PLANNING_INDICATORS : null;
+  const domains = (() => {
+    const picked = getFocusDomains(getParam("focusDomain", ""));
+    return picked.length ? picked : [WALKTHROUGH_DOMAINS[focusDomain]];
+  })();
+  const multiArea = domains.length > 1;
 
   const framework = FRAMEWORK_AREAS.find((item) => item.key === frameworkDomain);
   const lensLabel = labelFromOptions(BIG_ROCK_LENS_OPTIONS, bigRockLens, "None");
@@ -112,35 +106,25 @@ export default function WalkthroughBlankPacketPrint() {
     MODE_LABEL[mode] ?? mode
   );
 
-  const quickIndicatorItems = dedicatedIndicators
-    ? dedicatedIndicators.map(({ label, examples }) => ({ label, microExample: examples.examples[0] }))
-    : domain.quickWalkIndicators.map((label, index) => ({
+  const areaSections = domains.map((area) => ({
+    area,
+    lookFors: [
+      ...area.quickWalkIndicators.map((label, index) => ({
         label,
-        microExample: INDICATOR_EXAMPLES[domain.key]?.[index]?.examples?.[0],
-      }));
-
-  const fullObservationItems =
-    length === "full_observation" && !dedicatedIndicators
-      ? domain.fullObservationAdds.map((label, index) => ({
-          label,
-          microExample: FULL_OBS_EXAMPLES[domain.key]?.[index]?.examples?.[0],
-        }))
-      : [];
-
-  const primaryIndicatorItems = [...quickIndicatorItems, ...fullObservationItems];
-
-  const watchForItems = domain.watchFors.map((label, index) => ({
-    label,
-    microExample: WATCH_FOR_EXAMPLES[domain.key]?.[index]?.examples?.[0],
+        microExample: INDICATOR_EXAMPLES[area.key]?.[index]?.examples?.[0],
+      })),
+      ...(length === "full_observation"
+        ? area.fullObservationAdds.map((label, index) => ({
+            label,
+            microExample: FULL_OBS_EXAMPLES[area.key]?.[index]?.examples?.[0],
+          }))
+        : []),
+    ],
+    watchFors: area.watchFors.map((label, index) => ({
+      label,
+      microExample: WATCH_FOR_EXAMPLES[area.key]?.[index]?.examples?.[0],
+    })),
   }));
-
-  const domain5IndicatorItems =
-    pairedWithDomain5 && focusDomain !== "area_6_rightful_presence" && domain5
-      ? domain5.quickWalkIndicators.map((label, index) => ({
-          label,
-          microExample: INDICATOR_EXAMPLES[domain5.key]?.[index]?.examples?.[0],
-        }))
-      : [];
 
   return (
     <div className="page-shell">
@@ -494,6 +478,7 @@ export default function WalkthroughBlankPacketPrint() {
               <Field label="Observation Type" value={observationTypeLabel} />
               <Field label="Visit Length" value={LENGTH_LABEL[length] ?? length} />
               <Field label="School Level" value={schoolLevel || "Write in"} />
+              <Field label={multiArea ? "Focus Areas" : "Focus Area"} value={domains.map((d) => `${d.number}. ${d.title}`).join("; ")} />
               <Field label="Framework Area" value={framework?.label ?? frameworkDomain} />
               <Field label="District Priority Lens" value={lensLabel} />
               <Field label="Grade / Subject / Course" blank />
@@ -524,57 +509,41 @@ export default function WalkthroughBlankPacketPrint() {
             </section>
           )}
 
-          <section className="section">
-            <h3 className="section-title">{domain.number ? `Domain ${domain.number}: ` : ""}{domain.title}</h3>
-            <p className="section-text">{domain.description}</p>
+          {areaSections.map(({ area, lookFors, watchFors }) => (
+            <div key={area.key}>
+              <section className="section">
+                <h3 className="section-title">Focus Area {area.number}: {area.title}</h3>
+                <p className="section-text">{area.description}</p>
+                {lookFors.map((indicator) => (
+                  <LookForBlock
+                    key={indicator.label}
+                    label={indicator.label}
+                    noteLabel="Affirmed evidence or watch-for notes"
+                    microExample={indicator.microExample}
+                    alignedCodes={getAlignedFrameworkCodes(indicator.label, frameworkDomain, area.key)}
+                  />
+                ))}
+              </section>
 
-            {primaryIndicatorItems.map((indicator) => (
-              <LookForBlock
-                key={indicator.label}
-                label={indicator.label}
-                noteLabel="Affirmed evidence or watch-for notes"
-                microExample={indicator.microExample}
-                alignedCodes={getAlignedFrameworkCodes(indicator.label, frameworkDomain, indicatorSetKey)}
-              />
-            ))}
-          </section>
-
-          {domain.watchFors.length > 0 && (
-            <section className="section">
-              <h3 className="section-title">Watch-Fors / Inquiry Flags</h3>
-              <p className="section-text">
-                Use these to notice where more evidence may be needed. Watch-fors are not judgments.
-              </p>
-              {watchForItems.map((watchFor) => (
-                <LookForBlock
-                  key={watchFor.label}
-                  label={watchFor.label}
-                  noteLabel="Follow-up evidence / inquiry note"
-                  microExample={watchFor.microExample}
-                  alignedCodes={getAlignedFrameworkCodes(watchFor.label, frameworkDomain, domain.key)}
-                />
-              ))}
-            </section>
-          )}
-
-          {domain5IndicatorItems.length > 0 && (
-            <section className="section">
-              <h3 className="section-title">Paired Section: Patterns Across Students</h3>
-              <p className="section-text">
-                Use this paired section to look at patterns across students: who had access, who was heard,
-                and who was noticed.
-              </p>
-              {domain5IndicatorItems.map((indicator) => (
-                <LookForBlock
-                  key={indicator.label}
-                  label={indicator.label}
-                  noteLabel="Access-and-opportunity evidence / inquiry note"
-                  microExample={indicator.microExample}
-                  alignedCodes={getAlignedFrameworkCodes(indicator.label, frameworkDomain, domain5.key)}
-                />
-              ))}
-            </section>
-          )}
+              {watchFors.length > 0 && (
+                <section className="section">
+                  <h3 className="section-title">Watch-Fors{multiArea ? `: ${area.title}` : ""}</h3>
+                  <p className="section-text">
+                    Use these to notice where more evidence may be needed. Watch-fors are not judgments.
+                  </p>
+                  {watchFors.map((watchFor) => (
+                    <LookForBlock
+                      key={watchFor.label}
+                      label={watchFor.label}
+                      noteLabel="Follow-up evidence / inquiry note"
+                      microExample={watchFor.microExample}
+                      alignedCodes={getAlignedFrameworkCodes(watchFor.label, frameworkDomain, area.key)}
+                    />
+                  ))}
+                </section>
+              )}
+            </div>
+          ))}
 
           <section className="section">
             <h3 className="section-title">Student Voice / Student Conversation Notes</h3>

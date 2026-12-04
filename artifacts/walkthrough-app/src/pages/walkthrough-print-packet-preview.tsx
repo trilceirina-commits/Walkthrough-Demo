@@ -7,7 +7,8 @@ import {
   LENGTH_OPTIONS,
   OBSERVATION_TYPE_OPTIONS,
 } from "../data/walkthrough-content";
-import { DEFAULT_FOCUS_AREA, FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
+import { DEFAULT_FOCUS_AREA } from "../data/walkthrough-focus";
+import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
 
 const BLUE_NAV = "#2f4f2f";
 const BLUE_HERO = "#3a6e3a";
@@ -26,7 +27,7 @@ type BlankPacketSetup = {
   mode: string;
   length: string;
   schoolLevel: string;
-  focusArea: string;
+  focusAreas: string[];
   frameworkDomain: string;
   bigRockLens: string;
 };
@@ -35,7 +36,7 @@ const initialSetup: BlankPacketSetup = {
   mode: "classroom_instruction",
   length: "quick_walk",
   schoolLevel: "",
-  focusArea: DEFAULT_FOCUS_AREA,
+  focusAreas: [DEFAULT_FOCUS_AREA],
   frameworkDomain: "instruction",
   bigRockLens: "none",
 };
@@ -118,7 +119,7 @@ export default function WalkthroughPrintPacketPreview() {
     params.set("mode", setup.mode);
     params.set("length", setup.length);
     params.set("frameworkDomain", setup.frameworkDomain);
-    params.set("focusDomain", setup.focusArea);
+    params.set("focusDomain", (setup.focusAreas.length ? setup.focusAreas : [DEFAULT_FOCUS_AREA]).join(","));
     params.set("pairedWithDomain5", "false");
     params.set("bigRockLens", setup.bigRockLens);
     if (setup.schoolLevel) params.set("schoolLevel", setup.schoolLevel);
@@ -306,19 +307,9 @@ export default function WalkthroughPrintPacketPreview() {
                 </select>
               </div>
 
-              <div>
-                <FieldLabel>Focus area</FieldLabel>
-                <select
-                  value={setup.focusArea}
-                  onChange={(event) => setField("focusArea", event.target.value)}
-                  style={selectStyle()}
-                >
-                  {FOCUS_AREA_OPTIONS.map((option) => (
-                    <option key={option.key} value={option.key}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+              <div style={{ gridColumn: "1 / -1" }}>
+                <FieldLabel>Focus areas</FieldLabel>
+                <FocusAreaPicker value={setup.focusAreas} onChange={(v) => setField("focusAreas", v)} />
               </div>
 
               <div>
