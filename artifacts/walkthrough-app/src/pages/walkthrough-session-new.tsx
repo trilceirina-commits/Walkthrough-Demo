@@ -7,7 +7,7 @@ import {
   FRAMEWORK_AREAS,
   type BigRockLensOption,
 } from "../data/walkthrough-content";
-import { FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
+import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
 import { SCHOOLS } from "../lib/schools";
 
 const BLUE_NAV    = "#2f4f2f";
@@ -75,14 +75,14 @@ type SessionForm = {
   title: string;
   school: string;
   observationType: string;
-  focusArea: string;
+  focusAreas: string[];
   frameworkDomain: string;
   bigRockLens: string;
   purposeNotes: string;
 };
 
 const EMPTY: SessionForm = {
-  title: "", school: "", observationType: "", focusArea: "", frameworkDomain: "",
+  title: "", school: "", observationType: "", focusAreas: [], frameworkDomain: "",
   bigRockLens: "none", purposeNotes: "",
 };
 
@@ -97,7 +97,7 @@ export default function WalkthroughSessionNew() {
     setError(null);
   }
 
-  const requiredMissing = !form.title.trim() || !form.focusArea || !form.frameworkDomain;
+  const requiredMissing = !form.title.trim() || form.focusAreas.length === 0 || !form.frameworkDomain;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -110,7 +110,7 @@ export default function WalkthroughSessionNew() {
         school: form.school || null,
         observationType: form.observationType || null,
         frameworkDomain: form.frameworkDomain,
-        equityFocusDomain: form.focusArea,
+        equityFocusDomain: form.focusAreas.join(","),
         pairedWithDomain5: false,
         bigRockLens: form.bigRockLens,
         purposeNotes: form.purposeNotes.trim() || null,
@@ -194,7 +194,7 @@ export default function WalkthroughSessionNew() {
 
           {/* ── Section 2: Instructional Focus ── */}
           <SectionCard label="Instructional Framework Focus">
-            <div>
+            <div className="wt-span-all">
               <FieldLabel required>Framework Area</FieldLabel>
 <p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
                 The Instructional Framework area that anchors this session.
@@ -205,17 +205,9 @@ export default function WalkthroughSessionNew() {
               </select>
             </div>
 
-            <div>
-              <FieldLabel required>Focus Area</FieldLabel>
-<p className="wt-help" style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 7px", lineHeight: 1.5 }}>
-                {form.focusArea
-                  ? FOCUS_AREA_OPTIONS.find((a) => a.key === form.focusArea)?.description
-                  : "The one area every observer looks closely at during this session."}
-              </p>
-              <select value={form.focusArea} onChange={(e) => setField("focusArea", e.target.value)} style={selectStyle(!form.focusArea && !!error)}>
-                <option value="">Select a focus area…</option>
-                {FOCUS_AREA_OPTIONS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
-              </select>
+            <div className="wt-span-all">
+              <FieldLabel required>Focus Areas</FieldLabel>
+              <FocusAreaPicker value={form.focusAreas} onChange={(v) => setField("focusAreas", v)} showError={!!error} />
             </div>
 
             {/* District Priority Lens */}

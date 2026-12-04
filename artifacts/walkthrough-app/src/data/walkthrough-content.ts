@@ -208,6 +208,43 @@ export function getWatchFors(domain: DomainContent): WatchForItem[] {
   }));
 }
 
+// ─── Multiple focus areas ───────────────────────────────────────────────────
+// A walkthrough can look at up to MAX_FOCUS_AREAS areas. They are stored
+// comma-separated in the same focus field, so single-area records still work.
+
+export const MAX_FOCUS_AREAS = 3;
+
+export function parseFocusAreas(value: string | null | undefined): string[] {
+  const keys = (value ?? "")
+    .split(",")
+    .map((k) => resolveFocusAreaKey(k.trim()))
+    .filter((k): k is string => !!k);
+  return [...new Set(keys)];
+}
+
+export function getFocusDomains(value: string | null | undefined): DomainContent[] {
+  return parseFocusAreas(value).map((k) => WALKTHROUGH_DOMAINS[k]).filter(Boolean);
+}
+
+export function focusAreasLabel(value: string | null | undefined): string {
+  const domains = getFocusDomains(value);
+  if (!domains.length) return value || "—";
+  return domains.map((d) => `${d.number}. ${d.title}`).join("; ");
+}
+
+export function getIndicatorsForAreas(domains: DomainContent[], length: string): IndicatorItem[] {
+  return domains.flatMap((d) => getIndicatorsForLength(d, length));
+}
+
+export function getWatchForsForAreas(domains: DomainContent[]): WatchForItem[] {
+  return domains.flatMap((d) => getWatchFors(d));
+}
+
+/** Items whose ids belong to this area (ids start with the area key). */
+export function itemsForArea<T extends { id: string }>(items: T[], areaKey: string): T[] {
+  return items.filter((item) => item.id.startsWith(`${areaKey}_`));
+}
+
 // ─── Observation types ────────────────────────────────────────────────────────
 
 export const OBSERVATION_TYPE_OPTIONS: OptionItem[] = [

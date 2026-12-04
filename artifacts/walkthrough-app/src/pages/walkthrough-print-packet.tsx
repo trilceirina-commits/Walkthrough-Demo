@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { focusAreasLabel } from "../data/walkthrough-content";
 import { FOCUS_AREA_OPTIONS, focusAreaOrDefault } from "../data/walkthrough-focus";
 import { Link, useRoute } from "wouter";
 import { ArrowLeft, Printer } from "lucide-react";
@@ -632,7 +633,7 @@ export default function WalkthroughPrintPacket() {
                   <Field label="Observation Type" value={labelFromMap(MODE_LABELS, detail.mode)} />
                   <Field label="Length" value={labelFromMap(LENGTH_LABELS, detail.length)} />
                   <Field label="Instructional Framework Area" value={labelFromMap(FRAMEWORK_LABELS, frameworkDomain)} />
-                  <Field label="Focus Area" value={labelFromMap(DOMAIN_LABELS, focusAreaOrDefault(detail.focusDomain))} />
+                  <Field label="Focus Area" value={focusAreasLabel(detail.focusDomain)} />
                   <Field label="District Priority Lens" value={labelFromMap(BIG_ROCK_LABELS, detail.bigRockLens)} />
                   <Field label="Specific Focus" value={specificFocus || "—"} />
                 </div>

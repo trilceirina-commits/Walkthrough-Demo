@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { focusAreasLabel } from "../data/walkthrough-content";
 import { Link, useParams } from "wouter";
 import { Loader2, AlertTriangle, Play, Users, CheckCircle2, Eye, LogOut, Lock, Unlock, X, Sparkles, Printer } from "lucide-react";
 import { CopyTextButton } from "../components/CopyTextButton";
@@ -746,7 +747,7 @@ export default function WalkthroughSessionDetail() {
                 <MetaRow label="Observation Type" value={labelFor(OBSERVATION_TYPE_OPTIONS, session.observationType) ?? session.observationType} />
               )}
               {session.equityFocusDomain && (
-                <MetaRow label="Access and Opportunity Focus" value={labelFor(DOMAIN_OPTIONS, session.equityFocusDomain) ?? session.equityFocusDomain} />
+                <MetaRow label="Access and Opportunity Focus" value={focusAreasLabel(session.equityFocusDomain) ?? session.equityFocusDomain} />
               )}
               <MetaRow label="Domain 5" value={session.pairedWithDomain5 ? "Paired" : "Not paired"} />
               {session.bigRockLens && session.bigRockLens !== "none" && (

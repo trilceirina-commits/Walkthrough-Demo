@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { focusAreasLabel } from "../data/walkthrough-content";
 import { useRoute, Link } from "wouter";
 import { CopyTextButton } from "../components/CopyTextButton";
 import { ObserverNotesSection } from "../components/walkthrough/observer-notes-section";
@@ -511,7 +512,7 @@ export default function WalkthroughDetail() {
             {detail.submittedAt && <DetailRow label="Submitted"    value={formatDate(detail.submittedAt)} />}
             <DetailRow label="Mode"          value={labelFor(MODE_LABEL, detail.mode)} />
             <DetailRow label="Length"        value={labelFor(LENGTH_LABEL, detail.length)} />
-            <DetailRow label="Focus Area"  value={labelFor(DOMAIN_LABEL, detail.focusDomain)} />
+            <DetailRow label="Focus Area"  value={focusAreasLabel(detail.focusDomain)} />
             {detail.pairedWithDomain5 && (
               <DetailRow label="Domain 5 Paired" value="Yes — paired with Domain 5" />
             )}

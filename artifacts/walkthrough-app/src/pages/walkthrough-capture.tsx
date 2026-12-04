@@ -31,6 +31,10 @@ import {
   CONTEXTUAL_WATCH_FOR_EXAMPLES,
   FRAMEWORK_AREAS,
   STUDENT_VOICE_QUESTIONS,
+  getFocusDomains,
+  getIndicatorsForAreas,
+  getWatchForsForAreas,
+  itemsForArea,
   DEVELOPMENTAL_REFLECTION_OPTIONS,
   type IndicatorItem,
   type WatchForItem,
@@ -746,6 +750,14 @@ function HowThisWorks({
 // Same toggle pattern as ObserverLens / FrameworkLookFors (parent-owned open state,
 // button header with chevron, body rendered only when open), styled with the
 // blue-bar uppercase section heading so list sections keep their existing look.
+function AreaSubheading({ number, title }: { number: number; title: string }) {
+  return (
+    <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "1.05rem", color: "#2f4f2f", margin: "14px 0 8px" }}>
+      {number}. {title}
+    </div>
+  );
+}
+
 function CollapsibleSection({
   title,
   sub,
@@ -1163,10 +1175,10 @@ export default function WalkthroughCapture() {
       const data = (await res.json()) as WalkthroughData;
       setWt(data);
 
-      const domain = getDomainContent(data.focusDomain);
-      if (domain) {
-        const indicators = getSelectableIndicators(domain, data.length, (data.walkthroughPayload?.frameworkDomain as string | undefined) ?? "");
-        const watchFors  = getWatchFors(domain);
+      const loadedDomains = getFocusDomains(data.focusDomain);
+      if (loadedDomains.length) {
+        const indicators = getIndicatorsForAreas(loadedDomains, data.length);
+        const watchFors  = getWatchForsForAreas(loadedDomains);
         const savedInds  = data.selectedIndicators ?? [];
         const savedWFs   = data.selectedWatchFors  ?? [];
 
@@ -1278,10 +1290,10 @@ export default function WalkthroughCapture() {
   // ── Build PATCH payload ─────────────────────────────────────────────────────
   function buildPayload(): { selectedIndicators: SavedIndicator[]; selectedWatchFors: SavedWatchFor[]; domainNotes: string; walkthroughPayload: Record<string, unknown> } | null {
     if (!wt) return null;
-    const domain = getDomainContent(wt.focusDomain);
-    if (!domain) return null;
-    const indicators = getSelectableIndicators(domain, wt.length, (wt.walkthroughPayload?.frameworkDomain as string | undefined) ?? "");
-    const watchFors  = getWatchFors(domain);
+    const payloadDomains = getFocusDomains(wt.focusDomain);
+    if (!payloadDomains.length) return null;
+    const indicators = getIndicatorsForAreas(payloadDomains, wt.length);
+    const watchFors  = getWatchForsForAreas(payloadDomains);
 
     const selectedIndicators: SavedIndicator[] = serializeIndicatorSelections(
       indicators.map((ind) => ({ ...ind, label: getContextualIndicatorLabel(ind.label, wt.mode) })),
@@ -1434,7 +1446,9 @@ export default function WalkthroughCapture() {
   }
 
   // ── Domain content ──────────────────────────────────────────────────────────
-  const domain = getDomainContent(wt.focusDomain);
+  const domains = getFocusDomains(wt.focusDomain);
+  const domain = domains[0];
+  const multiArea = domains.length > 1;
 
   // Unrecognised domain key — should not happen with current data
   if (!domain) {
@@ -1474,8 +1488,8 @@ export default function WalkthroughCapture() {
     : isEnvironmentSet ? ENVIRONMENT_INDICATORS
     : isAssessmentSet ? ASSESSMENT_INDICATORS
     : isPlanningSet ? PLANNING_INDICATORS : null;
-  const indicators   = getSelectableIndicators(domain, wt.length, frameworkArea);
-  const watchFors    = getWatchFors(domain);
+  const indicators   = getIndicatorsForAreas(domains, wt.length);
+  const watchFors    = getWatchForsForAreas(domains);
   const currentPriorityLensKey = getPriorityLensKey(wt.bigRockLens);
   const currentPriorityLensItems = currentPriorityLensKey ? (getPriorityLens(currentPriorityLensKey)?.items ?? []) : [];
   const isDomain5    = !!domain.equityDimensions?.length;
@@ -1487,7 +1501,9 @@ export default function WalkthroughCapture() {
   const observationTypeGuidance = getObservationTypeGuidance(wt.mode);
 
   // Student voice prompts keyed to the focus area chosen at setup
-  const studentVoicePrompts: string[] = STUDENT_VOICE_QUESTIONS[domain.key] ?? [];
+  const studentVoicePrompts: string[] = domains.flatMap((d) => STUDENT_VOICE_QUESTIONS[d.key] ?? []);
+  const observerLensQuestions: string[] = [...new Set(domains.flatMap((d) => d.embeddedEquityQuestions))];
+  const focusTitle = domains.map((d) => `${d.number}. ${d.title}`).join("  ·  ");
 
   // instructional framework domain data for the look-fors reference panel
   const frameworkAreaKey = frameworkArea;
@@ -1577,7 +1593,7 @@ export default function WalkthroughCapture() {
         <div style={{ width: "1px", height: "18px", background: BORDER, flexShrink: 0 }} />
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: "0.82rem", fontWeight: 700, color: BLUE_NAV, lineHeight: 1.25 }}>
-            Focus Area {domain.number}: {domain.title}
+            {multiArea ? `Focus Areas ${domains.map((d) => d.number).join(", ")}` : `Focus Area ${domain.number}: ${domain.title}`}
           </div>
           <div style={{ fontSize: "0.68rem", color: TEXT_MID, marginTop: "2px" }}>
             {markedCount} indicator{markedCount !== 1 ? "s" : ""} marked
@@ -1612,8 +1628,8 @@ export default function WalkthroughCapture() {
 
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
-              label="Focus Area"
-              value={`${domain.number}. ${domain.title}`}
+              label={multiArea ? "Focus Areas" : "Focus Area"}
+              value={focusTitle}
             />
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
@@ -1670,7 +1686,7 @@ export default function WalkthroughCapture() {
 
         {/* ── Observer Lens ──────────────────────────────────────────────────── */}
         <ObserverLens
-          questions={domain.embeddedEquityQuestions}
+          questions={observerLensQuestions}
           open={observerLensOpen}
           onToggle={() => setObserverLensOpen((v) => !v)}
         />
@@ -1737,7 +1753,10 @@ export default function WalkthroughCapture() {
               onToggle={() => setCoreIndicatorsOpen((v) => !v)}
               marginBottom="24px"
             >
-              <div className="wt-card-grid">{qwIndicators.map((ind, idx) => (
+              {domains.map((area) => (
+                <div key={area.key}>
+                  {multiArea && <AreaSubheading number={area.number} title={area.title} />}
+                  <div className="wt-card-grid">{itemsForArea(qwIndicators, area.key).map((ind, idx) => (
                 <IndicatorCard
                   key={ind.id}
                   indicator={ind}
@@ -1747,7 +1766,7 @@ export default function WalkthroughCapture() {
                   onCycle={() => cycleIndicator(ind.id)}
                   onNoteToggle={() => toggleNote(ind.id)}
                   onNoteChange={(v) => setIndicatorNotes((prev) => ({ ...prev, [ind.id]: v }))}
-                  examples={dedicatedIndicators ? dedicatedIndicators[idx]?.examples : resolveIndicatorExamples(domain.key, idx, wt.mode)}
+                  examples={dedicatedIndicators ? dedicatedIndicators[idx]?.examples : resolveIndicatorExamples(area.key, idx, wt.mode)}
                   examplesLabel={getExamplesLabel(wt.mode)}
                   alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, indicatorSetKey)}
                   showPrimaryCode={dedicatedIndicators !== null}
@@ -1755,6 +1774,8 @@ export default function WalkthroughCapture() {
                   notePlaceholder="Record the evidence that fits this observation type. For meetings, capture adult discourse, data/artifacts used, assumptions, decisions, and next steps. For environment walks, capture shared-space evidence. For artifact reviews, capture what the documents reveal."
                 />
               ))}</div>
+                </div>
+              ))}
             </CollapsibleSection>
 
             {/* ── Additional Look-Fors for Longer Observations ──────────────────── */}
@@ -1766,16 +1787,19 @@ export default function WalkthroughCapture() {
                 onToggle={() => setAdditionalLookForsOpen((v) => !v)}
                 marginBottom="24px"
               >
-                <div className="wt-card-grid">{foIndicators.map((ind, idx) => (
+                {domains.map((area) => (
+                <div key={area.key}>
+                  {multiArea && <AreaSubheading number={area.number} title={area.title} />}
+                  <div className="wt-card-grid">{itemsForArea(foIndicators, area.key).map((ind, idx) => (
                   <IndicatorCard
                     key={ind.id}
                     indicator={withObservationTypeIndicatorLabel(ind, wt.mode)}
                     state={indicatorStates[ind.id] ?? "unmarked"}
                     note={indicatorNotes[ind.id] ?? ""}
                     noteOpen={noteOpen[ind.id] ?? false}
-                    examples={resolveFullObservationExamples(domain.key, idx, wt.mode)}
+                    examples={resolveFullObservationExamples(area.key, idx, wt.mode)}
                     examplesLabel={getExamplesLabel(wt.mode)}
-                    alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, domain.key)}
+                    alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, area.key)}
                     noteLabel="What evidence connects to this additional look-for?"
                     notePlaceholder="Example: During the longer observation, students had multiple opportunities to revise their thinking after feedback, but I would want to know whether those opportunities were consistent across student groups."
                     noteHelperText="Name what you saw, heard, reviewed, or want to understand better during this longer observation."
@@ -1784,6 +1808,8 @@ export default function WalkthroughCapture() {
                     onNoteChange={(v) => { setIndicatorNotes((prev) => ({ ...prev, [ind.id]: v })); setSaveSuccess(false); setSaveError(null); }}
                   />
                 ))}</div>
+                </div>
+              ))}
               </CollapsibleSection>
             )}
           </>
@@ -1797,20 +1823,25 @@ export default function WalkthroughCapture() {
           onToggle={() => setWatchForsOpen((v) => !v)}
           marginBottom="24px"
         >
-          <div className="wt-card-grid">{watchFors.map((wf, idx) => (
+          {domains.map((area) => (
+            <div key={area.key}>
+              {multiArea && <AreaSubheading number={area.number} title={area.title} />}
+              <div className="wt-card-grid">{itemsForArea(watchFors, area.key).map((wf, idx) => (
             <WatchForChip
               key={wf.id}
               wf={withObservationTypeWatchForLabel(wf, wt.mode)}
               selected={watchForSelected[wf.id] ?? false}
               note={watchForNotes[wf.id] ?? ""}
               noteOpen={watchForNoteOpen[wf.id] ?? false}
-              examples={resolveWatchForExamples(domain.key, idx, wt.mode)}
+              examples={resolveWatchForExamples(area.key, idx, wt.mode)}
               examplesLabel={getExamplesLabel(wt.mode)}
               onToggle={() => { toggleWatchFor(wf.id); setSaveSuccess(false); setSaveError(null); }}
               onNoteToggle={() => setWatchForNoteOpen((prev) => ({ ...prev, [wf.id]: !prev[wf.id] }))}
               onNoteChange={(v) => { setWatchForNotes((prev) => ({ ...prev, [wf.id]: v })); setSaveSuccess(false); setSaveError(null); }}
             />
           ))}</div>
+            </div>
+          ))}
         </CollapsibleSection>
 
         {/* ── Pattern Tally (explicit mode only) ─────────────────────────────── */}
