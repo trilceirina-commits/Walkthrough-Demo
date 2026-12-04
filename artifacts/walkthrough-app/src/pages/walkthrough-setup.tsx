@@ -8,7 +8,7 @@ import {
   FRAMEWORK_AREAS,
   type BigRockLensOption,
 } from "../data/walkthrough-content";
-import { parseFocusAreas } from "../data/walkthrough-content";
+import { parseFocusAreas, frameworkAreaKeys, getFrameworkIndicators, type OrganizeBy } from "../data/walkthrough-content";
 import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
 import { SCHOOLS } from "../lib/schools";
 
@@ -80,6 +80,7 @@ type SetupForm = {
   mode: string;
   length: string;
   focusAreas: string[];
+  organizeBy: OrganizeBy;
   frameworkDomain: string;
   bigRockLens: string;
   school: string;
@@ -97,6 +98,7 @@ const INSTRUCTIONAL_WALK_DEFAULTS: SetupForm = {
   mode: "classroom_instruction",
   length: "",
   focusAreas: [],
+  organizeBy: "focus_areas",
   frameworkDomain: "instruction",
   bigRockLens: "none",
   school: "",
@@ -177,7 +179,7 @@ export default function WalkthroughSetup() {
     form.mode !== INSTRUCTIONAL_WALK_DEFAULTS.mode &&
     form.frameworkDomain === INSTRUCTIONAL_WALK_DEFAULTS.frameworkDomain;
 
-  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || form.focusAreas.length === 0 || !form.frameworkDomain;
+  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || (form.organizeBy === "focus_areas" && form.focusAreas.length === 0) || !form.frameworkDomain;
 
   async function handleBegin(e: React.FormEvent) {
     e.preventDefault();
@@ -197,7 +199,7 @@ export default function WalkthroughSetup() {
       const body = {
         mode:              form.mode,
         length:            form.length,
-        focusDomain:       form.focusAreas.join(","),
+        focusDomain:       form.organizeBy === "framework" ? frameworkAreaKeys(form.frameworkDomain).join(",") : form.focusAreas.join(","),
         pairedWithDomain5: false,
         school:            form.school,
         teacherIdentifier: form.teacherIdentifier,
@@ -209,6 +211,7 @@ export default function WalkthroughSetup() {
         bigRockLens:       form.bigRockLens,
         walkthroughPayload: {
           frameworkDomain: form.frameworkDomain || null,
+          organizeBy: form.organizeBy,
         },
         sessionId: sessionId ? Number(sessionId) : null,
         selectedIndicators: [],
@@ -338,11 +341,54 @@ export default function WalkthroughSetup() {
           </SectionCard>
 
           {/* ── Focus Areas ─────────────────────────────────────────────────── */}
-          <SectionCard label="Focus Areas">
-            <div>
-              <FieldLabel required>What will you look closely at?</FieldLabel>
-              <FocusAreaPicker value={form.focusAreas} onChange={(v) => setField("focusAreas", v)} showError={!!error} />
+          <SectionCard label="What You'll Look For">
+            <div className="wt-span-all">
+              <FieldLabel required>Organize look-fors by</FieldLabel>
+              <div className="wt-option-row wt-cols-2" role="radiogroup" aria-label="Organize look-fors by">
+                {([
+                  { value: "focus_areas", label: "Focus areas", hint: "Pick up to three of the six areas." },
+                  { value: "framework", label: "Framework category", hint: "Planning, Instruction, Assessment, or Environment, pulled from all six areas." },
+                ] as const).map((opt) => {
+                  const selected = form.organizeBy === opt.value;
+                  return (
+                    <label key={opt.value} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "11px 13px", borderRadius: 8, border: `1px solid ${selected ? BLUE_HERO : BORDER}`, background: selected ? "#eef5ee" : "#fff", cursor: "pointer" }}>
+                      <input type="radio" name="organizeBy" checked={selected} onChange={() => setField("organizeBy", opt.value)} style={{ marginTop: 3, accentColor: BLUE_HERO }} />
+                      <span>
+                        <span style={{ display: "block", fontSize: "0.86rem", fontWeight: 600, color: TEXT_DARK }}>{opt.label}</span>
+                        <span style={{ display: "block", fontSize: "0.74rem", color: TEXT_MID, marginTop: 2, lineHeight: 1.45 }}>{opt.hint}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
+
+            {form.organizeBy === "focus_areas" ? (
+              <div className="wt-span-all">
+                <FieldLabel required>Focus areas</FieldLabel>
+                <FocusAreaPicker value={form.focusAreas} onChange={(v) => setField("focusAreas", v)} showError={!!error} />
+              </div>
+            ) : (
+              <div className="wt-span-all">
+                <FieldLabel required>Framework category</FieldLabel>
+                <div className="wt-option-row wt-cols-4" role="radiogroup" aria-label="Framework category">
+                  {FRAMEWORK_AREAS.map((fa) => {
+                    const selected = form.frameworkDomain === fa.key;
+                    return (
+                      <label key={fa.key} style={{ display: "flex", gap: 10, alignItems: "center", padding: "11px 13px", borderRadius: 8, border: `1px solid ${selected ? BLUE_HERO : BORDER}`, background: selected ? "#eef5ee" : "#fff", cursor: "pointer", fontSize: "0.86rem", fontWeight: selected ? 600 : 400, color: TEXT_DARK }}>
+                        <input type="radio" name="frameworkCategory" checked={selected} onChange={() => setField("frameworkDomain", fa.key)} style={{ accentColor: BLUE_HERO }} />
+                        {fa.label}
+                      </label>
+                    );
+                  })}
+                </div>
+                <p style={{ fontSize: "0.74rem", color: TEXT_MID, margin: "8px 0 0", lineHeight: 1.5 }}>
+                  {form.frameworkDomain
+                    ? `${getFrameworkIndicators(form.frameworkDomain).length} look-fors are tagged to ${FRAMEWORK_AREAS.find((fa) => fa.key === form.frameworkDomain)?.label}. The capture screen groups them by the focus area they come from, along with those areas' watch-fors.`
+                    : "Pick a category."}
+                </p>
+              </div>
+            )}
           </SectionCard>
 
           {/* ── Walk focus: derived setup summary + "Change setup" ───────────── */}

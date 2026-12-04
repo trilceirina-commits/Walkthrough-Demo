@@ -32,6 +32,8 @@ import {
   FRAMEWORK_AREAS,
   STUDENT_VOICE_QUESTIONS,
   getFocusDomains,
+  getCaptureIndicators,
+  getOrganizeBy,
   getIndicatorsForAreas,
   getWatchForsForAreas,
   itemsForArea,
@@ -1019,6 +1021,15 @@ function resolveIndicatorExamples(
   return adaptExamplesForObservationType(INDICATOR_EXAMPLES[domainKey]?.[idx], mode);
 }
 
+// Framework mode mixes quick-walk and full-observation look-fors, so find
+// examples from the item's own id (area_key_qw_2 / area_key_fo_0).
+function resolveExamplesById(domainKey: string, id: string, mode: string): IndicatorExamples | undefined {
+  const match = id.match(/_(qw|fo)_(\d+)$/);
+  if (!match) return undefined;
+  const idx = Number(match[2]);
+  return match[1] === "qw" ? resolveIndicatorExamples(domainKey, idx, mode) : resolveFullObservationExamples(domainKey, idx, mode);
+}
+
 function resolveFullObservationExamples(
   domainKey: string,
   idx: number,
@@ -1177,7 +1188,7 @@ export default function WalkthroughCapture() {
 
       const loadedDomains = getFocusDomains(data.focusDomain);
       if (loadedDomains.length) {
-        const indicators = getIndicatorsForAreas(loadedDomains, data.length);
+        const indicators = getCaptureIndicators(data.focusDomain, data.length, data.walkthroughPayload);
         const watchFors  = getWatchForsForAreas(loadedDomains);
         const savedInds  = data.selectedIndicators ?? [];
         const savedWFs   = data.selectedWatchFors  ?? [];
@@ -1292,7 +1303,7 @@ export default function WalkthroughCapture() {
     if (!wt) return null;
     const payloadDomains = getFocusDomains(wt.focusDomain);
     if (!payloadDomains.length) return null;
-    const indicators = getIndicatorsForAreas(payloadDomains, wt.length);
+    const indicators = getCaptureIndicators(wt.focusDomain, wt.length, wt.walkthroughPayload);
     const watchFors  = getWatchForsForAreas(payloadDomains);
 
     const selectedIndicators: SavedIndicator[] = serializeIndicatorSelections(
@@ -1449,6 +1460,7 @@ export default function WalkthroughCapture() {
   const domains = getFocusDomains(wt.focusDomain);
   const domain = domains[0];
   const multiArea = domains.length > 1;
+  const selectedFrameworkAreaEarly = FRAMEWORK_AREAS.find((d) => d.key === (wt.walkthroughPayload?.frameworkDomain as string | undefined));
 
   // Unrecognised domain key — should not happen with current data
   if (!domain) {
@@ -1488,14 +1500,15 @@ export default function WalkthroughCapture() {
     : isEnvironmentSet ? ENVIRONMENT_INDICATORS
     : isAssessmentSet ? ASSESSMENT_INDICATORS
     : isPlanningSet ? PLANNING_INDICATORS : null;
-  const indicators   = getIndicatorsForAreas(domains, wt.length);
+  const frameworkMode = getOrganizeBy(wt.walkthroughPayload) === "framework" && !!selectedFrameworkAreaEarly;
+  const indicators   = getCaptureIndicators(wt.focusDomain, wt.length, wt.walkthroughPayload);
   const watchFors    = getWatchForsForAreas(domains);
   const currentPriorityLensKey = getPriorityLensKey(wt.bigRockLens);
   const currentPriorityLensItems = currentPriorityLensKey ? (getPriorityLens(currentPriorityLensKey)?.items ?? []) : [];
   const isDomain5    = !!domain.equityDimensions?.length;
   const isFullObs    = wt.length === "full_observation";
-  const qwIndicators = isDomain5 ? [] : indicators.filter((i) => i.indicatorType === "quick_walk");
-  const foIndicators = isDomain5 ? [] : indicators.filter((i) => i.indicatorType === "full_observation_add");
+  const qwIndicators = isDomain5 ? [] : frameworkMode ? indicators : indicators.filter((i) => i.indicatorType === "quick_walk");
+  const foIndicators = isDomain5 || frameworkMode ? [] : indicators.filter((i) => i.indicatorType === "full_observation_add");
   const markedCount  = indicators.filter((i) => (indicatorStates[i.id] ?? "unmarked") !== "unmarked").length;
   const wfCount      = watchFors.filter((wf) => watchForSelected[wf.id]).length;
   const observationTypeGuidance = getObservationTypeGuidance(wt.mode);
@@ -1593,7 +1606,9 @@ export default function WalkthroughCapture() {
         <div style={{ width: "1px", height: "18px", background: BORDER, flexShrink: 0 }} />
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: "0.82rem", fontWeight: 700, color: BLUE_NAV, lineHeight: 1.25 }}>
-            {multiArea ? `Focus Areas ${domains.map((d) => d.number).join(", ")}` : `Focus Area ${domain.number}: ${domain.title}`}
+            {frameworkMode
+              ? `Organized by ${selectedFrameworkAreaEarly?.label ?? "framework"}`
+              : multiArea ? `Focus Areas ${domains.map((d) => d.number).join(", ")}` : `Focus Area ${domain.number}: ${domain.title}`}
           </div>
           <div style={{ fontSize: "0.68rem", color: TEXT_MID, marginTop: "2px" }}>
             {markedCount} indicator{markedCount !== 1 ? "s" : ""} marked
@@ -1628,7 +1643,7 @@ export default function WalkthroughCapture() {
 
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
-              label={multiArea ? "Focus Areas" : "Focus Area"}
+              label={frameworkMode ? "Look-fors drawn from" : multiArea ? "Focus Areas" : "Focus Area"}
               value={focusTitle}
             />
           </div>
@@ -1743,9 +1758,11 @@ export default function WalkthroughCapture() {
           <>
             {/* ── Quick Walk Indicators ────────────────────────────────────────── */}
             <CollapsibleSection
-              title="Quick Walk Indicators"
+              title={frameworkMode ? `${selectedFrameworkAreaEarly?.label} Look-Fors` : "Quick Walk Indicators"}
               sub={
-                isFullObs
+                frameworkMode
+                  ? `Every look-for tagged to ${selectedFrameworkAreaEarly?.label}, grouped by the focus area it comes from. Mark what you actually see.`
+                  : isFullObs
                   ? "These indicators anchor both visit lengths."
                   : "Select 2–3 high-leverage indicators for your visit."
               }
@@ -1753,7 +1770,7 @@ export default function WalkthroughCapture() {
               onToggle={() => setCoreIndicatorsOpen((v) => !v)}
               marginBottom="24px"
             >
-              {domains.map((area) => (
+              {domains.filter((area) => itemsForArea(qwIndicators, area.key).length > 0).map((area) => (
                 <div key={area.key}>
                   {multiArea && <AreaSubheading number={area.number} title={area.title} />}
                   <div className="wt-card-grid">{itemsForArea(qwIndicators, area.key).map((ind, idx) => (
@@ -1766,7 +1783,7 @@ export default function WalkthroughCapture() {
                   onCycle={() => cycleIndicator(ind.id)}
                   onNoteToggle={() => toggleNote(ind.id)}
                   onNoteChange={(v) => setIndicatorNotes((prev) => ({ ...prev, [ind.id]: v }))}
-                  examples={dedicatedIndicators ? dedicatedIndicators[idx]?.examples : resolveIndicatorExamples(area.key, idx, wt.mode)}
+                  examples={dedicatedIndicators ? dedicatedIndicators[idx]?.examples : (frameworkMode ? resolveExamplesById(area.key, ind.id, wt.mode) : resolveIndicatorExamples(area.key, idx, wt.mode))}
                   examplesLabel={getExamplesLabel(wt.mode)}
                   alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, indicatorSetKey)}
                   showPrimaryCode={dedicatedIndicators !== null}
@@ -1787,7 +1804,7 @@ export default function WalkthroughCapture() {
                 onToggle={() => setAdditionalLookForsOpen((v) => !v)}
                 marginBottom="24px"
               >
-                {domains.map((area) => (
+                {domains.filter((area) => itemsForArea(foIndicators, area.key).length > 0).map((area) => (
                 <div key={area.key}>
                   {multiArea && <AreaSubheading number={area.number} title={area.title} />}
                   <div className="wt-card-grid">{itemsForArea(foIndicators, area.key).map((ind, idx) => (

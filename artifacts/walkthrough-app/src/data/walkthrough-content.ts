@@ -7,7 +7,7 @@
 // saved walkthroughs and examples refer to them.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { type FrameworkDomain, FRAMEWORK_AREAS, PRIORITY_LENSES, SIX_AREAS, ALL_SIX_AREA_LOOK_FORS, FRAMEWORK_LANGUAGE_MODE, EXPLICIT_OBSERVER_REFLECTION } from "@workspace/walkthrough-lenses";
+import { type FrameworkDomain, FRAMEWORK_AREAS, PRIORITY_LENSES, SIX_AREAS, ALL_SIX_AREA_LOOK_FORS, FRAMEWORK_LANGUAGE_MODE, EXPLICIT_OBSERVER_REFLECTION, lookForsForCategory, type FrameworkCategory } from "@workspace/walkthrough-lenses";
 export type { FrameworkDomain };
 export { FRAMEWORK_AREAS };
 
@@ -243,6 +243,52 @@ export function getWatchForsForAreas(domains: DomainContent[]): WatchForItem[] {
 /** Items whose ids belong to this area (ids start with the area key). */
 export function itemsForArea<T extends { id: string }>(items: T[], areaKey: string): T[] {
   return items.filter((item) => item.id.startsWith(`${areaKey}_`));
+}
+
+// ─── Organize by traditional framework category ──────────────────────────────
+// Leaders can organize a walk by Planning, Instruction, Assessment, or
+// Environment instead of by focus area. The look-fors are the same six-area
+// look-fors, pulled by their category tags; ids match focus-area mode, so
+// saved selections, examples, and watch-fors still line up by area.
+
+export type OrganizeBy = "focus_areas" | "framework";
+
+export function getOrganizeBy(payload: Record<string, unknown> | null | undefined): OrganizeBy {
+  return payload?.organizeBy === "framework" ? "framework" : "focus_areas";
+}
+
+const FRAMEWORK_CATEGORIES = ["planning", "instruction", "assessment", "environment"] as const;
+
+function asCategory(value: string): FrameworkCategory | null {
+  return (FRAMEWORK_CATEGORIES as readonly string[]).includes(value) ? (value as FrameworkCategory) : null;
+}
+
+/** Every six-area look-for tagged to the category, with focus-area ids. */
+export function getFrameworkIndicators(category: string): IndicatorItem[] {
+  const cat = asCategory(category);
+  if (!cat) return [];
+  const tagged = new Set(lookForsForCategory(cat).map((lf) => lf.text));
+  return SIX_AREA_DOMAINS.flatMap((d) => getIndicatorsForLength(d, "full_observation")).filter((ind) => tagged.has(ind.label));
+}
+
+/** The focus areas that have at least one look-for tagged to the category. */
+export function frameworkAreaKeys(category: string): string[] {
+  const cat = asCategory(category);
+  if (!cat) return [];
+  return [...new Set(lookForsForCategory(cat).map((lf) => lf.areaKey))];
+}
+
+/** The indicator list the capture page uses, in whichever organization the walk was set up with. */
+export function getCaptureIndicators(
+  focusDomain: string,
+  length: string,
+  payload: Record<string, unknown> | null | undefined,
+): IndicatorItem[] {
+  const frameworkDomain = typeof payload?.frameworkDomain === "string" ? payload.frameworkDomain : "";
+  if (getOrganizeBy(payload) === "framework" && asCategory(frameworkDomain)) {
+    return getFrameworkIndicators(frameworkDomain);
+  }
+  return getIndicatorsForAreas(getFocusDomains(focusDomain), length);
 }
 
 // ─── Observation types ────────────────────────────────────────────────────────

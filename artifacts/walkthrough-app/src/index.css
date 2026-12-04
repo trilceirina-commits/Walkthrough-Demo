@@ -374,12 +374,16 @@ h1, h2 {
 .wt-span-all,
 .wt-field-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .wt-option-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.wt-option-row.wt-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wt-option-row.wt-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Helper text above a field reserves two lines so side-by-side inputs line up */
 .wt-field-grid .wt-help { min-height: calc(0.76rem * 1.5 * 2); }
 @media (max-width: 760px) {
   .wt-field-grid .wt-help { min-height: 0; }
-  .wt-option-row { grid-template-columns: minmax(0, 1fr); }
+  .wt-option-row,
+  .wt-option-row.wt-cols-2,
+  .wt-option-row.wt-cols-4 { grid-template-columns: minmax(0, 1fr); }
   .wt-field-grid,
   .wt-card-grid { grid-template-columns: minmax(0, 1fr); }
 }
