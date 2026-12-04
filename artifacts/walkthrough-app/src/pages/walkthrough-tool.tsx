@@ -22,12 +22,12 @@ const DOMAINS = SIX_AREAS.map((area) => ({ n: area.number, label: area.title }))
 
 const SECONDARY_PATHS = [
   {
-    title: "Start a Walkthrough",
+    title: "Quick Walkthrough Analysis",
     description:
-      "Begin a classroom, team, MTSS, schoolwide, or artifact-based walkthrough using the six-area framework and an optional district priority lens.",
-    href: "/walkthrough-tool/new",
-    cta: "Start New Walkthrough",
-    icon: Plus,
+      "Enter what you saw and heard, and get an access-and-opportunity-centered analysis back. No setup required.",
+    href: "/walkthrough-companion",
+    cta: "Open Quick Analysis",
+    icon: Sparkles,
     accent: BLUE_HERO,
     bg: "#eef5ee",
     disabled: false,
@@ -284,7 +284,7 @@ export default function WalkthroughTool() {
           Use it to notice patterns in task design, student talk, participation, belonging, access, and rigor. Evidence should be grounded in what you directly observed or heard, and framed around adult-designed learning conditions.
         </div>
 
-        {/* ── Primary action: Quick Walkthrough Analysis ──────────────────── */}
+        {/* ── Primary action: Start a Walkthrough ──────────────────────────── */}
         <div
           style={{
             backgroundColor: "#fff",
@@ -308,20 +308,20 @@ export default function WalkthroughTool() {
                 flexShrink: 0,
               }}
             >
-              <Sparkles size={24} style={{ color: BLUE_HERO }} />
+              <Plus size={24} style={{ color: BLUE_HERO }} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ margin: "0 0 3px", color: BLUE_HERO, fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.09em", textTransform: "uppercase" }}>
-                Quick action
+                Start here
               </p>
               <h2 style={{ margin: "0 0 10px", color: BLUE_NAV, fontSize: "1.2rem", fontWeight: 800, lineHeight: 1.3 }}>
-                Quick Walkthrough Analysis
+                Start a Walkthrough
               </h2>
               <p style={{ margin: "0 0 20px", color: TEXT_MID, fontSize: "0.9rem", lineHeight: 1.7, maxWidth: "580px" }}>
-                Enter what you saw and heard, get an access-and-opportunity-centered analysis back. No setup required.
+                Pick a framework category and go. A quick walk gives you six look-fors, one from each focus area, and a full observation gives you the whole set.
               </p>
               <Link
-                href="/walkthrough-companion"
+                href="/walkthrough-tool/new"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -336,7 +336,7 @@ export default function WalkthroughTool() {
                   letterSpacing: "0.01em",
                 }}
               >
-                Open Quick Analysis
+                Start New Walkthrough
               </Link>
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function WalkthroughTool() {
         <div style={{ marginBottom: "28px" }}>
           <div style={{ marginBottom: "14px" }}>
             <p style={{ margin: "0 0 5px", color: TEXT_MID, fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Full walkthrough protocol and other tools
+              Other tools
             </p>
           </div>
 
