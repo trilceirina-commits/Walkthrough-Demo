@@ -387,3 +387,7 @@ h1, h2 {
   .wt-field-grid,
   .wt-card-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Category walks: each focus area is a column block; its cards stack inside */
+.wt-card-stack { display: flex; flex-direction: column; gap: 4px; }
+.wt-area-grid { gap: 8px 20px; }

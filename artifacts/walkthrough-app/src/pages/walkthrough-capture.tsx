@@ -1788,10 +1788,10 @@ export default function WalkthroughCapture() {
               onToggle={() => setCoreIndicatorsOpen((v) => !v)}
               marginBottom="24px"
             >
-              {domains.filter((area) => itemsForArea(qwIndicators, area.key).length > 0).map((area) => (
+              <div className={frameworkMode ? "wt-card-grid wt-area-grid" : undefined}>{domains.filter((area) => itemsForArea(qwIndicators, area.key).length > 0).map((area) => (
                 <div key={area.key}>
                   {multiArea && <AreaSubheading number={area.number} title={area.title} />}
-                  <div className="wt-card-grid">{itemsForArea(qwIndicators, area.key).map((ind, idx) => (
+                  <div className={frameworkMode ? "wt-card-stack" : "wt-card-grid"}>{itemsForArea(qwIndicators, area.key).map((ind, idx) => (
                 <IndicatorCard
                   key={ind.id}
                   indicator={ind}
@@ -1803,14 +1803,14 @@ export default function WalkthroughCapture() {
                   onNoteChange={(v) => setIndicatorNotes((prev) => ({ ...prev, [ind.id]: v }))}
                   examples={dedicatedIndicators ? dedicatedIndicators[idx]?.examples : (frameworkMode ? resolveExamplesById(area.key, ind.id, wt.mode) : resolveIndicatorExamples(area.key, idx, wt.mode))}
                   examplesLabel={getExamplesLabel(wt.mode)}
-                  alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, indicatorSetKey)}
+                  alignedCodes={frameworkMode ? [] : getAlignedFrameworkCodes(ind.label, frameworkAreaKey, indicatorSetKey)}
                   showPrimaryCode={dedicatedIndicators !== null}
                   noteHelperText={observationTypeGuidance.evidencePrompt}
                   notePlaceholder="Record the evidence that fits this observation type. For meetings, capture adult discourse, data/artifacts used, assumptions, decisions, and next steps. For environment walks, capture shared-space evidence. For artifact reviews, capture what the documents reveal."
                 />
               ))}</div>
                 </div>
-              ))}
+              ))}</div>
             </CollapsibleSection>
 
             {/* ── Additional Look-Fors for Longer Observations ──────────────────── */}
@@ -1822,10 +1822,10 @@ export default function WalkthroughCapture() {
                 onToggle={() => setAdditionalLookForsOpen((v) => !v)}
                 marginBottom="24px"
               >
-                {domains.filter((area) => itemsForArea(foIndicators, area.key).length > 0).map((area) => (
+                <div className={frameworkMode ? "wt-card-grid wt-area-grid" : undefined}>{domains.filter((area) => itemsForArea(foIndicators, area.key).length > 0).map((area) => (
                 <div key={area.key}>
                   {multiArea && <AreaSubheading number={area.number} title={area.title} />}
-                  <div className="wt-card-grid">{itemsForArea(foIndicators, area.key).map((ind, idx) => (
+                  <div className={frameworkMode ? "wt-card-stack" : "wt-card-grid"}>{itemsForArea(foIndicators, area.key).map((ind, idx) => (
                   <IndicatorCard
                     key={ind.id}
                     indicator={withObservationTypeIndicatorLabel(ind, wt.mode)}
@@ -1834,7 +1834,7 @@ export default function WalkthroughCapture() {
                     noteOpen={noteOpen[ind.id] ?? false}
                     examples={resolveFullObservationExamples(area.key, idx, wt.mode)}
                     examplesLabel={getExamplesLabel(wt.mode)}
-                    alignedCodes={getAlignedFrameworkCodes(ind.label, frameworkAreaKey, area.key)}
+                    alignedCodes={frameworkMode ? [] : getAlignedFrameworkCodes(ind.label, frameworkAreaKey, area.key)}
                     noteLabel="What evidence connects to this additional look-for?"
                     notePlaceholder="Example: During the longer observation, students had multiple opportunities to revise their thinking after feedback, but I would want to know whether those opportunities were consistent across student groups."
                     noteHelperText="Name what you saw, heard, reviewed, or want to understand better during this longer observation."
@@ -1844,7 +1844,7 @@ export default function WalkthroughCapture() {
                   />
                 ))}</div>
                 </div>
-              ))}
+              ))}</div>
               </CollapsibleSection>
             )}
           </>
