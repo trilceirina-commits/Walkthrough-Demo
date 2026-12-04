@@ -273,24 +273,33 @@ export function getAlignedFrameworkCodes(
   return (domainKey && CURATED_FRAMEWORK_ALIGNMENT[frameworkDomain]?.[domainKey]?.[indicatorLabel]) || [];
 }
 
-// ─── Student voice questions by framework area (placeholder) ──────────────────
+// ─── Student voice questions by focus area ───────────────────────────────────
+// Every question asks about the student's own experience, never about classmates.
 
 export const STUDENT_VOICE_QUESTIONS: Record<string, string[]> = {
-  environment: [
-    "What makes you feel like you belong in this class?",
-    "When you make a mistake here, what usually happens?",
+  area_1_identity_language: [
+    "Do you ever get to bring what you know from home or outside school into your work here?",
+    "Is it okay to use the language you're most comfortable in when you're figuring something out?",
   ],
-  planning: [
-    "What are you learning today, and why does it matter?",
-    "Do you get to make choices about how you do your work?",
-  ],
-  instruction: [
+  area_2_rigor_struggle: [
     "When you get stuck, what do you do?",
-    "How do you get to share your thinking in this class?",
+    "What's something hard you figured out in this class?",
   ],
-  assessment: [
-    "How do you know if you're understanding the work?",
-    "Do you get more than one way to show what you know?",
+  area_3_voice_coconstruction: [
+    "How do you get to share your thinking in this class?",
+    "Has anything you said or asked ever changed what the class did?",
+  ],
+  area_4_critical_thinking: [
+    "What are you learning, and where might it matter outside of school?",
+    "Do you ever get to disagree or come up with your own answer here?",
+  ],
+  area_5_joy_relationships: [
+    "What's your favorite part of this class?",
+    "Does your teacher know things about you outside of school?",
+  ],
+  area_6_rightful_presence: [
+    "What makes you feel like you belong in this class?",
+    "When you make a mistake or have a rough moment here, what usually happens next?",
   ],
 };
 

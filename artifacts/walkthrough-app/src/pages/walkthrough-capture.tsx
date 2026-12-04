@@ -1486,11 +1486,8 @@ export default function WalkthroughCapture() {
   const wfCount      = watchFors.filter((wf) => watchForSelected[wf.id]).length;
   const observationTypeGuidance = getObservationTypeGuidance(wt.mode);
 
-  // Student voice prompts keyed to instructional framework domain (set at setup)
-  const studentVoicePrompts: string[] = (() => {
-    const fd = (wt.walkthroughPayload?.frameworkDomain as string | undefined) ?? "";
-    return fd ? (STUDENT_VOICE_QUESTIONS[fd] ?? []) : [];
-  })();
+  // Student voice prompts keyed to the focus area chosen at setup
+  const studentVoicePrompts: string[] = STUDENT_VOICE_QUESTIONS[domain.key] ?? [];
 
   // instructional framework domain data for the look-fors reference panel
   const frameworkAreaKey = frameworkArea;
@@ -2208,7 +2205,7 @@ export default function WalkthroughCapture() {
               <div>
                 {studentVoicePrompts.length > 0 && (
                   <div style={{ backgroundColor: "#f0f5ff", border: "1px solid #c7d7f5", borderRadius: "6px", padding: "10px 14px", marginBottom: "12px", fontSize: "0.78rem", color: BLUE_NAV, lineHeight: 1.6 }}>
-                    <div style={{ fontWeight: 700, marginBottom: "6px" }}>Prompts for this framework area:</div>
+                    <div style={{ fontWeight: 700, marginBottom: "6px" }}>Questions you could ask a student:</div>
                     {studentVoicePrompts.map((q, i) => <div key={i} style={{ marginBottom: "3px" }}>• {q}</div>)}
                   </div>
                 )}
