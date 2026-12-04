@@ -752,6 +752,11 @@ function HowThisWorks({
 // Same toggle pattern as ObserverLens / FrameworkLookFors (parent-owned open state,
 // button header with chevron, body rendered only when open), styled with the
 // blue-bar uppercase section heading so list sections keep their existing look.
+// Developmental Reflection is turned off on the capture page for now. The
+// section, its saved data, and its use in detail pages and AI drafts all stay
+// in the app so it can move somewhere else later. Set to true to bring it back.
+const SHOW_DEVELOPMENTAL_REFLECTION = false;
+
 function AreaSubheading({ number, title }: { number: number; title: string }) {
   return (
     <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "1.05rem", color: "#2f4f2f", margin: "14px 0 8px" }}>
@@ -2285,7 +2290,8 @@ export default function WalkthroughCapture() {
           </div>
         </CollapsibleSection>
 
-        {/* ── Developmental Reflection ──────────────────────────────────────────── */}
+        {/* ── Developmental Reflection (hidden on capture; kept for possible use elsewhere) ── */}
+        {SHOW_DEVELOPMENTAL_REFLECTION && (
         <CollapsibleSection
           title="Developmental Reflection"
           open={developmentalReflectionOpen}
@@ -2350,6 +2356,7 @@ export default function WalkthroughCapture() {
             </div>
           </div>
         </CollapsibleSection>
+        )}
 
       </div>
 
