@@ -1505,7 +1505,8 @@ export default function WalkthroughCapture() {
     : isEnvironmentSet ? ENVIRONMENT_INDICATORS
     : isAssessmentSet ? ASSESSMENT_INDICATORS
     : isPlanningSet ? PLANNING_INDICATORS : null;
-  const frameworkMode = getOrganizeBy(wt.walkthroughPayload) === "framework" && !!selectedFrameworkAreaEarly;
+  const organizeBy = getOrganizeBy(wt.walkthroughPayload);
+  const frameworkMode = organizeBy !== "focus_areas" && !!selectedFrameworkAreaEarly;
   const indicators   = getCaptureIndicators(wt.focusDomain, wt.length, wt.walkthroughPayload);
   const watchFors    = getWatchForsForAreas(domains);
   const currentPriorityLensKey = getPriorityLensKey(wt.bigRockLens);
@@ -1612,7 +1613,9 @@ export default function WalkthroughCapture() {
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: "0.82rem", fontWeight: 700, color: BLUE_NAV, lineHeight: 1.25 }}>
             {frameworkMode
-              ? `Organized by ${selectedFrameworkAreaEarly?.label ?? "framework"}`
+              ? organizeBy === "category_and_areas"
+                ? `${selectedFrameworkAreaEarly?.label} · Focus Area${multiArea ? "s" : ""} ${domains.map((d) => d.number).join(", ")}`
+                : `${selectedFrameworkAreaEarly?.label} · All focus areas`
               : multiArea ? `Focus Areas ${domains.map((d) => d.number).join(", ")}` : `Focus Area ${domain.number}: ${domain.title}`}
           </div>
           <div style={{ fontSize: "0.68rem", color: TEXT_MID, marginTop: "2px" }}>
@@ -1658,7 +1661,7 @@ export default function WalkthroughCapture() {
 
           <div style={{ gridColumn: "1 / -1" }}>
             <LensSummaryItem
-              label={frameworkMode ? "Look-fors drawn from" : multiArea ? "Focus Areas" : "Focus Area"}
+              label={frameworkMode && organizeBy === "framework" ? "Look-fors drawn from" : multiArea ? "Focus Areas" : "Focus Area"}
               value={focusTitle}
             />
           </div>
@@ -1766,7 +1769,7 @@ export default function WalkthroughCapture() {
               title={frameworkMode ? `${selectedFrameworkAreaEarly?.label} Look-Fors` : "Quick Walk Indicators"}
               sub={
                 frameworkMode
-                  ? `Every look-for tagged to ${selectedFrameworkAreaEarly?.label}, grouped by the focus area it comes from. Mark what you actually see.`
+                  ? `The ${selectedFrameworkAreaEarly?.label} look-fors ${organizeBy === "category_and_areas" ? "in the focus areas you picked" : "across all six focus areas"}, grouped by area. Mark what you actually see.`
                   : isFullObs
                   ? "These indicators anchor both visit lengths."
                   : "Select 2–3 high-leverage indicators for your visit."

@@ -8,8 +8,8 @@ import {
   FRAMEWORK_AREAS,
   type BigRockLensOption,
 } from "../data/walkthrough-content";
-import { parseFocusAreas, frameworkAreaKeys, getFrameworkIndicators, type OrganizeBy } from "../data/walkthrough-content";
-import { FocusAreaPicker } from "../components/walkthrough/focus-area-picker";
+import { parseFocusAreas, frameworkAreaKeys, frameworkCountsByArea, MAX_FOCUS_AREAS } from "../data/walkthrough-content";
+import { FOCUS_AREA_OPTIONS } from "../data/walkthrough-focus";
 import { SCHOOLS } from "../lib/schools";
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
@@ -75,12 +75,16 @@ function SectionCard({ label, children }: { label: string; children: React.React
   );
 }
 
+// The framework category is picked in "What You'll Look For", so its older
+// field under Change setup stays hidden. Kept in case it's wanted back.
+const SHOW_CATEGORY_IN_CHANGE_SETUP = false as boolean;
+
 // ─── Form state ───────────────────────────────────────────────────────────────
 type SetupForm = {
   mode: string;
   length: string;
   focusAreas: string[];
-  organizeBy: OrganizeBy;
+  allAreas: boolean;
   frameworkDomain: string;
   bigRockLens: string;
   school: string;
@@ -98,7 +102,7 @@ const INSTRUCTIONAL_WALK_DEFAULTS: SetupForm = {
   mode: "classroom_instruction",
   length: "",
   focusAreas: [],
-  organizeBy: "focus_areas",
+  allAreas: false,
   frameworkDomain: "instruction",
   bigRockLens: "none",
   school: "",
@@ -148,6 +152,39 @@ export default function WalkthroughSetup() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
 
+  // ── Category first, then focus areas ──────────────────────────────────────
+  const categoryCounts = frameworkCountsByArea(form.frameworkDomain);
+  const categoryLabel = FRAMEWORK_AREAS.find((fa) => fa.key === form.frameworkDomain)?.label ?? "";
+  const totalCategoryCount = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
+  const selectedLookForCount = form.allAreas
+    ? totalCategoryCount
+    : form.focusAreas.reduce((sum, key) => sum + (categoryCounts[key] ?? 0), 0);
+
+  function chooseCategory(key: string) {
+    const counts = frameworkCountsByArea(key);
+    setForm((prev) => ({ ...prev, frameworkDomain: key, focusAreas: prev.focusAreas.filter((a) => (counts[a] ?? 0) > 0) }));
+    setFrameworkDomainError(null);
+    setError(null);
+  }
+
+  function toggleArea(key: string) {
+    setForm((prev) => {
+      const has = prev.focusAreas.includes(key);
+      const next = has ? prev.focusAreas.filter((a) => a !== key) : [...prev.focusAreas, key].slice(0, MAX_FOCUS_AREAS);
+      return { ...prev, allAreas: false, focusAreas: next };
+    });
+    setError(null);
+  }
+
+  function choiceStyle(selected: boolean, disabled: boolean): React.CSSProperties {
+    return {
+      display: "flex", alignItems: "center", gap: 10, padding: "11px 13px", borderRadius: 8,
+      border: `1px solid ${selected ? BLUE_HERO : BORDER}`, background: selected ? "#eef5ee" : "#fff",
+      cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? 0.45 : 1,
+      fontSize: "0.86rem", fontWeight: selected ? 600 : 400, color: TEXT_DARK, lineHeight: 1.35,
+    };
+  }
+
   function setField<K extends keyof SetupForm>(key: K, value: SetupForm[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
     setError(null);
@@ -179,14 +216,14 @@ export default function WalkthroughSetup() {
     form.mode !== INSTRUCTIONAL_WALK_DEFAULTS.mode &&
     form.frameworkDomain === INSTRUCTIONAL_WALK_DEFAULTS.frameworkDomain;
 
-  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || (form.organizeBy === "focus_areas" && form.focusAreas.length === 0) || !form.frameworkDomain;
+  const requiredMissing = !form.mode || !form.length || !form.school || !form.teacherIdentifier || (!form.allAreas && form.focusAreas.length === 0) || !form.frameworkDomain;
 
   async function handleBegin(e: React.FormEvent) {
     e.preventDefault();
     if (!form.frameworkDomain) {
-      setFrameworkDomainError("Please select a Instructional Framework area before continuing.");
+      setFrameworkDomainError("Please pick a framework category before continuing.");
     }
-    if (!form.mode || !form.frameworkDomain) {
+    if (!form.mode) {
       setShowAdvanced(true);
     }
     if (requiredMissing) {
@@ -199,7 +236,7 @@ export default function WalkthroughSetup() {
       const body = {
         mode:              form.mode,
         length:            form.length,
-        focusDomain:       form.organizeBy === "framework" ? frameworkAreaKeys(form.frameworkDomain).join(",") : form.focusAreas.join(","),
+        focusDomain:       form.allAreas ? frameworkAreaKeys(form.frameworkDomain).join(",") : form.focusAreas.join(","),
         pairedWithDomain5: false,
         school:            form.school,
         teacherIdentifier: form.teacherIdentifier,
@@ -211,7 +248,7 @@ export default function WalkthroughSetup() {
         bigRockLens:       form.bigRockLens,
         walkthroughPayload: {
           frameworkDomain: form.frameworkDomain || null,
-          organizeBy: form.organizeBy,
+          organizeBy: form.allAreas ? "framework" : "category_and_areas",
         },
         sessionId: sessionId ? Number(sessionId) : null,
         selectedIndicators: [],
@@ -343,52 +380,50 @@ export default function WalkthroughSetup() {
           {/* ── Focus Areas ─────────────────────────────────────────────────── */}
           <SectionCard label="What You'll Look For">
             <div className="wt-span-all">
-              <FieldLabel required>Organize look-fors by</FieldLabel>
-              <div className="wt-option-row wt-cols-2" role="radiogroup" aria-label="Organize look-fors by">
-                {([
-                  { value: "focus_areas", label: "Focus areas", hint: "Pick up to three of the six areas." },
-                  { value: "framework", label: "Framework category", hint: "Planning, Instruction, Assessment, or Environment, pulled from all six areas." },
-                ] as const).map((opt) => {
-                  const selected = form.organizeBy === opt.value;
+              <FieldLabel required>1. Framework category</FieldLabel>
+              <div className="wt-option-row wt-cols-4" role="radiogroup" aria-label="Framework category">
+                {FRAMEWORK_AREAS.map((fa) => {
+                  const selected = form.frameworkDomain === fa.key;
                   return (
-                    <label key={opt.value} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "11px 13px", borderRadius: 8, border: `1px solid ${selected ? BLUE_HERO : BORDER}`, background: selected ? "#eef5ee" : "#fff", cursor: "pointer" }}>
-                      <input type="radio" name="organizeBy" checked={selected} onChange={() => setField("organizeBy", opt.value)} style={{ marginTop: 3, accentColor: BLUE_HERO }} />
-                      <span>
-                        <span style={{ display: "block", fontSize: "0.86rem", fontWeight: 600, color: TEXT_DARK }}>{opt.label}</span>
-                        <span style={{ display: "block", fontSize: "0.74rem", color: TEXT_MID, marginTop: 2, lineHeight: 1.45 }}>{opt.hint}</span>
-                      </span>
+                    <label key={fa.key} style={choiceStyle(selected, false)}>
+                      <input type="radio" name="frameworkCategory" checked={selected} onChange={() => chooseCategory(fa.key)} style={{ accentColor: BLUE_HERO }} />
+                      {fa.label}
                     </label>
                   );
                 })}
               </div>
             </div>
 
-            {form.organizeBy === "focus_areas" ? (
-              <div className="wt-span-all">
-                <FieldLabel required>Focus areas</FieldLabel>
-                <FocusAreaPicker value={form.focusAreas} onChange={(v) => setField("focusAreas", v)} showError={!!error} />
+            <div className="wt-span-all">
+              <FieldLabel required>2. Focus areas</FieldLabel>
+              <p style={{ fontSize: "0.76rem", color: TEXT_MID, margin: "0 0 8px", lineHeight: 1.5 }}>
+                Pick up to {MAX_FOCUS_AREAS}, or all of them. The number shows how many {categoryLabel || "category"} look-fors each area has.
+              </p>
+              <div className="wt-option-row" role="group" aria-label="Focus areas">
+                {FOCUS_AREA_OPTIONS.map((area) => {
+                  const count = categoryCounts[area.key] ?? 0;
+                  const checked = !form.allAreas && form.focusAreas.includes(area.key);
+                  const disabled = !form.frameworkDomain || count === 0 || (!checked && !form.allAreas && form.focusAreas.length >= MAX_FOCUS_AREAS);
+                  return (
+                    <label key={area.key} title={area.description} style={choiceStyle(checked, disabled)}>
+                      <input type="checkbox" checked={checked} disabled={disabled} onChange={() => toggleArea(area.key)} style={{ accentColor: BLUE_HERO }} />
+                      <span style={{ flex: 1 }}>{area.label}</span>
+                      <span style={{ fontSize: "0.72rem", fontWeight: 700, color: count ? BLUE_HERO : TEXT_MID, background: count ? "#eef5ee" : "#f5f2ec", borderRadius: 999, padding: "2px 8px" }}>{count}</span>
+                    </label>
+                  );
+                })}
               </div>
-            ) : (
-              <div className="wt-span-all">
-                <FieldLabel required>Framework category</FieldLabel>
-                <div className="wt-option-row wt-cols-4" role="radiogroup" aria-label="Framework category">
-                  {FRAMEWORK_AREAS.map((fa) => {
-                    const selected = form.frameworkDomain === fa.key;
-                    return (
-                      <label key={fa.key} style={{ display: "flex", gap: 10, alignItems: "center", padding: "11px 13px", borderRadius: 8, border: `1px solid ${selected ? BLUE_HERO : BORDER}`, background: selected ? "#eef5ee" : "#fff", cursor: "pointer", fontSize: "0.86rem", fontWeight: selected ? 600 : 400, color: TEXT_DARK }}>
-                        <input type="radio" name="frameworkCategory" checked={selected} onChange={() => setField("frameworkDomain", fa.key)} style={{ accentColor: BLUE_HERO }} />
-                        {fa.label}
-                      </label>
-                    );
-                  })}
-                </div>
-                <p style={{ fontSize: "0.74rem", color: TEXT_MID, margin: "8px 0 0", lineHeight: 1.5 }}>
-                  {form.frameworkDomain
-                    ? `${getFrameworkIndicators(form.frameworkDomain).length} look-fors are tagged to ${FRAMEWORK_AREAS.find((fa) => fa.key === form.frameworkDomain)?.label}. The capture screen groups them by the focus area they come from, along with those areas' watch-fors.`
-                    : "Pick a category."}
-                </p>
-              </div>
-            )}
+              <label style={{ ...choiceStyle(form.allAreas, !form.frameworkDomain), marginTop: 8 }}>
+                <input type="checkbox" checked={form.allAreas} disabled={!form.frameworkDomain} onChange={() => setForm((prev) => ({ ...prev, allAreas: !prev.allAreas, focusAreas: [] }))} style={{ accentColor: BLUE_HERO }} />
+                <span style={{ flex: 1 }}>All focus areas</span>
+                <span style={{ fontSize: "0.72rem", fontWeight: 700, color: BLUE_HERO, background: "#eef5ee", borderRadius: 999, padding: "2px 8px" }}>{totalCategoryCount}</span>
+              </label>
+              <p style={{ fontSize: "0.74rem", color: TEXT_MID, margin: "8px 0 0", lineHeight: 1.5 }}>
+                {selectedLookForCount
+                  ? `${selectedLookForCount} look-for${selectedLookForCount === 1 ? "" : "s"} on the capture screen.`
+                  : "Areas with 0 don't have look-fors in this category."}
+              </p>
+            </div>
           </SectionCard>
 
           {/* ── Walk focus: derived setup summary + "Change setup" ───────────── */}
@@ -430,6 +465,8 @@ export default function WalkthroughSetup() {
           </SectionCard>
 
           {/* ── Section 2: Instructional Framework Focus ───────────────── */}
+          {/* Framework category is chosen in "What You'll Look For" above, so it is not repeated here. */}
+          {SHOW_CATEGORY_IN_CHANGE_SETUP && (
           <SectionCard label="Instructional Framework Focus">
 
             {/* ── How to choose your focus (collapsible) ───────────────────── */}
@@ -547,6 +584,7 @@ export default function WalkthroughSetup() {
             </div>
 
           </SectionCard>
+          )}
 
           {/* ── Section 3: Optional District Priority Lens ───────────────────── */}
           <SectionCard label="Optional District Priority Lens">

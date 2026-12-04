@@ -251,10 +251,24 @@ export function itemsForArea<T extends { id: string }>(items: T[], areaKey: stri
 // look-fors, pulled by their category tags; ids match focus-area mode, so
 // saved selections, examples, and watch-fors still line up by area.
 
-export type OrganizeBy = "focus_areas" | "framework";
+// focus_areas: every look-for in the chosen areas (older walkthroughs).
+// framework: every look-for tagged to the category, across all six areas.
+// category_and_areas: look-fors tagged to the category inside the chosen areas.
+export type OrganizeBy = "focus_areas" | "framework" | "category_and_areas";
 
 export function getOrganizeBy(payload: Record<string, unknown> | null | undefined): OrganizeBy {
-  return payload?.organizeBy === "framework" ? "framework" : "focus_areas";
+  const v = payload?.organizeBy;
+  return v === "framework" || v === "category_and_areas" ? v : "focus_areas";
+}
+
+/** How many look-fors each area has in the category. */
+export function frameworkCountsByArea(category: string): Record<string, number> {
+  const cat = asCategory(category);
+  if (!cat) return {};
+  return lookForsForCategory(cat).reduce<Record<string, number>>((acc, lf) => {
+    acc[lf.areaKey] = (acc[lf.areaKey] ?? 0) + 1;
+    return acc;
+  }, {});
 }
 
 const FRAMEWORK_CATEGORIES = ["planning", "instruction", "assessment", "environment"] as const;
@@ -285,8 +299,13 @@ export function getCaptureIndicators(
   payload: Record<string, unknown> | null | undefined,
 ): IndicatorItem[] {
   const frameworkDomain = typeof payload?.frameworkDomain === "string" ? payload.frameworkDomain : "";
-  if (getOrganizeBy(payload) === "framework" && asCategory(frameworkDomain)) {
+  const organizeBy = getOrganizeBy(payload);
+  if (organizeBy === "framework" && asCategory(frameworkDomain)) {
     return getFrameworkIndicators(frameworkDomain);
+  }
+  if (organizeBy === "category_and_areas" && asCategory(frameworkDomain)) {
+    const areas = new Set(parseFocusAreas(focusDomain));
+    return getFrameworkIndicators(frameworkDomain).filter((ind) => [...areas].some((a) => ind.id.startsWith(`${a}_`)));
   }
   return getIndicatorsForAreas(getFocusDomains(focusDomain), length);
 }
