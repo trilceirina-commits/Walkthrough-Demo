@@ -1625,6 +1625,16 @@ export default function WalkthroughCapture() {
       {/* ── Page content ─────────────────────────────────────────────────────── */}
       <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "16px 14px 8px" }}>
 
+        {/* ── Orientation line + "How this works" expander ─────────────────── */}
+        <p style={{ fontSize: "0.8rem", color: TEXT_DARK, lineHeight: 1.55, margin: "0 0 10px" }}>
+          Coaching and reflection tool, not evaluation. Mark what you see; tap any item for examples.
+        </p>
+        <HowThisWorks
+          open={howThisWorksOpen}
+          onToggle={() => setHowThisWorksOpen((v) => !v)}
+          guidance={observationTypeGuidance}
+        />
+
         {/* ── Walkthrough summary ───────────────────────────────────────────── */}
         <div
           style={{
@@ -1693,16 +1703,6 @@ export default function WalkthroughCapture() {
             </div>
           </div>
         )}
-
-        {/* ── Orientation line + "How this works" expander ─────────────────── */}
-        <p style={{ fontSize: "0.8rem", color: TEXT_DARK, lineHeight: 1.55, margin: "0 0 10px" }}>
-          Coaching and reflection tool, not evaluation. Mark what you see; tap any item for examples.
-        </p>
-        <HowThisWorks
-          open={howThisWorksOpen}
-          onToggle={() => setHowThisWorksOpen((v) => !v)}
-          guidance={observationTypeGuidance}
-        />
 
         {/* ── Observer Lens ──────────────────────────────────────────────────── */}
         <ObserverLens
