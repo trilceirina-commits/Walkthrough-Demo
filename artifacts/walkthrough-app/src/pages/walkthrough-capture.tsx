@@ -757,6 +757,10 @@ function HowThisWorks({
 // in the app so it can move somewhere else later. Set to true to bring it back.
 const SHOW_DEVELOPMENTAL_REFLECTION = false;
 
+// The category reference panel repeats the look-fors now that walks are
+// organized by category. Kept in case it's wanted back.
+const SHOW_FRAMEWORK_REFERENCE_PANEL = false as boolean;
+
 function AreaSubheading({ number, title }: { number: number; title: string }) {
   return (
     <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "1.05rem", color: "#2f4f2f", margin: "14px 0 8px" }}>
@@ -1714,8 +1718,8 @@ export default function WalkthroughCapture() {
           onToggle={() => setObserverLensOpen((v) => !v)}
         />
 
-        {/* ── Framework Look-Fors reference panel ────────────────────────────────── */}
-        {selectedFrameworkArea && (
+        {/* ── Framework Look-Fors reference panel (hidden: the look-fors are already organized by category) ── */}
+        {SHOW_FRAMEWORK_REFERENCE_PANEL && selectedFrameworkArea && (
           <FrameworkLookFors
             domain={selectedFrameworkArea}
             open={frameworkLookForsOpen}
