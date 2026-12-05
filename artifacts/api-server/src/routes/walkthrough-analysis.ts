@@ -106,6 +106,8 @@ const EXPLICIT_FRAMEWORK_TEXTS: Record<string, string> = {
     "Gloria Ladson-Billings' Culturally Relevant Pedagogy. Examine three pillars: academic success, cultural competence, and critical consciousness. Ask whether high academic expectations were held for every student or only for some, whether students' cultural and community practices appeared in the room as assets, and whether students were invited to examine inequity rather than only to absorb content.",
   love:
     "Bettina Love's abolitionist teaching. Examine whether this room moved beyond management toward liberation. Ask whether the joy, resistance, and full humanity of historically marginalized students had room to exist here, or whether their presence was primarily managed. Ask what this room asked students to endure.",
+  gregory:
+    "Anne Gregory's research on restorative practices in schools. Ask how adults responded when something went wrong: whether responses repaired relationships and kept students in the learning or removed them, whether students had a voice in making things right, and whether the same behavior drew different responses for different students. Name racial patterns in who was redirected, removed, or given the benefit of the doubt when the evidence shows them, and locate the cause in adult practice and school systems rather than in students.",
   mll:
     "Multilingual learners, through translanguaging, raciolinguistics, and language development, drawing on Ofelia Garcia, Nelson Flores and Jonathan Rosa, and WIDA. Ask whether students' full linguistic repertoires were usable in this room or whether English-only participation was required. Ask whether the linguistic norm treated as correct here is a white monolingual norm, and whether any student's language was received as error rather than as contribution. Name where language demands became barriers to demonstrating content knowledge rather than measures of it.",
   ec:
@@ -121,6 +123,8 @@ const PLAIN_FRAMEWORK_TEXTS: Record<string, string> = {
     "Gloria Ladson-Billings' Culturally Relevant Pedagogy. Examine academic success, cultural competence, and critical consciousness. Ask whether high academic expectations were held for every student, whether students' cultural and community practices showed up as assets, and whether students examined real questions with evidence without being directed toward a conclusion.",
   love:
     "Bettina Love's work on joy and mattering. Ask whether students' joy, agency, and full humanity had room in this classroom, or whether students were mainly managed, and whether expectations stayed high for every student.",
+  gregory:
+    "Anne Gregory's research on restorative practices in schools. Ask how adults responded when something went wrong: whether responses repaired relationships and kept students in the learning or removed them, whether students had a voice in making things right, whether students' dignity was protected, and whether the same behavior drew the same response across students.",
   mll:
     "Multilingual learners, drawing on Ofelia Garcia's translanguaging and WIDA's language development work. Ask whether students could use their full language resources, whether any student's language was received as error rather than as contribution, and where language demands became barriers to showing content knowledge rather than measures of it.",
   ec:

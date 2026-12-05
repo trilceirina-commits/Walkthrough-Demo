@@ -200,6 +200,11 @@ export const ANALYTIC_FRAMEWORKS: AnalyticFramework[] = [
     description: "Looks at joy, student agency, and high expectations in the learning",
   },
   {
+    key: "gregory",
+    label: "Gregory",
+    description: "Looks at how adults respond when something goes wrong, and whether repair keeps students in the learning and protects their dignity",
+  },
+  {
     key: "mll",
     label: "Multilingual learners",
     description:
