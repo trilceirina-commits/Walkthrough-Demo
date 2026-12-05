@@ -1,587 +1,321 @@
-import { Link } from "wouter";
-import { BookOpen, ArrowLeft, ShieldCheck, Printer, MessageSquare } from "lucide-react";
-import { GuidanceCardRow } from "../components/visual-supports";
+import { useEffect, useMemo, useState } from "react";
+import {
+  FRAMEWORK_AREAS,
+  FRAMEWORK_LANGUAGE_MODE,
+  RUBRIC_EXPLICIT_REFLECTION,
+  RUBRIC_LEVELS,
+  SIX_AREAS,
+  TEACHER_RUBRIC,
+  lookForsForCategory,
+  type FrameworkCategory,
+  type GradeBand,
+  type RubricLevel,
+  type RubricLookFor,
+} from "@workspace/walkthrough-lenses";
+import { QUICK_WALK_CORE } from "../data/walkthrough-content";
 
-const BLUE_NAV = "#2f4f2f";
-const BLUE_HERO = "#3a6e3a";
+// ─── Brand ────────────────────────────────────────────────────────────────────
+const NAVY = "#2f4f2f";
+const SAGE = "#3a6e3a";
+const SAGE_BG = "#eef5ee";
 const BORDER = "#ddd8ce";
 const TEXT_DARK = "#1a1a1a";
 const TEXT_MID = "#5a4e3a";
-const GREEN = "#3a6e3a";
-const GREEN_BG = "#eef5ee";
-const GREEN_BORDER = "#c4d9c4";
-const AMBER = "#b45309";
-const AMBER_BG = "#fdf8ec";
-const AMBER_BORDER = "#e3cf98";
-const PURPLE = "#b85c38";
-const PURPLE_BG = "#faf3ef";
-const PURPLE_BORDER = "#e0c4b6";
+const GOLD_BG = "#fdf8ec";
 
-const levelCards = [
-  {
-    cue: "Level 1",
-    title: "Emerging",
-    body:
-      "Practice is inconsistent, implicit, or dependent on individual habit. Evidence may show good intentions, but the learning condition is not yet reliably designed for all students.",
-  },
-  {
-    cue: "Level 2",
-    title: "Developing",
-    body:
-      "Practice is becoming more intentional. Adults are beginning to name the move that expands access and opportunity, design for access, and notice patterns, but the practice may not yet be consistent, shared, or deeply connected to student experience.",
-  },
-  {
-    cue: "Level 3",
-    title: "Sustaining",
-    body:
-      "Practice is intentional, observable, and connected to shared commitments. Students experience more consistent access to belonging, rigor, voice, support, and identity affirmation.",
-  },
-  {
-    cue: "Level 4",
-    title: "Transforming",
-    body:
-      "Practice is embedded in classroom, team, or school systems. Students and adults share ownership of the learning condition, and evidence is used to interrupt unequal access and opportunity over time.",
-  },
+type Focus = "all" | FrameworkCategory;
+type SetSize = "quick" | "full";
+
+type SavedState = {
+  focus: Focus;
+  band: GradeBand;
+  setSize: SetSize;
+  picks: Record<string, RubricLevel>;
+};
+
+// Teachers' choices stay in this browser only. Nothing is sent to the server,
+// so the rubric is private unless the teacher prints or shares it.
+const STORAGE_KEY = "teacherReflectionRubric:v1";
+
+const BANDS: { key: GradeBand; label: string }[] = [
+  { key: "elementary", label: "Elementary" },
+  { key: "middle", label: "Middle" },
+  { key: "high", label: "High" },
 ];
 
-const domains = [
-  {
-    id: "domain-1",
-    title: "Domain 1: Classroom Culture and Belonging",
-    shortTitle: "Domain 1",
-    accent: GREEN,
-    bg: GREEN_BG,
-    border: GREEN_BORDER,
-    dimensions: [
-      {
-        name: "Relational trust and psychological safety",
-        emerging:
-          "Relationships may be warm or well-intentioned, but trust is inconsistent or dependent on individual student behavior. Some students may experience the space as welcoming, while others may feel watched, corrected, ignored, or uncertain about whether they belong.",
-        developing:
-          "The adult is beginning to intentionally build trust through greetings, routines, encouragement, and relationship-building practices. Students experience some relational safety, but practices may not yet be consistent across student groups, moments of conflict, or challenging learning tasks.",
-        sustaining:
-          "Relational trust is intentionally cultivated through predictable routines, respectful interactions, student knowledge, repair, and shared responsibility. Students are more consistently treated as capable contributors and are supported to take academic and social risks.",
-        transforming:
-          "Belonging is co-created by adults and students. Students help shape norms, repair harm, support one another, and sustain a community where intellectual risk, identity safety, and mutual accountability are part of daily learning.",
-        evidence: [
-          "Students are welcomed by name.",
-          "Students ask for help without shame.",
-          "Redirection preserves dignity.",
-          "Classroom routines communicate safety and shared responsibility.",
-        ],
-        questions: [
-          "Who appeared safe taking academic or social risks?",
-          "Who was redirected, ignored, or monitored more closely?",
-          "How did adults repair or reconnect after moments of tension?",
-        ],
-      },
-      {
-        name: "Identity affirmation and cultural integrity",
-        emerging:
-          "Student identity may be acknowledged in general ways, but classroom culture largely reflects dominant norms, materials, or expectations. Representation may be limited, occasional, or disconnected from the core learning.",
-        developing:
-          "The adult is beginning to include students’ identities, languages, cultures, and experiences in classroom materials or relationships. These efforts may still be occasional or surface-level, but identity is becoming more visible.",
-        sustaining:
-          "Student identities, languages, histories, and community knowledge are intentionally connected to relationships, routines, curriculum, and learning tasks. Students experience their lives and communities as legitimate sources of knowledge.",
-        transforming:
-          "Students and adults actively sustain a learning community where multiple identities, languages, and cultural ways of knowing shape how learning happens. Students critique, contribute, and expand the knowledge base of the classroom.",
-        evidence: [
-          "Materials reflect diverse identities without stereotyping.",
-          "Students’ home languages and cultural knowledge are treated as assets.",
-          "Identity is connected to rigorous learning, not only celebration.",
-        ],
-        questions: [
-          "Whose identities and communities were visible?",
-          "Was representation connected to the learning or added on?",
-          "Who might still feel unseen or misrepresented?",
-        ],
-      },
-    ],
-  },
-  {
-    id: "domain-2",
-    title: "Domain 2: Rigorous and Responsive Instruction",
-    shortTitle: "Domain 2",
-    accent: BLUE_HERO,
-    bg: "#eef5ee",
-    border: "#c4d9c4",
-    dimensions: [
-      {
-        name: "Access to grade-level thinking",
-        emerging:
-          "Tasks are mostly procedural, recall-based, or adult-directed. Some students may complete work successfully, but the task does not consistently require analysis, reasoning, explanation, creation, or critique.",
-        developing:
-          "The task includes some opportunities for rigorous thinking, but access may be uneven. Some students engage in reasoning or explanation, while others are routed toward copying, waiting, simplified work, or task completion without deep thinking.",
-        sustaining:
-          "Most students are supported into grade-level thinking through clear purpose, strong modeling, discourse, scaffolds, and feedback. The adult monitors who is accessing the intellectual work and adjusts support without lowering expectations.",
-        transforming:
-          "Students consistently see themselves and one another as capable thinkers. They use evidence, language, collaboration, and feedback to own rigorous work. Adults and teams examine patterns in access to rigor across race, language, disability, and other identities.",
-        evidence: [
-          "Students explain reasoning, not just answers.",
-          "Scaffolds support entry into complex work.",
-          "The adult uses student thinking as a resource.",
-          "Students who need support still engage with the core intellectual demand.",
-        ],
-        questions: [
-          "Who had access to the most rigorous thinking?",
-          "Who was asked to explain, justify, revise, or critique?",
-          "Were supports preserving rigor or replacing it?",
-        ],
-      },
-      {
-        name: "Productive struggle and responsive scaffolding",
-        emerging:
-          "Students may either be left to struggle without enough support or quickly rescued by adult explanation. Scaffolds may simplify the task rather than help students access the full intellectual demand.",
-        developing:
-          "The adult is beginning to anticipate where students may need support. Scaffolds are present, but they may not yet be responsive to student thinking or may be used inconsistently across the room.",
-        sustaining:
-          "Students are supported through productive struggle with prompts, models, tools, peer talk, feedback, and checks for understanding. Adults adjust support while keeping students connected to the core learning.",
-        transforming:
-          "Students understand struggle as part of learning and use strategies, peers, tools, and feedback to move forward. Adults and students can name which supports help them access rigor and when those supports should be faded.",
-        evidence: [
-          "Students use tools or strategies before asking for answers.",
-          "The adult asks questions that move thinking forward.",
-          "Supports are connected to the learning goal.",
-          "Students revise or improve work based on feedback.",
-        ],
-        questions: [
-          "When students got stuck, what happened next?",
-          "Did scaffolds increase access to rigor?",
-          "Who received thinking prompts versus answers?",
-        ],
-      },
-    ],
-  },
-  {
-    id: "domain-3",
-    title: "Domain 3: Student Cognitive Ownership and Voice",
-    shortTitle: "Domain 3",
-    accent: PURPLE,
-    bg: PURPLE_BG,
-    border: PURPLE_BORDER,
-    dimensions: [
-      {
-        name: "Student talk and sense-making",
-        emerging:
-          "Student talk is limited, brief, or focused on giving correct answers. The adult carries most of the thinking, explaining, questioning, and meaning-making.",
-        developing:
-          "Students have some opportunities to talk, but participation may be uneven or structured mainly around turn-taking rather than deep reasoning, questioning, or building on ideas.",
-        sustaining:
-          "Students regularly explain, question, build on, challenge, and revise ideas. Talk structures support broad participation and help students make meaning together.",
-        transforming:
-          "Student discourse is a central driver of learning. Students use talk to co-construct knowledge, examine perspectives, critique ideas, and deepen collective understanding. Adults monitor whose voices shape the learning and adjust structures accordingly.",
-        evidence: [
-          "Students explain their reasoning.",
-          "Students build on one another’s ideas.",
-          "Multiple students participate in meaningful ways.",
-          "The adult uses student ideas to move the lesson forward.",
-        ],
-        questions: [
-          "Who did most of the talking and thinking?",
-          "Whose ideas shaped the direction of learning?",
-          "Who may have been silent or unheard?",
-        ],
-      },
-      {
-        name: "Student agency and ownership of learning",
-        emerging:
-          "Students primarily follow directions, complete tasks, or wait for adult approval. They may have limited opportunity to make choices, set goals, monitor progress, or influence how learning unfolds.",
-        developing:
-          "Students have some opportunities for choice or reflection, but ownership may be limited to task completion rather than meaningful decision-making about learning, strategy, or quality.",
-        sustaining:
-          "Students use goals, criteria, feedback, strategies, and reflection to take more ownership of learning. Adults create structures that support independence and decision-making.",
-        transforming:
-          "Students are active agents in shaping learning. They ask questions, set goals, use feedback, support peers, make strategic choices, and connect learning to identity, community, and future possibilities.",
-        evidence: [
-          "Students can explain their next step.",
-          "Students use feedback to revise.",
-          "Students choose strategies or tools.",
-          "Students monitor their own progress.",
-        ],
-        questions: [
-          "Where did students make meaningful decisions?",
-          "How did students know what to do next?",
-          "Who had agency, and who was mostly compliant?",
-        ],
-      },
-    ],
-  },
-  {
-    id: "domain-4",
-    title: "Domain 4: Differentiation, Access, and Responsive Supports",
-    shortTitle: "Domain 4",
-    accent: AMBER,
-    bg: AMBER_BG,
-    border: AMBER_BORDER,
-    dimensions: [
-      {
-        name: "Access to Tier 1 rigor",
-        emerging:
-          "Students who need support may be separated from grade-level tasks or given simplified work that limits access to the core learning. Intervention may function as a replacement for rigorous instruction.",
-        developing:
-          "Adults are beginning to connect support to grade-level expectations. Some scaffolds preserve access to rigor, but patterns of lowered demand or uneven access may still appear.",
-        sustaining:
-          "Support is designed to help students access Tier 1 rigor. Adults use evidence to adjust instruction, scaffold language and concepts, and maintain high expectations.",
-        transforming:
-          "Teams examine patterns in who receives rigorous instruction, who is removed from core learning, and how support systems reproduce or interrupt unequal access and opportunity. Students experience support as access, not exclusion.",
-        evidence: [
-          "Students receiving support still work with grade-level ideas.",
-          "Scaffolds connect directly to the learning goal.",
-          "Adults monitor access across student groups.",
-          "Students are not tracked away from challenging work.",
-        ],
-        questions: [
-          "Who had access to Tier 1 rigor?",
-          "Did support preserve or replace the core task?",
-          "Which students were removed, separated, or given different work?",
-        ],
-      },
-      {
-        name: "Strength-based problem solving",
-        emerging:
-          "Student needs may be framed through deficit language focused on motivation, behavior, family, language, disability, or perceived ability. Adult/system conditions may not be examined.",
-        developing:
-          "Adults are beginning to use more strength-based language and evidence. However, problem-solving may still focus primarily on what students lack rather than what conditions need to change.",
-        sustaining:
-          "Problem-solving begins with evidence, student strengths, and adult/system actions. Teams examine instruction, access, relationships, language, and belonging before assigning the problem to the student.",
-        transforming:
-          "Strength-based, access-and-opportunity-conscious problem solving is embedded in team practice. Teams regularly examine patterns across student groups and adjust adult practices, systems, and supports to interrupt unequal access and opportunity.",
-        evidence: [
-          "Adults name student strengths.",
-          "Teams ask what adults can adjust.",
-          "Data is examined without deficit explanations.",
-          "Race, language, disability, and belonging are considered.",
-        ],
-        questions: [
-          "How was the student need framed?",
-          "Were strengths named?",
-          "Did adults examine their own practices or system conditions?",
-        ],
-      },
-    ],
-  },
-  {
-    id: "domain-5",
-    title: "Domain 5: Equity-Explicit Look-Fors",
-    shortTitle: "Domain 5",
-    accent: "#5a4e3a",
-    bg: "#ede8df",
-    border: "#c8bfb0",
-    dimensions: [
-      {
-        name: "Naming identity, power, and patterns",
-        emerging:
-          "Access and opportunity may be implied but not named. Adults may avoid conversations about race, language, disability, gender, class, or power, even when those identities are relevant to student experience or outcomes.",
-        developing:
-          "Adults are beginning to name identity and access-and-opportunity patterns, but conversations may be tentative, inconsistent, or disconnected from instructional decisions.",
-        sustaining:
-          "Adults name access and opportunity patterns carefully and connect them to evidence, adult practice, and system conditions. Identity is discussed with care, specificity, and a commitment to action.",
-        transforming:
-          "Students and adults regularly examine identity, power, history, and patterns as part of learning and school improvement. Access and opportunity analysis informs instruction, relationships, policy, and resource decisions.",
-        evidence: [
-          "Adults name race, language, disability, or other identities when relevant.",
-          "Patterns are connected to evidence.",
-          "Access and opportunity analysis leads to adult action.",
-          "Students have opportunities to examine fairness, power, and identity.",
-        ],
-        questions: [
-          "What access and opportunity patterns were named or avoided?",
-          "Was identity discussed carefully and specifically?",
-          "Did the conversation lead to adult or system action?",
-        ],
-      },
-      {
-        name: "Representation, criticality, and curriculum",
-        emerging:
-          "Representation may be absent, limited, stereotypical, or disconnected from the core learning. Curriculum may avoid questions of power, fairness, identity, or lived experience.",
-        developing:
-          "Adults include more diverse representation and begin to invite student connection or critique. Criticality may appear occasionally but may not yet shape the central learning task.",
-        sustaining:
-          "Curriculum and tasks meaningfully include diverse identities, histories, perspectives, and questions of power. Students engage in rigorous thinking about identity, fairness, community, and social conditions.",
-        transforming:
-          "Students use curriculum to analyze, critique, create, and act. Representation and criticality are embedded in rigorous learning, and students are positioned as knowledge producers whose identities and communities matter.",
-        evidence: [
-          "Materials include diverse perspectives.",
-          "Students analyze whose voices are included or missing.",
-          "Critical questions deepen the academic task.",
-          "Students create or critique knowledge.",
-        ],
-        questions: [
-          "Whose knowledge was centered?",
-          "Was representation meaningful or surface-level?",
-          "Did students examine power, fairness, or identity?",
-        ],
-      },
-    ],
-  },
-];
+function loadSaved(): SavedState | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as SavedState) : null;
+  } catch {
+    return null;
+  }
+}
 
-const crossDomainQuestions = [
-  "What did we actually see, hear, read, or notice?",
-  "What are we interpreting, and what evidence supports that interpretation?",
-  "Who had access to belonging, rigor, voice, and support?",
-  "Whose identity, language, culture, or brilliance was affirmed?",
-  "Who may have been unseen, unheard, over-managed, or under-supported?",
-  "What adult move supported access?",
-  "What adult move may have narrowed access?",
-  "What system condition might be shaping this pattern?",
-  "What evidence do we need before drawing a stronger conclusion?",
-  "What is one next move that is specific, observable, and connected to practice?",
-];
+function save(state: SavedState) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* private browsing or storage off: choices just won't persist */
+  }
+}
 
-function DimensionCard({
-  dimension,
-}: {
-  dimension: {
-    name: string;
-    emerging: string;
-    developing: string;
-    sustaining: string;
-    transforming: string;
-    evidence: string[];
-    questions: string[];
-  };
-}) {
-  return (
-    <section style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "14px", padding: "22px", marginTop: "16px" }}>
-      <h3 style={{ margin: "0 0 14px", color: BLUE_NAV, fontSize: "1rem", fontWeight: 800 }}>
-        {dimension.name}
-      </h3>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
-        {[
-          ["Emerging", dimension.emerging],
-          ["Developing", dimension.developing],
-          ["Sustaining", dimension.sustaining],
-          ["Transforming", dimension.transforming],
-        ].map(([label, text]) => (
-          <div key={label} style={{ backgroundColor: "#f5f2ec", border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "14px" }}>
-            <p style={{ margin: "0 0 6px", color: PURPLE, fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.07em" }}>
-              {label}
-            </p>
-            <p style={{ margin: 0, color: TEXT_DARK, fontSize: "0.8rem", lineHeight: 1.6 }}>{text}</p>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px", marginTop: "16px" }}>
-        <div style={{ backgroundColor: GREEN_BG, border: `1px solid ${GREEN_BORDER}`, borderRadius: "10px", padding: "14px 16px" }}>
-          <h4 style={{ margin: "0 0 8px", color: GREEN, fontSize: "0.84rem", fontWeight: 800 }}>Observable evidence examples</h4>
-          <ul style={{ margin: 0, paddingLeft: "18px", color: TEXT_DARK, fontSize: "0.8rem", lineHeight: 1.6 }}>
-            {dimension.evidence.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </div>
-        <div style={{ backgroundColor: AMBER_BG, border: `1px solid ${AMBER_BORDER}`, borderRadius: "10px", padding: "14px 16px" }}>
-          <h4 style={{ margin: "0 0 8px", color: AMBER, fontSize: "0.84rem", fontWeight: 800 }}>Reflection questions</h4>
-          <ul style={{ margin: 0, paddingLeft: "18px", color: TEXT_DARK, fontSize: "0.8rem", lineHeight: 1.6 }}>
-            {dimension.questions.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
+function levelLabel(level: RubricLevel) {
+  return RUBRIC_LEVELS.find((l) => l.key === level)?.label ?? level;
 }
 
 export default function WalkthroughRubrics() {
+  const saved = typeof window !== "undefined" ? loadSaved() : null;
+  const [focus, setFocus] = useState<Focus>(saved?.focus ?? "all");
+  const [band, setBand] = useState<GradeBand>(saved?.band ?? "elementary");
+  const [setSize, setSetSize] = useState<SetSize>(saved?.setSize ?? "quick");
+  const [picks, setPicks] = useState<Record<string, RubricLevel>>(saved?.picks ?? {});
+  const [showLevels, setShowLevels] = useState(false);
+
+  useEffect(() => {
+    save({ focus, band, setSize, picks });
+  }, [focus, band, setSize, picks]);
+
+  // Which look-fors show, grouped under the six areas, in the same order the
+  // walkthrough uses.
+  const groups = useMemo(() => {
+    let codes: Set<string>;
+    if (focus === "all") {
+      codes = new Set(Object.keys(TEACHER_RUBRIC));
+    } else {
+      const tagged = lookForsForCategory(focus).map((lf) => lf.code);
+      codes = new Set(setSize === "quick" ? tagged.filter((c) => QUICK_WALK_CORE[focus].includes(c)) : tagged);
+    }
+    return SIX_AREAS.map((area) => ({
+      area,
+      items: [...area.quickWalk, ...area.fullObservation]
+        .map((lf) => lf.code)
+        .filter((code) => codes.has(code) && TEACHER_RUBRIC[code])
+        .map((code) => TEACHER_RUBRIC[code]),
+    })).filter((g) => g.items.length > 0);
+  }, [focus, setSize]);
+
+  const visible = groups.flatMap((g) => g.items);
+  const picked = visible.filter((lf) => picks[lf.code]);
+  const categoryCount = focus === "all" ? 0 : lookForsForCategory(focus).length;
+  const focusLabel = focus === "all" ? "the whole framework" : FRAMEWORK_AREAS.find((fa) => fa.key === focus)?.label;
+
+  const pick = (code: string, level: RubricLevel) =>
+    setPicks((prev) => {
+      const next = { ...prev };
+      if (next[code] === level) delete next[code];
+      else next[code] = level;
+      return next;
+    });
+
   return (
-    <div style={{ background: "#fdfaf5", minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif", overflowX: "hidden" }}>
-      <div style={{ backgroundColor: "#fff", borderBottom: `3px solid ${BLUE_HERO}`, padding: "24px clamp(16px, 5vw, 48px)" }}>
-        <div style={{ maxWidth: "1040px", margin: "0 auto" }}>
-          <p style={{ fontSize: "0.78rem", color: "#6b6560", fontWeight: 600, marginBottom: "6px" }}>
-            <Link href="/walkthrough-tool" style={{ color: "#6b6560", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-              <ArrowLeft size={14} />
-              Walkthrough Tool
-            </Link>
-          </p>
+    <div style={{ minHeight: "100%", fontFamily: "'DM Sans', Arial, sans-serif" }}>
+      <style>{`
+        @media print {
+          .no-print, header { display: none !important; }
+          .rubric-card { break-inside: avoid; }
+          body { background: #fff !important; }
+        }
+      `}</style>
+      <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "36px clamp(16px, 4vw, 40px) 64px", boxSizing: "border-box" }}>
+        {/* ── Header ─────────────────────────────────────────────────────── */}
+        <h1 style={{ color: NAVY, fontSize: "clamp(1.6rem, 3.4vw, 2.2rem)", margin: 0, lineHeight: 1.2 }}>Reflection Rubric</h1>
+        <p style={{ color: TEXT_MID, fontSize: "0.95rem", lineHeight: 1.65, margin: "10px 0 6px", maxWidth: 720 }}>
+          For your own reflection, not an evaluation. Pick the level that sounds most like your classroom right now, and you'll get a question to think about and a small next step. Most people land in different places on different look-fors, and that's normal.
+        </p>
+        <p className="no-print" style={{ color: TEXT_MID, fontSize: "0.8rem", lineHeight: 1.6, margin: "0 0 24px", maxWidth: 720 }}>
+          Your choices stay in this browser. They aren't saved to an account or shared with anyone unless you print or share them yourself.
+        </p>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              gap: "18px",
-              flexWrap: "wrap",
-            }}
-          >
-            <div style={{ flex: "1 1 620px", minWidth: "260px" }}>
-              <h1 style={{ fontFamily: "'DM Serif Display', serif", color: BLUE_NAV, fontSize: "clamp(1.5rem, 3vw, 2.15rem)", fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
-                Walkthrough Developmental Rubrics
-              </h1>
-              <p style={{ color: TEXT_MID, margin: "12px 0 0", maxWidth: "790px", lineHeight: 1.7, fontSize: "0.94rem" }}>
-                These staff-facing rubrics help educators understand the adult practices and learning conditions connected to each Access and Opportunity Focus Domain. They are designed for reflection, coaching, calibration, and shared language — not teacher scoring or formal evaluation.
-              </p>
-            </div>
-
-            <Link
-              href="/walkthrough-rubrics-print?autoprint=true"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                backgroundColor: PURPLE_BG,
-                color: PURPLE,
-                border: `1px solid ${PURPLE_BORDER}`,
-                borderRadius: "10px",
-                padding: "11px 16px",
-                fontSize: "0.86rem",
-                fontWeight: 800,
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-                boxShadow: "0 6px 14px rgba(42, 31, 26, 0.08)",
-              }}
-            >
-              <Printer size={16} />
-              Print Rubrics
-            </Link>
+        {/* ── Choices ────────────────────────────────────────────────────── */}
+        <div className="no-print" style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: 12, padding: "18px 20px", marginBottom: 24 }}>
+          <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.88rem", marginBottom: 8 }}>What do you want to reflect on?</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+            {([{ key: "all", label: "Whole framework" }, ...FRAMEWORK_AREAS.map((fa) => ({ key: fa.key, label: fa.label }))] as { key: Focus; label: string }[]).map((opt) => (
+              <Chip key={opt.key} selected={focus === opt.key} onClick={() => setFocus(opt.key)}>{opt.label}</Chip>
+            ))}
           </div>
+          {focus !== "all" && (
+            <>
+              <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.88rem", marginBottom: 8 }}>How many look-fors?</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+                <Chip selected={setSize === "quick"} onClick={() => setSetSize("quick")}>Quick walk set (6)</Chip>
+                <Chip selected={setSize === "full"} onClick={() => setSetSize("full")}>Full set ({categoryCount})</Chip>
+              </div>
+            </>
+          )}
+          <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.88rem", marginBottom: 8 }}>Your grade band</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {BANDS.map((b) => (
+              <Chip key={b.key} selected={band === b.key} onClick={() => setBand(b.key)}>{b.label}</Chip>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowLevels((v) => !v)}
+            style={{ marginTop: 16, background: "none", border: "none", padding: 0, color: SAGE, fontWeight: 700, fontSize: "0.82rem", cursor: "pointer", fontFamily: "inherit" }}
+          >
+            {showLevels ? "Hide" : "What do the four levels mean?"}
+          </button>
+          {showLevels && (
+            <div className="wt-field-grid" style={{ marginTop: 10 }}>
+              {RUBRIC_LEVELS.map((l) => (
+                <div key={l.key} style={{ fontSize: "0.8rem", color: TEXT_MID, lineHeight: 1.55 }}>
+                  <strong style={{ color: TEXT_DARK }}>{l.label}.</strong> {l.meaning}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
 
-      <main style={{ maxWidth: "1040px", margin: "0 auto", padding: "32px clamp(16px, 4vw, 32px) 56px" }}>
-        <section style={{ backgroundColor: GREEN_BG, border: `1px solid ${GREEN_BORDER}`, borderLeft: `4px solid ${GREEN}`, borderRadius: "12px", padding: "18px 22px", marginBottom: "24px" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-            <ShieldCheck size={22} style={{ color: GREEN, flexShrink: 0, marginTop: "2px" }} />
-            <div>
-              <h2 style={{ margin: "0 0 8px", color: GREEN, fontSize: "1rem", fontWeight: 800 }}>
-                Developmental, not evaluative
-              </h2>
-              <p style={{ margin: 0, color: TEXT_DARK, fontSize: "0.86rem", lineHeight: 1.7 }}>
-                Use these rubrics with actual evidence to support reflection and coaching. Do not use the levels as formal ratings, attach a level to an individual teacher after one visit, rank classrooms, or make claims unsupported by evidence.
-              </p>
+        {/* ── Look-fors by area ──────────────────────────────────────────── */}
+        {groups.map(({ area, items }) => (
+          <section key={area.key} style={{ marginBottom: 28 }}>
+            <h2 style={{ color: NAVY, fontSize: "1.25rem", margin: "0 0 4px" }}>{area.number}. {area.title}</h2>
+            <p style={{ color: TEXT_MID, fontSize: "0.82rem", margin: "0 0 12px", lineHeight: 1.55 }}>{area.description}</p>
+            <div className="wt-card-stack" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {items.map((lf) => (
+                <RubricCard key={lf.code} lf={lf} band={band} picked={picks[lf.code]} onPick={(level) => pick(lf.code, level)} />
+              ))}
             </div>
-          </div>
-        </section>
-
-        <GuidanceCardRow
-          cards={levelCards}
-          theme={{
-            navBlue: BLUE_NAV,
-            green: GREEN,
-            textDark: TEXT_DARK,
-            textMid: TEXT_MID,
-            grayBg: "#ffffff",
-            border: BORDER,
-          }}
-        />
-
-        <section style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "14px", padding: "22px", marginBottom: "20px" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-            <MessageSquare size={20} style={{ color: BLUE_HERO, flexShrink: 0, marginTop: "2px" }} />
-            <div>
-              <h2 style={{ margin: "0 0 8px", color: BLUE_NAV, fontSize: "1.05rem", fontWeight: 800 }}>How to use these rubrics</h2>
-              <p style={{ margin: 0, color: TEXT_MID, fontSize: "0.86rem", lineHeight: 1.7 }}>
-                Before a walkthrough, use the rubrics to make look-fors transparent. After a walkthrough, use them to connect evidence to adult practice, student experience, and possible next moves. The rubrics should sit alongside the Evidence Guides, printable packets, observer reflections, and coaching guides.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section
-          style={{
-            backgroundColor: "#fff",
-            border: `1px solid ${BORDER}`,
-            borderRadius: "14px",
-            padding: "22px 24px",
-            marginBottom: "28px",
-          }}
-        >
-          <p
-            style={{
-              margin: "0 0 14px",
-              color: BLUE_HERO,
-              fontSize: "0.72rem",
-              fontWeight: 800,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              textAlign: "center",
-            }}
-          >
-            Jump to a domain
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "12px",
-              justifyContent: "center",
-              alignItems: "center",
-              maxWidth: "980px",
-              margin: "0 auto",
-            }}
-          >
-            {domains.map((domain) => (
-              <a
-                key={domain.id}
-                href={`#${domain.id}`}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: domain.bg,
-                  color: domain.accent,
-                  border: `1px solid ${domain.border}`,
-                  borderRadius: "999px",
-                  padding: "9px 16px",
-                  minWidth: "260px",
-                  fontSize: "0.8rem",
-                  fontWeight: 800,
-                  lineHeight: 1.25,
-                  textAlign: "center",
-                  textDecoration: "none",
-                }}
-              >
-                {domain.shortTitle}: {domain.title.replace(/^Domain \d+: /, "")}
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {domains.map((domain) => (
-          <section id={domain.id} key={domain.title} style={{ marginBottom: "30px", scrollMarginTop: "24px" }}>
-            <div style={{ marginBottom: "4px" }}>
-              <p style={{ margin: "0 0 5px", color: BLUE_HERO, fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                Access and Opportunity Focus Domain
-              </p>
-              <h2 style={{ margin: 0, color: BLUE_NAV, fontSize: "1.25rem", fontWeight: 800 }}>
-                {domain.title}
-              </h2>
-            </div>
-            {domain.dimensions.map((dimension) => (
-              <DimensionCard key={dimension.name} dimension={dimension} />
-            ))}
           </section>
         ))}
 
-        <section style={{ backgroundColor: PURPLE_BG, border: `1px solid ${PURPLE_BORDER}`, borderRadius: "14px", padding: "22px", marginBottom: "26px" }}>
-          <h2 style={{ margin: "0 0 12px", color: PURPLE, fontSize: "1rem", fontWeight: 800 }}>
-            Cross-domain reflection questions
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "18px", color: TEXT_DARK, fontSize: "0.86rem", lineHeight: 1.7 }}>
-            {crossDomainQuestions.map((question) => <li key={question}>{question}</li>)}
-          </ul>
-        </section>
-
-        <section style={{ backgroundColor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "14px", padding: "22px" }}>
-          <h2 style={{ margin: "0 0 12px", color: BLUE_NAV, fontSize: "1rem", fontWeight: 800 }}>
-            Related walkthrough resources
-          </h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-            <Link href="/walkthrough-evidence-guides" style={{ display: "inline-flex", alignItems: "center", gap: "7px", backgroundColor: GREEN_BG, color: GREEN, border: `1px solid ${GREEN_BORDER}`, borderRadius: "8px", padding: "9px 14px", fontSize: "0.82rem", fontWeight: 800, textDecoration: "none" }}>
-              <BookOpen size={14} />
-              Evidence Guides
-            </Link>
-            <Link href="/walkthrough-print-packet-preview" style={{ display: "inline-flex", alignItems: "center", gap: "7px", backgroundColor: AMBER_BG, color: AMBER, border: `1px solid ${AMBER_BORDER}`, borderRadius: "8px", padding: "9px 14px", fontSize: "0.82rem", fontWeight: 800, textDecoration: "none" }}>
-              <Printer size={14} />
-              Printable Packets
-            </Link>
-            <Link href="/walkthrough-rubrics-print?autoprint=true" style={{ display: "inline-flex", alignItems: "center", gap: "7px", backgroundColor: PURPLE_BG, color: PURPLE, border: `1px solid ${PURPLE_BORDER}`, borderRadius: "8px", padding: "9px 14px", fontSize: "0.82rem", fontWeight: 800, textDecoration: "none" }}>
-              <Printer size={14} />
-              Print Rubrics
-            </Link>
+        {/* ── My plan ────────────────────────────────────────────────────── */}
+        <section className="rubric-card" style={{ background: "#fff", border: `1px solid #c4d9c4`, borderLeft: `6px solid ${SAGE}`, borderRadius: 12, padding: "20px 22px", marginTop: 8 }}>
+          <h2 style={{ color: NAVY, fontSize: "1.2rem", margin: "0 0 6px" }}>My next steps</h2>
+          {picked.length === 0 ? (
+            <p style={{ color: TEXT_MID, fontSize: "0.85rem", margin: 0 }}>Pick a level on any look-for above, and your next steps will collect here.</p>
+          ) : (
+            <>
+              <p style={{ color: TEXT_MID, fontSize: "0.82rem", margin: "0 0 12px" }}>
+                From {focusLabel}, {BANDS.find((b) => b.key === band)?.label.toLowerCase()} examples. Pick one or two to try first.
+              </p>
+              {picked.map((lf) => {
+                const level = picks[lf.code]!;
+                return (
+                  <div key={lf.code} style={{ borderTop: `1px solid ${BORDER}`, padding: "10px 0" }}>
+                    <div style={{ fontWeight: 700, fontSize: "0.88rem", color: TEXT_DARK }}>
+                      {lf.code} {lf.title} <span style={{ color: SAGE, fontWeight: 600 }}>· {levelLabel(level)}</span>
+                    </div>
+                    <div style={{ fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.6, marginTop: 4 }}>Next step: {lf.levels[level].nextStep}</div>
+                    <div style={{ fontSize: "0.8rem", color: TEXT_MID, lineHeight: 1.6, marginTop: 2 }}>For example: {lf.gradeBands[level][band].nextStep}</div>
+                  </div>
+                );
+              })}
+            </>
+          )}
+          {FRAMEWORK_LANGUAGE_MODE === "explicit" && (
+            <p style={{ fontSize: "0.84rem", color: TEXT_DARK, lineHeight: 1.6, margin: "12px 0 0", background: GOLD_BG, borderRadius: 8, padding: "10px 12px" }}>
+              To sit with: {RUBRIC_EXPLICIT_REFLECTION}
+            </p>
+          )}
+          <div className="no-print" style={{ display: "flex", gap: 12, marginTop: 14, flexWrap: "wrap" }}>
+            <button type="button" onClick={() => window.print()} style={buttonStyle(true)}>Print or save as PDF</button>
+            {picked.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setPicks((prev) => {
+                  const next = { ...prev };
+                  for (const lf of visible) delete next[lf.code];
+                  return next;
+                })}
+                style={buttonStyle(false)}
+              >
+                Clear these choices
+              </button>
+            )}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
+}
+
+function RubricCard({ lf, band, picked, onPick }: { lf: RubricLookFor; band: GradeBand; picked?: RubricLevel; onPick: (level: RubricLevel) => void }) {
+  const cell = picked ? lf.levels[picked] : null;
+  const example = picked ? lf.gradeBands[picked][band] : null;
+  return (
+    <div className="rubric-card" style={{ background: "#fff", border: `1px solid ${picked ? "#c4d9c4" : BORDER}`, borderRadius: 12, padding: "16px 18px" }}>
+      <div style={{ fontWeight: 700, color: TEXT_DARK, fontSize: "0.92rem" }}>{lf.code} {lf.title}</div>
+      <p style={{ color: TEXT_MID, fontSize: "0.82rem", lineHeight: 1.6, margin: "4px 0 12px" }}>{lf.text}</p>
+      <div role="radiogroup" aria-label={`Level for ${lf.code}`} className="no-print wt-level-row">
+        {RUBRIC_LEVELS.map((l) => {
+          const selected = picked === l.key;
+          return (
+            <button
+              key={l.key}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onPick(l.key)}
+              style={{
+                padding: "8px 6px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit",
+                fontSize: "0.78rem", fontWeight: selected ? 700 : 600,
+                border: `1px solid ${selected ? SAGE : BORDER}`,
+                background: selected ? SAGE : "#fff", color: selected ? "#fff" : TEXT_DARK,
+              }}
+            >
+              {l.label}
+            </button>
+          );
+        })}
+      </div>
+      {!picked && (
+        <details className="no-print" style={{ marginTop: 10 }}>
+          <summary style={{ cursor: "pointer", color: SAGE, fontSize: "0.8rem", fontWeight: 700 }}>Read all four levels</summary>
+          <div style={{ marginTop: 8 }}>
+            {RUBRIC_LEVELS.map((l) => (
+              <p key={l.key} style={{ fontSize: "0.8rem", color: TEXT_MID, lineHeight: 1.55, margin: "0 0 6px" }}>
+                <strong style={{ color: TEXT_DARK }}>{l.label}:</strong> {lf.levels[l.key].looksLike}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+      {cell && example && picked && (
+        <div style={{ marginTop: 12, background: SAGE_BG, borderRadius: 8, padding: "12px 14px", fontSize: "0.83rem", lineHeight: 1.6, color: TEXT_DARK }}>
+          <div style={{ fontWeight: 700, color: SAGE, fontSize: "0.72rem", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 4 }}>{levelLabel(picked)}</div>
+          <div className="wt-field-grid" style={{ gap: 18 }}>
+            <div>
+              <div style={{ fontWeight: 700 }}>What it looks like</div>
+              <div>{cell.looksLike}</div>
+              <div style={{ color: TEXT_MID, marginTop: 4 }}>{BANDS.find((b) => b.key === band)?.label} school example: {example.looksLike}</div>
+            </div>
+            <div>
+              <div style={{ fontWeight: 700 }}>A next step</div>
+              <div>{cell.nextStep}</div>
+              <div style={{ color: TEXT_MID, marginTop: 4 }}>For example: {example.nextStep}</div>
+            </div>
+          </div>
+          <div style={{ marginTop: 10, fontStyle: "italic", color: TEXT_MID }}>Reflect: {lf.reflect}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      style={{
+        padding: "8px 14px", borderRadius: 999, cursor: "pointer", fontFamily: "inherit",
+        fontSize: "0.82rem", fontWeight: selected ? 700 : 500,
+        border: `1px solid ${selected ? SAGE : BORDER}`,
+        background: selected ? SAGE_BG : "#fff", color: selected ? NAVY : TEXT_DARK,
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function buttonStyle(primary: boolean): React.CSSProperties {
+  return {
+    padding: "9px 16px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit", fontSize: "0.82rem", fontWeight: 700,
+    border: `1px solid ${primary ? SAGE : BORDER}`, background: primary ? SAGE : "#fff", color: primary ? "#fff" : SAGE,
+  };
 }

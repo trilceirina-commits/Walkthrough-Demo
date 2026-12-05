@@ -429,78 +429,18 @@ export default function WalkthroughDetail() {
             This walkthrough supports coaching and reflection — not formal evaluation.
           </div>
 
-          {/* Rubric reflection support */}
-          <div
-            style={{
-              backgroundColor: PURPLE_BG,
-              border: `1px solid ${PURPLE_BORDER}`,
-              borderLeft: `4px solid ${PURPLE}`,
-              borderRadius: "8px",
-              padding: "14px 16px",
-              marginTop: "12px",
-              marginBottom: "4px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "14px", flexWrap: "wrap" }}>
-              <div style={{ flex: "1 1 360px", minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "7px", marginBottom: "6px" }}>
-                  <MessageSquare size={14} style={{ color: PURPLE, flexShrink: 0 }} />
-                  <h2 style={{ margin: 0, color: PURPLE, fontSize: "0.88rem", fontWeight: 800 }}>
-                    Developmental Rubrics Reflection Support
-                  </h2>
-                </div>
-                <p style={{ margin: 0, color: TEXT_DARK, fontSize: "0.8rem", lineHeight: 1.65 }}>
-                  Use the Walkthrough Developmental Rubrics to connect this evidence to adult practice, student experience, access, belonging, rigor, voice, and support. The rubrics are designed for reflection, coaching, and shared language — not teacher scoring or formal evaluation.
-                </p>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-                <a
-                  href="/walkthrough-rubrics"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    backgroundColor: "#fff",
-                    color: PURPLE,
-                    border: `1px solid ${PURPLE_BORDER}`,
-                    borderRadius: "7px",
-                    padding: "7px 12px",
-                    fontSize: "0.76rem",
-                    fontWeight: 800,
-                    textDecoration: "none",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  <FileText size={12} />
-                  Open Rubrics
-                </a>
-                <a
-                  href="/walkthrough-rubrics-print?autoprint=true"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    backgroundColor: PURPLE,
-                    color: "#fff",
-                    border: `1px solid ${PURPLE}`,
-                    borderRadius: "7px",
-                    padding: "7px 12px",
-                    fontSize: "0.76rem",
-                    fontWeight: 800,
-                    textDecoration: "none",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  <Printer size={12} />
-                  Print Rubrics
-                </a>
-              </div>
+          {/* Teacher reflection rubric */}
+          <div style={{ backgroundColor: PURPLE_BG, border: `1px solid ${PURPLE_BORDER}`, borderLeft: `4px solid ${PURPLE}`, borderRadius: "8px", padding: "14px 16px", marginTop: "12px", marginBottom: "4px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px", flexWrap: "wrap" }}>
+            <div style={{ flex: "1 1 360px", minWidth: 0 }}>
+              <h2 style={{ margin: "0 0 4px", color: PURPLE, fontSize: "0.88rem", fontWeight: 800 }}>Teacher Reflection Rubric</h2>
+              <p style={{ margin: 0, color: TEXT_DARK, fontSize: "0.8rem", lineHeight: 1.65 }}>
+                The same look-fors, written for teachers to reflect on their own practice. You can share the link before or after a debrief. Teachers' choices stay on their own device.
+              </p>
             </div>
+            <a href="/walkthrough-rubrics" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", color: PURPLE, border: `1px solid ${PURPLE_BORDER}`, borderRadius: "7px", padding: "7px 12px", fontSize: "0.76rem", fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap" }}>
+              <FileText size={12} />
+              Open Rubric
+            </a>
           </div>
 
           {/* ── Overview ─────────────────────────────────────────────── */}

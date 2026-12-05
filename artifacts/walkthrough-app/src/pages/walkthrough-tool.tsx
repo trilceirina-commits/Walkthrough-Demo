@@ -40,6 +40,11 @@ const MORE_TOOLS: { title: string; description: string; links: { label: string; 
     ],
   },
   {
+    title: "Teacher reflection rubric",
+    description: "The same look-fors, written for teachers to reflect on privately. Share the link with your staff.",
+    links: [{ label: "Open", href: "/walkthrough-rubrics" }],
+  },
+  {
     title: "Evidence guides",
     description: "The six focus areas, their look-fors, and examples of what each can look like.",
     links: [{ label: "Open", href: "/walkthrough-evidence-guides" }],

@@ -19,7 +19,6 @@ import WalkthroughSessionDetail from "./pages/walkthrough-session-detail";
 import WalkthroughSessionPrintPacket from "./pages/walkthrough-session-print-packet";
 import WalkthroughEvidenceGuides from "./pages/walkthrough-evidence-guides";
 import WalkthroughRubrics from "./pages/walkthrough-rubrics";
-import WalkthroughRubricsPrint from "./pages/walkthrough-rubrics-print";
 import WalkthroughPrintPacketPreview from "./pages/walkthrough-print-packet-preview";
 import WalkthroughPrintPacket from "./pages/walkthrough-print-packet";
 import WalkthroughBlankPacketPrint from "./pages/walkthrough-blank-packet-print";
@@ -48,7 +47,7 @@ const ROUTES: [string, React.ComponentType][] = [
   ["/walkthrough-tool/:id/print", WalkthroughPrintPacket],
   ["/walkthrough-packet-upload", WalkthroughPacketUpload],
   ["/walkthrough-evidence-guides", WalkthroughEvidenceGuides],
-  ["/walkthrough-rubrics-print", WalkthroughRubricsPrint],
+  ["/walkthrough-rubrics-print", WalkthroughRubrics],
   ["/walkthrough-rubrics", WalkthroughRubrics],
   ["/walkthrough-blank-packet/print", WalkthroughBlankPacketPrint],
   ["/walkthrough-print-packet-preview", WalkthroughPrintPacketPreview],
