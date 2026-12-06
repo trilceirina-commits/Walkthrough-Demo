@@ -3,6 +3,7 @@ import { focusAreasLabel, walkthroughFocusTitle } from "../data/walkthrough-cont
 import { useRoute, Link } from "wouter";
 import { CopyTextButton } from "../components/CopyTextButton";
 import { ObserverNotesSection } from "../components/walkthrough/observer-notes-section";
+import { DebriefPlan } from "../components/walkthrough/debrief-plan";
 import {
   Loader2, AlertTriangle, CheckCircle2, Eye, ArrowLeft,
   Sparkles, MessageSquare, FileText, BarChart2, Pencil, Lock,
@@ -442,6 +443,14 @@ export default function WalkthroughDetail() {
               Open Rubric
             </a>
           </div>
+
+          <DebriefPlan
+            walkthroughId={detail.id}
+            length={detail.length}
+            categoryLabel={FRAMEWORK_AREAS.find((fa) => fa.key === frameworkDomain)?.label ?? ""}
+            studentVoiceNotes={sv?.included ? sv.notes : undefined}
+            patternTally={wp.patternTally}
+          />
 
           {/* ── Overview ─────────────────────────────────────────────── */}
           <SectionHead>Overview</SectionHead>
